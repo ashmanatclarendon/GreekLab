@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Greek Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Greek Lab</title>
+<style>
+:root{--bg:#f5f1e6;--ink:#1c2230;--mute:#6b6f78;--line:#ddd5c2;--card:#fffdf8;--acc:#1f4e79;--gold:#9a7b2f;--ok:#2f6b4a;--bad:#a23b2a;--okbg:#e8f2ec;--badbg:#f8e8e3;--chip:#ece5d3;
+--cn:#1f5fa8;--ca:#b03a2e;--cg:#2e7d4f;--cd:#8a5a00;--cv:#1c2230}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:640px;margin:0 auto;padding:18px 16px 80px}
+h1{font-size:21px;margin:0;font-weight:600}
+h3{font:600 12px system-ui,sans-serif;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+p{line-height:1.6;margin:8px 0}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}
+.eyebrow{font:600 11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:600 15px system-ui,sans-serif}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.35;cursor:default}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font:13px system-ui,sans-serif;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gr{font-family:'Gentium Plus','GFS Didot','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:27px;line-height:1.5}
+.gr.big{font-size:58px;text-align:center;margin:4px 0;line-height:1.25}
+.gr.mid{font-size:32px;text-align:center}
+.gr.sm{font-size:21px}
+.en{font-style:italic;color:var(--mute)}
+.c-p{color:#6b3fa0}.c-q{color:var(--cn);text-decoration:underline dotted;text-underline-offset:5px}.c-n{color:var(--cn)}.c-a{color:var(--ca)}.c-g{color:var(--cg)}.c-d{color:var(--cd)}.c-v{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.key{font:12px system-ui,sans-serif;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.key b{font-weight:600}
+.w{cursor:pointer;border-radius:4px}
+.w:hover{background:var(--chip)}
+#gloss{position:absolute;z-index:9;background:var(--ink);color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 11px;border-radius:9px;max-width:280px;box-shadow:0 4px 14px #0003;display:none}
+#gloss .gl{font-family:'Gentium Plus','Palatino Linotype',Palatino,serif;font-size:18px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:17px;color:var(--ink)}
+.opt .k{font:600 12px system-ui,sans-serif;color:var(--mute);width:16px;flex:none}
+.opt .gr{font-size:21px;line-height:1.3}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.55}
+.fb.ok{background:var(--okbg)} .fb.no{background:var(--badbg)}
+.fb .gr{font-size:21px}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.phase{font:600 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.chip{display:inline-block;font:600 10px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--chip);color:var(--mute);border-radius:20px;padding:3px 8px}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:7px 0;color:var(--ink)}
+.lesson .n{font:600 13px system-ui,sans-serif;width:30px;height:30px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;flex:none}
+.lesson.done .n{background:var(--ok);color:#fff}
+.lesson.locked{opacity:.45}
+.lesson .t{font-size:16px}
+.lesson small{display:block;color:var(--mute);font:13px system-ui,sans-serif;margin-top:2px}
+.lesson .sc{margin-left:auto;font:12px system-ui,sans-serif;color:var(--mute)}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:15px;vertical-align:middle}
+th{font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+td.g{font-family:'Gentium Plus','GFS Didot','Palatino Linotype',Palatino,serif;font-size:22px;white-space:nowrap}
+.tip{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:14px 0;color:#4a4636}
+.exs{margin:6px 0}
+.ex{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .gr{font-size:25px}
+.ex .en{margin:0}
+.pairs{display:grid;gap:10px}
+.pairbox{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.pairbox .gr{font-size:25px}
+.vs{text-align:center;font:600 11px system-ui,sans-serif;color:var(--mute);letter-spacing:.1em}
+.step{opacity:0;max-height:0;overflow:hidden;transition:opacity .35s}
+.step.on{opacity:1;max-height:none;padding:8px 0 8px 12px;border-left:3px solid var(--acc);margin:8px 0}
+.scaf{background:#f1ede2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;line-height:1.6}
+.scaf .gr{font-size:20px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.dots{font:12px system-ui,sans-serif;color:var(--mute)}
+.hint{text-align:center;font:12px system-ui,sans-serif;color:var(--mute);margin-top:12px}
+input.typ{width:100%;font:20px Georgia,serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:52px}
+.tile{font-family:'Gentium Plus','Palatino Linotype',Palatino,serif;font-size:21px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--ink)}
+.tile.used{visibility:hidden}
+.answerline{border:2px dashed var(--line);border-radius:10px;padding:8px;min-height:58px;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.answerline .tile{background:#eef3f9;border-color:#b9cbe0}
+.prin{margin:10px 0;padding-left:12px;border-left:3px solid var(--line)}
+.prin b{display:block}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px system-ui,sans-serif;color:var(--ink)}.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h2{font-size:20px;margin:0 0 6px;font-weight:600}
+.lesson.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="gloss"></div>
+<script>
+/* ===================================================================
+   GREEK LAB v2 — core utilities and language data
+   =================================================================== */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const uniq=a=>[...new Set(a)];
+
+/* ---------- letters ---------- */
+const LET=[
+['α','Α','alpha','a — as in “father” (long) or “cat” (short)','a'],
+['β','Β','beta','b','b'],
+['γ','Γ','gamma','g — always hard, as in “go”','g'],
+['δ','Δ','delta','d','d'],
+['ε','Ε','epsilon','short e — as in “pet”','e'],
+['ζ','Ζ','zeta','zd — as in “wisdom”','z'],
+['η','Η','eta','long e — like “ai” in “air”','ē'],
+['θ','Θ','theta','t + a puff of air, as in “hothouse”','th'],
+['ι','Ι','iota','i — as in “machine” or “pit”','i'],
+['κ','Κ','kappa','k','k'],
+['λ','Λ','lambda','l','l'],
+['μ','Μ','mu','m','m'],
+['ν','Ν','nu','n','n'],
+['ξ','Ξ','xi','ks — as in “axe”','x'],
+['ο','Ο','omicron','short o — as in “pot”','o'],
+['π','Π','pi','p','p'],
+['ρ','Ρ','rho','r — rolled','r'],
+['σ','Σ','sigma','s (ς at the end of a word)','s'],
+['ς','Σ','final sigma','s — only at the end of a word','s'],
+['τ','Τ','tau','t','t'],
+['υ','Υ','upsilon','French “u” in “tu”: say “ee” with rounded lips','y'],
+['φ','Φ','phi','p + a puff of air, as in “uphill”','ph'],
+['χ','Χ','chi','k + a puff of air, as in “backhand”','ch'],
+['ψ','Ψ','psi','ps — as in “lapse”','ps'],
+['ω','Ω','omega','long o — as in “saw”','ō']];
+const LX={};LET.forEach(l=>LX[l[0]]=l);
+const LOOK={'η':'n','ν':'v','ρ':'p','χ':'x','ω':'w','γ':'y','Η':'H','Ρ':'P','Χ':'X'}; // look-alike traps
+
+/* ---------- Greek text handling ---------- */
+const VOW='αεηιουω';
+const base=ch=>ch.normalize('NFD')[0].toLowerCase();
+// final acute -> grave when another word follows
+function grv(w){
+  const d=w.normalize('NFD');let lv=-1;
+  for(let i=0;i<d.length;i++)if(VOW.includes(d[i].toLowerCase()))lv=i;
+  if(lv<0)return w;
+  let j=lv+1,marks='';while(j<d.length&&/[\u0300-\u036f\u0342\u0343\u0345]/.test(d[j])){marks+=d[j];j++}
+  if(!marks.includes('\u0301'))return w;
+  return (d.slice(0,lv+1)+marks.replace('\u0301','\u0300')+d.slice(j)).normalize('NFC');
+}
+const startsVowel=w=>VOW.includes(base(w));
+const roughStart=w=>{const d=w.normalize('NFD');let i=0;while(i<d.length&&(VOW.includes(d[i].toLowerCase())||/[\u0300-\u036f\u0342\u0345]/.test(d[i]))){if(d[i]==='\u0314')return true;i++}return false};
+// join words into a sentence: graves, movable nu, οὐ/οὐκ/οὐχ
+const NU=new Set();
+function sent(words,end){
+  const out=words.slice();
+  for(let i=0;i<out.length;i++){
+    const nx=out[i+1];
+    if(out[i]==='οὐ'&&nx)out[i]=startsVowel(nx)?(roughStart(nx)?'οὐχ':'οὐκ'):'οὐ';
+    if((/ουσι$/.test(out[i])||NU.has(out[i]))&&(!nx||startsVowel(nx)))out[i]+='ν';
+    if(nx)out[i]=grv(out[i]);
+  }
+  return out.join(' ')+(end===undefined?'.':end);
+}
+const norm=w=>w.normalize('NFD').replace(/\u0300/g,'\u0301').normalize('NFC').replace(/[.,;·:!?“”"’']/g,'').toLowerCase();
+
+/* transliteration */
+function translit(word){
+  let w=word.normalize('NFD'),out='';
+  const lower=w.toLowerCase();
+  const rough=roughStart(word)||/^ρ\u0314/.test(lower);
+  const chars=[];for(const c of lower){if(/[\u0300-\u036f\u0342\u0345]/.test(c))continue;chars.push(c)}
+  for(let i=0;i<chars.length;i++){
+    const c=chars[i],n=chars[i+1];
+    if(c==='γ'&&n&&'γκχξ'.includes(n)){out+='n';continue}
+    if(c==='υ'&&i>0&&'αεηο'.includes(chars[i-1])){out+='u';continue}
+    if(c==='ρ'&&i===0&&rough){out+='rh';continue}
+    out+=LX[c]?LX[c][4]:c;
+  }
+  if(rough&&!/^rh/.test(out))out='h'+out;
+  return /^[\u0391-\u03a9]/.test(word.normalize('NFD'))?cap(out):out;
+}
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/kh/g,'ch').replace(/y/g,'u').replace(/[^a-z]/g,'');
+
+/* ---------- nouns ---------- */
+// sg: nom acc gen dat ; pl: nom acc gen dat
+const N={
+ 'ἄνθρωπος':{g:'m',en:['man','men'],acc:['man','person','human','human being'],sg:['ἄνθρωπος','ἄνθρωπον','ἀνθρώπου','ἀνθρώπῳ'],pl:['ἄνθρωποι','ἀνθρώπους','ἀνθρώπων','ἀνθρώποις'],p:1},
+ 'ἵππος':{g:'m',en:['horse','horses'],acc:['horse'],sg:['ἵππος','ἵππον','ἵππου','ἵππῳ'],pl:['ἵπποι','ἵππους','ἵππων','ἵπποις'],h:1},
+ 'δοῦλος':{g:'m',en:['slave','slaves'],acc:['slave','servant'],sg:['δοῦλος','δοῦλον','δούλου','δούλῳ'],pl:['δοῦλοι','δούλους','δούλων','δούλοις'],p:1},
+ 'ἀδελφός':{g:'m',en:['brother','brothers'],acc:['brother'],sg:['ἀδελφός','ἀδελφόν','ἀδελφοῦ','ἀδελφῷ'],pl:['ἀδελφοί','ἀδελφούς','ἀδελφῶν','ἀδελφοῖς'],p:1},
+ 'φίλος':{g:'m',en:['friend','friends'],acc:['friend'],sg:['φίλος','φίλον','φίλου','φίλῳ'],pl:['φίλοι','φίλους','φίλων','φίλοις'],p:1},
+ 'θεός':{g:'m',en:['god','gods'],acc:['god'],sg:['θεός','θεόν','θεοῦ','θεῷ'],pl:['θεοί','θεούς','θεῶν','θεοῖς'],p:1},
+ 'λόγος':{g:'m',en:['word','words'],acc:['word','speech','story','account','argument'],sg:['λόγος','λόγον','λόγου','λόγῳ'],pl:['λόγοι','λόγους','λόγων','λόγοις']},
+ 'ἀδελφή':{g:'f',en:['sister','sisters'],acc:['sister'],sg:['ἀδελφή','ἀδελφήν','ἀδελφῆς','ἀδελφῇ'],pl:['ἀδελφαί','ἀδελφάς','ἀδελφῶν','ἀδελφαῖς'],p:1},
+ 'ἐπιστολή':{g:'f',en:['letter','letters'],acc:['letter','message'],sg:['ἐπιστολή','ἐπιστολήν','ἐπιστολῆς','ἐπιστολῇ'],pl:['ἐπιστολαί','ἐπιστολάς','ἐπιστολῶν','ἐπιστολαῖς']},
+ 'νίκη':{g:'f',en:['victory','victories'],acc:['victory','win'],sg:['νίκη','νίκην','νίκης','νίκῃ'],pl:['νῖκαι','νίκας','νικῶν','νίκαις']},
+ 'τέχνη':{g:'f',en:['skill','skills'],acc:['skill','craft','art'],sg:['τέχνη','τέχνην','τέχνης','τέχνῃ'],pl:['τέχναι','τέχνας','τεχνῶν','τέχναις']},
+ 'φωνή':{g:'f',en:['voice','voices'],acc:['voice','sound'],sg:['φωνή','φωνήν','φωνῆς','φωνῇ'],pl:['φωναί','φωνάς','φωνῶν','φωναῖς']},
+ 'δῶρον':{g:'n',en:['gift','gifts'],acc:['gift','present'],sg:['δῶρον','δῶρον','δώρου','δώρῳ'],pl:['δῶρα','δῶρα','δώρων','δώροις']},
+ 'βιβλίον':{g:'n',en:['book','books'],acc:['book'],sg:['βιβλίον','βιβλίον','βιβλίου','βιβλίῳ'],pl:['βιβλία','βιβλία','βιβλίων','βιβλίοις']},
+ 'τέκνον':{g:'n',en:['child','children'],acc:['child'],sg:['τέκνον','τέκνον','τέκνου','τέκνῳ'],pl:['τέκνα','τέκνα','τέκνων','τέκνοις'],p:1},
+ 'ἔργον':{g:'n',en:['deed','deeds'],acc:['deed','work','task','job'],sg:['ἔργον','ἔργον','ἔργου','ἔργῳ'],pl:['ἔργα','ἔργα','ἔργων','ἔργοις']}
+};
+const ART={m:{sg:['ὁ','τόν','τοῦ','τῷ'],pl:['οἱ','τούς','τῶν','τοῖς']},f:{sg:['ἡ','τήν','τῆς','τῇ'],pl:['αἱ','τάς','τῶν','ταῖς']},n:{sg:['τό','τό','τοῦ','τῷ'],pl:['τά','τά','τῶν','τοῖς']}};
+const CI={n:0,a:1,g:2,d:3};
+const CASE_EN={n:'subject',a:'object',g:'“of”',d:'“to / for”'};
+const GEN_EN={m:'masculine',f:'feminine',n:'neuter'};
+function phrase(k,c,pl){const x=N[k],nb=pl?'pl':'sg';return [ART[x.g][nb][CI[c]],x[nb][CI[c]]]}
+const phraseTxt=(k,c,pl)=>sent(phrase(k,c,pl),'');
+const enNP=(k,pl)=>'the '+N[k].en[pl?1:0];
+
+/* ---------- verbs ---------- */
+const VB={
+ 'βλέπει':{pl:'βλέπουσι',en:['sees','see'],acc:['see','sees','look at','looks at','look','looks'],obj:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','θεός','ἀδελφή','τέκνον','δῶρον','βιβλίον','ἐπιστολή']},
+ 'διώκει':{pl:'διώκουσι',en:['chases','chase'],acc:['chase','chases','pursue','pursues'],obj:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','ἀδελφή','τέκνον']},
+ 'ἔχει':{pl:'ἔχουσι',en:['has','have'],acc:['has','have','hold','holds'],obj:['ἵππος','δῶρον','βιβλίον','ἐπιστολή','νίκη','τέχνη','φωνή']},
+ 'φέρει':{pl:'φέρουσι',en:['carries','carry'],acc:['carry','carries','bring','brings','bear','bears'],obj:['δῶρον','βιβλίον','ἐπιστολή','τέκνον'],dat:1},
+ 'γράφει':{pl:'γράφουσι',en:['writes','write'],acc:['write','writes'],obj:['λόγος','ἐπιστολή','βιβλίον'],dat:1},
+ 'λέγει':{pl:'λέγουσι',en:['says','say'],acc:['say','says','speak','speaks','tell','tells'],obj:['λόγος'],dat:1},
+ 'πέμπει':{pl:'πέμπουσι',en:['sends','send'],acc:['send','sends'],obj:['ἵππος','δοῦλος','δῶρον','βιβλίον','ἐπιστολή'],dat:1},
+ 'ἄγει':{pl:'ἄγουσι',en:['leads','lead'],acc:['lead','leads','bring','brings','take','takes'],obj:['ἵππος','δοῦλος','τέκνον','ἄνθρωπος']},
+ 'λαμβάνει':{pl:'λαμβάνουσι',en:['takes','take'],acc:['take','takes','catch','catches','receive','receives','get','gets'],obj:['ἵππος','δῶρον','βιβλίον','ἐπιστολή','νίκη']}
+};
+const vform=(v,pl)=>pl?VB[v].pl:v;
+
+/* ---------- glossary for tap-to-gloss (spatial contiguity) ---------- */
+const GL={};
+function addG(form,lemma,mean,info){const k=norm(form);(GL[k]=GL[k]||[]).push({lemma,mean,info})}
+Object.entries(N).forEach(([k,x])=>{['sg','pl'].forEach(nb=>x[nb].forEach((f,i)=>{
+  addG(f,(ART[x.g].sg[0])+' '+k,x.en[0],`${['subject','object','“of”','“to / for”'][i]} · ${nb==='sg'?'singular':'plural'}`)}))});
+Object.entries(ART).forEach(([g,a])=>['sg','pl'].forEach(nb=>a[nb].forEach((f,i)=>addG(f,'ὁ ἡ τό','the',`${['subject','object','“of”','“to / for”'][i]} · ${GEN_EN[g]} ${nb==='sg'?'sing.':'plur.'}`))));
+Object.entries(VB).forEach(([v,x])=>{addG(v,v,x.en[0],'he / she / it');addG(x.pl,v,x.en[1],'they');addG(x.pl+'ν',v,x.en[1],'they')});
+[['καί','καί','and; also, even',''],['οὐ','οὐ','not',''],['οὐκ','οὐ','not','before a smooth breathing'],['οὐχ','οὐ','not','before a rough breathing'],
+ ['δέ','δέ','and, but','never first word'],['οὖν','οὖν','so, therefore','never first word'],['ἀλλά','ἀλλά','but',''],['Φίλιππος','Φίλιππος','Philip','subject'],
+ ['Φιλίππου','Φίλιππος','Philip','“of”'],['Φιλίππῳ','Φίλιππος','Philip','“to / for”'],['Φίλιππον','Φίλιππος','Philip','object'],['μένει','μένει','stays, waits','he / she / it'],
+ ['φεύγει','φεύγει','runs away, flees','he / she / it'],['ἤ','ἤ','or',''],['τίς','τίς','who?',''],['εἶ','εἶ','you are',''],['οὗ','οὗ','where','']].forEach(a=>addG(...a));
+// dedupe
+Object.keys(GL).forEach(k=>{const s=new Set();GL[k]=GL[k].filter(e=>{const id=e.lemma+e.info;if(s.has(id))return false;s.add(id);return true})});
+
+/* ---------- markup renderer ----------
+   [n:…] subject  [a:…] object  [g:…] “of”  [d:…] to/for  [v:…] verb
+   colour=true shows signalling colours; words are tap-to-gloss */
+function wrapWords(t){return t.replace(/([\u0370-\u03ff\u1f00-\u1fff]+)/g,'<span class="w">$1</span>')}
+function mk(s,colour){
+  return s.replace(/\[([nagdvpq]):([^\]]+)\]|([^\[]+)/g,(m,c,inner,plain)=>{
+    if(plain)return wrapWords(plain);
+    return `<span class="${colour?'c-'+c:''}">${wrapWords(inner)}</span>`;
+  });
+}
+const KEYHTML='<div class="key"><span class="c-n"><b>subject</b></span><span class="c-a"><b>object</b></span><span class="c-g"><b>“of”</b></span><span class="c-d"><b>“to / for”</b></span><span class="c-v">verb</span></div>';
+/* ===================================================================
+   SENTENCE GENERATOR — every grammar item is generated fresh, so
+   learners can't memorise answers; distractors differ from the
+   correct answer in ONE feature (Engelmann-style minimal difference).
+   =================================================================== */
+const isSubj=(k,v)=>N[k].p||(k==='ἵππος'&&['βλέπει','διώκει','φέρει'].includes(v));
+function mkSpec(cfg,tries){
+  tries=tries||0;if(tries>60)throw new Error('spec fail');
+  const v=rnd(cfg.verbs);
+  const nouns=cfg.nouns;
+  const plOK=c=>cfg.plCases&&cfg.plCases.includes(c)&&Math.random()<(cfg.pl||.4);
+  const subs=nouns.filter(k=>isSubj(k,v));
+  const objs=nouns.filter(k=>VB[v].obj.includes(k));
+  if(!subs.length||!objs.length)return mkSpec(cfg,tries+1);
+  const S={k:rnd(subs),pl:plOK('n')};
+  if(S.pl&&N[S.k].g==='n')S.pl=false;               // neuter plural subjects take a singular verb: avoided
+  const oc=objs.filter(k=>k!==S.k);if(!oc.length)return mkSpec(cfg,tries+1);
+  const O={k:rnd(oc),pl:plOK('a')};
+  if(N[S.k].g==='n'&&N[O.k].g==='n')return mkSpec(cfg,tries+1); // ambiguous by form
+  const sp={S,O,V:{v,neg:cfg.neg&&Math.random()<cfg.neg}};
+  const pers=nouns.filter(k=>N[k].p&&k!==S.k&&k!==O.k);
+  if(cfg.gen&&Math.random()<cfg.gen&&pers.length){const gk=rnd(pers);sp.G={k:gk,pl:plOK('g'),on:Math.random()<.65?'O':'S'}}
+  const pers2=pers.filter(k=>!sp.G||k!==sp.G.k);
+  if(cfg.dat&&VB[v].dat&&Math.random()<cfg.dat&&pers2.length){sp.D={k:rnd(pers2),pl:plOK('d')};sp.dpos=Math.random()<.5?0:1}
+  if(cfg.kai&&Math.random()<cfg.kai){const o2=objs.filter(k=>k!==S.k&&k!==O.k&&!(N[S.k].g==='n'&&N[k].g==='n'));if(o2.length)sp.O2={k:rnd(o2),pl:plOK('a')}}
+  sp.order=rnd(cfg.orders||['SOV']);
+  if(cfg.focus)sp.focus=cfg.focus;
+  return sp;
+}
+/* tokens: [{w,c}] then markup */
+function tokens(sp){
+  const T=[];
+  const np=(x,c)=>phrase(x.k,c,x.pl).map(w=>({w,c}));
+  const slot={
+    S:()=>np(sp.S,'n').concat(sp.G&&sp.G.on==='S'?np(sp.G,'g'):[]),
+    O:()=>np(sp.O,'a').concat(sp.G&&sp.G.on==='O'?np(sp.G,'g'):[]).concat(sp.O2?[{w:'καί',c:''}].concat(np(sp.O2,'a')):[]),
+    V:()=>(sp.V.neg?[{w:'οὐ',c:''}]:[]).concat([{w:vform(sp.V.v,sp.S.pl),c:'v'}]),
+    D:()=>np(sp.D,'d')
+  };
+  let order=sp.order.split('');
+  if(sp.D){const pos=sp.dpos===0?order.indexOf('S')+1:order.indexOf('V');order.splice(pos,0,'D')}
+  order.forEach(s=>T.push(...slot[s]()));
+  // grammar of the whole line
+  const ws=T.map(t=>t.w);const done=sent(ws,'').split(' ');
+  T.forEach((t,i)=>t.w=done[i]);
+  return T;
+}
+function toMarkup(T,end){
+  let out='',cur=null,buf=[];
+  const flush=()=>{if(!buf.length)return;out+=(out?' ':'')+(cur?`[${cur}:${buf.join(' ')}]`:buf.join(' '));buf=[]};
+  T.forEach(t=>{if(t.c!==cur){flush();cur=t.c}buf.push(t.w)});flush();
+  return out+(end===undefined?'.':end);
+}
+function english(sp){
+  const np=x=>enNP(x.k,x.pl);
+  let s=np(sp.S)+(sp.G&&sp.G.on==='S'?' of '+np(sp.G):'');
+  const vb=VB[sp.V.v],pl=sp.S.pl;
+  s+=' '+(sp.V.neg?(pl?'do not ':'does not ')+vb.en[1]:vb.en[pl?1:0]);
+  s+=' '+np(sp.O)+(sp.G&&sp.G.on==='O'?' of '+np(sp.G):'');
+  if(sp.O2)s+=' and '+np(sp.O2);
+  if(sp.D)s+=' to '+np(sp.D);
+  return cap(s)+'.';
+}
+const clone=o=>JSON.parse(JSON.stringify(o));
+/* one-feature variants, each tagged with what changed */
+function variants(sp,cfg){
+  const out=[];
+  const add=(tag,f)=>{const c=clone(sp);if(f(c)!==false)out.push({tag,sp:c})};
+  if(isSubj(sp.O.k,sp.V.v)&&VB[sp.V.v].obj.includes(sp.S.k)&&!(N[sp.O.k].g==='n'&&sp.O.pl))add('swap',c=>{[c.S,c.O]=[c.O,c.S]});
+  if(cfg.plCases&&cfg.plCases.includes('n')&&N[sp.S.k].g!=='n')add('numS',c=>{c.S.pl=!c.S.pl});
+  if(cfg.plCases&&cfg.plCases.includes('a'))add('numO',c=>{c.O.pl=!c.O.pl});
+  if(sp.G){add('gswap',c=>{const h=c.G.on;if(!isSubj(c.G.k,c.V.v)&&h==='S')return false;const t=c.G.k;c.G.k=c[h].k;c[h].k=t;if(!N[c.G.k].p)return false;if(h==='O'&&!VB[c.V.v].obj.includes(c.O.k))return false});
+           add('gmove',c=>{c.G.on=c.G.on==='O'?'S':'O'});
+           if(cfg.plCases&&cfg.plCases.includes('g'))add('numG',c=>{c.G.pl=!c.G.pl})}
+  if(sp.D){add('dswap',c=>{const t=c.D;c.D=c.S;c.S=t;if(c.S.pl&&N[c.S.k].g==='n')return false});
+           if(cfg.plCases&&cfg.plCases.includes('d'))add('numD',c=>{c.D.pl=!c.D.pl})}
+  if(cfg.neg)add('neg',c=>{c.V.neg=!c.V.neg});
+  shuf(cfg.verbs.filter(v=>v!==sp.V.v&&VB[v].obj.includes(sp.O.k)&&(!sp.D||VB[v].dat))).slice(0,2).forEach(v=>add('verb',c=>{c.V.v=v}));
+  if(out.length<3&&out.length>=2){const c=clone(out[0].sp);const b=out[1];
+    if(b.tag==='verb')c.V.v=b.sp.V.v;else if(b.tag==='neg')c.V.neg=b.sp.V.neg;
+    out.push({tag:out[0].tag,sp:c})}
+  return out;
+}
+const WHY={
+ swap:'Check the endings, not the order: the subject has ὁ / ἡ (‑ος / ‑η), the object has τόν / τήν (‑ον / ‑ην).',
+ numS:'Look at the subject’s article and the verb ending: ‑ει = one, ‑ουσι(ν) = more than one.',
+ numO:'Look at the object’s ending: singular ‑ον / ‑ην, plural ‑ους / ‑ας / ‑α.',
+ gswap:'The “of” word is the one with τοῦ / τῆς / τῶν.',gmove:'The “of” phrase belongs to the noun it sits right next to.',numG:'τοῦ / τῆς = of the (one); τῶν = of the (many).',
+ dswap:'τῷ / τῇ / τοῖς / ταῖς mark “to / for”. The doer still has ὁ / ἡ / οἱ / αἱ.',numD:'τῷ / τῇ = to one; τοῖς / ταῖς = to many.',
+ neg:'Look for οὐ / οὐκ / οὐχ right before the verb.',verb:'Check the verb.'
+};
+function pickVariants(sp,cfg,n){
+  const correct=english(sp);const vs=variants(sp,cfg);const seen=new Set([correct]);const res=[];
+  const pri=sp.focus||[];
+  const ordered=vs.filter(v=>pri.includes(v.tag)).sort((a,b)=>pri.indexOf(a.tag)-pri.indexOf(b.tag)).concat(shuf(vs.filter(v=>!pri.includes(v.tag))));
+  for(const v of ordered){const e=english(v.sp);if(seen.has(e))continue;seen.add(e);res.push(v);if(res.length===n)break}
+  return res;
+}
+function whyFor(sp,T){
+  return `<span class="gr">${mk(toMarkup(T),true)}</span><br>`+english(sp);
+}
+/* ---- item makers ---- */
+function itMeaning(cfg){
+  for(let t=0;t<30;t++){const sp=mkSpec(cfg);const vs=pickVariants(sp,cfg,3);if(vs.length<3)continue;
+    const T=tokens(sp);
+    return {t:'mc',m:toMarkup(T),q:'What does it mean?',a:english(sp),w:vs.map(v=>english(v.sp)),why:whyFor(sp,T)+`<br><span class="mute">${WHY[vs[0].tag]}</span>`,spec:sp}}
+}
+function itGreekChoice(cfg){
+  for(let t=0;t<30;t++){const sp=mkSpec(cfg);const vs=pickVariants(sp,cfg,3);if(vs.length<3)continue;
+    const T=tokens(sp);const plain=T.map(x=>x.w).join(' ')+'.';
+    const opts=vs.map(v=>tokens(v.sp).map(x=>x.w).join(' ')+'.');
+    if(uniq([plain].concat(opts)).length<4)continue;
+    return {t:'mc',p:english(sp),q:'Which Greek says this?',a:plain,w:opts,gk:1,why:whyFor(sp,T)+`<br><span class="mute">${WHY[vs[0].tag]}</span>`}}
+}
+function chunkTxt(ws){return sent(ws,'')}
+function itBuild(cfg){
+  for(let t=0;t<30;t++){
+    const sp=mkSpec(Object.assign({},cfg,{kai:0}));
+    const ch=[],glue=[];
+    const sC=chunkTxt(phrase(sp.S.k,'n',sp.S.pl));ch.push(sC);
+    const oC=chunkTxt(phrase(sp.O.k,'a',sp.O.pl));ch.push(oC);
+    let vC=vform(sp.V.v,sp.S.pl);if(/ουσι$/.test(vC))vC+='(ν)';
+    if(sp.V.neg){const n=startsVowel(vC)?(roughStart(vC)?'οὐχ':'οὐκ'):'οὐ';ch.push(n);glue.push([n,vC])}
+    ch.push(vC);
+    if(sp.G){const g=chunkTxt(phrase(sp.G.k,'g',sp.G.pl));ch.push(g);glue.push([sp.G.on==='S'?sC:oC,g])}
+    if(sp.D)ch.push(chunkTxt(phrase(sp.D.k,'d',sp.D.pl)));
+    const ex=[];
+    ex.push(chunkTxt(phrase(sp.S.k,'a',sp.S.pl)));
+    ex.push(chunkTxt(phrase(sp.O.k,N[sp.O.k].g==='n'?'g':'n',sp.O.pl)));
+    if(cfg.plCases&&cfg.plCases.includes('n')){let o=vform(sp.V.v,!sp.S.pl);if(/ουσι$/.test(o))o+='(ν)';ex.push(o)}
+    else{const ov=cfg.verbs.filter(v=>v!==sp.V.v);if(ov.length)ex.push(rnd(ov))}
+    if(sp.G)ex.push(chunkTxt(phrase(sp.G.k,cfg.dat?'d':'n',sp.G.pl)));
+    if(sp.D)ex.push(chunkTxt(phrase(sp.D.k,'g',sp.D.pl)));
+    const extra=uniq(ex).filter(e=>!ch.includes(e));
+    if(uniq(ch).length!==ch.length)continue;
+    const T=tokens(sp);
+    return {t:'build',p:english(sp),q:'Build it in Greek. Any sensible word order is fine.',chunks:ch,extra,glue,why:whyFor(sp,T)}
+  }
+}
+const label=(k,c,pl)=>c==='g'?'of '+enNP(k,pl):c==='d'?'to / for '+enNP(k,pl):enNP(k,pl)+' — '+(N[k].g==='n'?'subject or object':c==='n'?'subject':'object');
+function itForm(cfg){
+  const k=rnd(cfg.nouns),pls=cfg.plCases?[false,true]:[false];
+  const cases=(cfg.cases||['n','a']).filter(c=>!(N[k].g==='n'&&c==='a'));
+  const pl=cfg.plCases?Math.random()<.5:false;const c=rnd(cases);
+  const a=label(k,c,pl);const all=[];
+  pls.forEach(p=>cases.forEach(cc=>all.push(label(k,cc,p))));
+  let w=shuf(uniq(all).filter(x=>x!==a));
+  // prefer same number first
+  w=w.sort((x,y)=>(/s$|ren$|men$/.test(x)===pl?0:1)-(/s$|ren$|men$/.test(y)===pl?0:1));
+  if(w.length<3)return null;
+  const ph=phraseTxt(k,c,pl);
+  return {t:'mc',m:`[${c}:${ph}]`,q:'What does it mean?',a,w:w.slice(0,3),why:`<span class="gr">${mk(`[${c}:${ph}]`,true)}</span> = ${a}.`}
+}
+function itFormRev(cfg){
+  const k=rnd(cfg.nouns);const cases=(cfg.cases||['n','a']).filter(c=>!(N[k].g==='n'&&c==='a'));
+  const pl=cfg.plCases?Math.random()<.5:false;const c=rnd(cases);
+  const a=phraseTxt(k,c,pl);
+  const all=[];[false,true].forEach(p=>{if(p&&!cfg.plCases)return;['n','a','g','d'].forEach(cc=>all.push(phraseTxt(k,cc,p)))});
+  const w=shuf(uniq(all).filter(x=>x!==a)).slice(0,3);if(w.length<3)return null;
+  return {t:'mc',p:label(k,c,pl),q:'Which Greek is it?',a,w,gk:1,why:`<span class="gr">${mk(`[${c}:${a}]`,true)}</span> = ${label(k,c,pl)}.`}
+}
+function itVocab(keys){
+  const k=rnd(keys);
+  if(N[k])return {t:'type',m:`${ART[N[k].g].sg[0]} ${k}`,q:'Type the meaning in English.',acc:N[k].acc,a:N[k].en[0],why:`<span class="gr">${ART[N[k].g].sg[0]} ${k}</span> = ${N[k].acc.slice(0,3).join(', ')}.`};
+  return {t:'type',m:k,q:'Type the meaning in English (he / she / it …).',acc:VB[k].acc,a:VB[k].en[0],why:`<span class="gr">${k}</span> = he / she / it ${VB[k].en[0]}.`};
+}
+/* guided completion: worked steps shown, learner finishes (faded) */
+function itGuided(cfg,level){
+  const it=itMeaning(cfg);if(!it)return null;const sp=it.spec;
+  const vb=vform(sp.V.v,sp.S.pl),pl=sp.S.pl;
+  const steps=[`<b>1. Verb:</b> <span class="gr c-v">${grv(vb)}</span> = ${pl?'they':'he/she/it'} ${VB[sp.V.v].en[pl?1:0]}`+(sp.V.neg?' — and οὐ makes it <i>not</i>':'')];
+  if(level>=2)steps.push(`<b>2. Subject</b> (ὁ / ἡ / οἱ / αἱ): <span class="gr c-n">${phraseTxt(sp.S.k,'n',sp.S.pl)}</span> = ${enNP(sp.S.k,sp.S.pl)}`);
+  if(level>=3&&sp.G)steps.push(`<b>3. “Of”</b> (τοῦ / τῆς / τῶν): <span class="gr c-g">${phraseTxt(sp.G.k,'g',sp.G.pl)}</span> = of ${enNP(sp.G.k,sp.G.pl)}`);
+  if(level>=3&&sp.D)steps.push(`<b>3. “To”</b> (τῷ / τῇ / τοῖς / ταῖς): <span class="gr c-d">${phraseTxt(sp.D.k,'d',sp.D.pl)}</span> = to ${enNP(sp.D.k,sp.D.pl)}`);
+  it.scaf=steps.join('<br>')+`<br><b>${steps.length+1}. Your turn:</b> ${level>=2?'find the object, then choose the meaning.':'find the subject and object, then choose the meaning.'}`;
+  return it;
+}
+/* script items */
+function misread(w){ // trap reading: look-alike letters read as English
+  let s='';for(const ch of w.normalize('NFD')){if(/[\u0300-\u036f\u0342\u0345]/.test(ch))continue;const l=ch.toLowerCase();s+=LOOK[l]?LOOK[l].toLowerCase():(LX[l]?LX[l][4]:l)}return s;
+}
+function letterSound(g,known,isCap){
+  const l=LX[g];const G=isCap?l[1]:g;
+  let pool=uniq(known.filter(x=>x!=='ς').map(k=>LX[k][4])).filter(t=>t!==l[4]);
+  let w=shuf(pool).slice(0,3);
+  const trap=LOOK[G];if(trap&&!w.includes(trap.toLowerCase()))w=[trap.toLowerCase()].concat(w.filter(x=>x!==trap.toLowerCase())).slice(0,3);
+  return {t:'mc',m:G,big:1,q:'What sound?',a:l[4],w,why:`<span class="gr">${G}</span> is <i>${l[2]}</i>: ${l[3]}.`+(trap?` It looks like English “${trap}”, but isn’t.`:'')};
+}
+function letterRev(g,known){
+  const l=LX[g];
+  let w=shuf(known.filter(x=>x!==g&&x!=='ς'&&LX[x][4]!==l[4])).slice(0,3);
+  return {t:'mc',p:`the sound <b>${l[4]}</b>`,q:'Which letter?',a:g,w,gk:1,why:`<b>${l[4]}</b> = <span class="gr">${g}</span> (${l[2]}).`};
+}
+function wordMC(word,mean){
+  const a=translit(word);
+  let w=uniq([misread(word),a.replace(/ē/g,'e').replace(/ō/g,'o'),a.replace(/ph/,'f').replace(/ch/,'k').replace(/th/,'t'),a.replace(/s$/,'n'),a.replace(/y/,'u').replace(/o/,'a'),a.slice(0,-1)+'i'])
+    .filter(x=>flat(x)!==flat(a)||x!==a).filter(x=>x!==a);
+  w=w.filter((x,i)=>w.indexOf(x)===i).slice(0,3);
+  if(w.length<3)w=w.concat(['xx'+a,a+'s','e'+a]).slice(0,3);
+  return {t:'mc',m:word,q:'Read it: which is right?',a,w,why:`<span class="gr">${word}</span> = <b>${a}</b>${mean?' — “'+mean+'”':''}.`};
+}
+function wordType(word,mean){
+  return {t:'type',m:word,q:'Type it in English letters (macrons optional).',acc:[translit(word)],tl:1,a:translit(word),why:`<span class="gr">${word}</span> = <b>${translit(word)}</b>${mean?' — “'+mean+'”':''}.`};
+}
+function wordGuided(word,mean){
+  const it=wordMC(word,mean);const L=[...word.normalize('NFC')];const half=Math.ceil(L.length/2);
+  it.scaf='Decoded so far: '+L.slice(0,half).map(c=>`<span class="gr">${c}</span>=${translit(c)||'·'}`).join(' &nbsp;')+' … <b>finish it.</b>';
+  return it;
+}
+/* ===================================================================
+   LESSONS
+   Each lesson: teach (examples → contrast → rule → worked example)
+   → guided practice (completion problems, cues on)
+   → independent practice (cues off, interleaved review, 80% mastery)
+   =================================================================== */
+const tbl=(rows,head)=>`<table>${head?'<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>':''}${rows.map(r=>'<tr>'+r.map((c,i)=>`<td${i===0?' class="g"':''}>${c}</td>`).join('')+'</tr>').join('')}</table>`;
+const letRows=gs=>tbl(gs.map(g=>{const l=LX[g];return[l[0]+'&nbsp; '+l[1],l[2],'<b>'+l[4]+'</b>',l[3]]}),['Letter','Name','=','Sound']);
+const X=(h,rows,o)=>Object.assign({k:'ex',h,rows},o||{});
+const PAIR=(h,a,b,note,o)=>Object.assign({k:'pair',h,a,b,note},o||{});
+const WK=(h,m,steps,o)=>Object.assign({k:'worked',h,m,steps},o||{});
+const H=(h,html)=>({k:'html',h,html});
+const many=(n,f)=>{const o=[];let g=0;while(o.length<n&&g++<n*6){const x=f();if(x)o.push(x)}return o};
+
+/* ---------------- SCRIPT ---------------- */
+const SCRIPT=[
+ {t:'Letters I: the familiar ones',s:'α ε ι ο κ λ μ τ σ ς',nw:['α','ε','ι','ο','κ','λ','μ','τ','σ'],
+  words:[['κόσμος','order; world'],['καλός','beautiful'],['τέλος','end, goal'],['μέλι','honey'],['κακός','bad'],['σῖτος','grain, food'],['κάλλος','beauty']],
+  intro:'<p>These nine letters look like ours <i>and</i> sound like ours, so they cost you almost nothing to learn. That gives you real words straight away.</p><p class="tip">Ignore the small marks above letters for now (like the ´ in καλός). They are accents; we deal with them in Lesson 9.</p>',
+  extra:'<p><b>Sigma has two shapes.</b> <span class="gr sm">σ</span> inside a word, <span class="gr sm">ς</span> at the end. Same sound.</p>',
+  worked:['κόσμος',['κ = k','ό = o','σ = s (inside the word)','μ = m','ο = o','ς = s (end of the word)','→ <b>kosmos</b>: order, world. English “cosmos”, “cosmetic”.']]},
+ {t:'Letters II: new shapes',s:'π δ β γ ν',nw:['π','δ','β','γ','ν'],
+  words:[['λόγος','word'],['νόμος','law, custom'],['βίος','life'],['πόλεμος','war'],['γένος','race, kind'],['δόγμα','opinion'],['πόνος','toil, pain'],['μόνος','alone']],
+  intro:'<p>Three new shapes (π, δ, β) and two <b>traps</b>.</p>',
+  pairs:[['γ','y','γ is <b>g</b>, not y.'],['ν','v','ν is <b>n</b>, not v. This is the most common beginner mistake in the alphabet.']],
+  worked:['νόμος',['ν: looks like v, but it is <b>n</b>','ό = o','μ = m','ο = o','ς = s','→ <b>nomos</b>: law. English “astronomy” (the laws of the stars).']]},
+ {t:'Letters III: the long vowels and rho',s:'η ω ρ',nw:['η','ω','ρ'],
+  words:[['δῆμος','the people'],['μήτηρ','mother'],['πρῶτος','first'],['δῶρον','gift'],['νῆσος','island'],['σωτήρ','saviour'],['κρατήρ','mixing bowl']],
+  intro:'<p>Only three letters, because <b>all three are traps</b>. Each looks like a different English letter.</p><p>Greek has two letters for e and two for o: short (ε, ο) and long (η, ω). We mark the long ones with a line: ē, ō.</p>',
+  pairs:[['η','n','η is long <b>ē</b>, not n.'],['ω','w','ω is long <b>ō</b>, not w.'],['ρ','p','ρ is <b>r</b>, not p. (π is p.)']],
+  worked:['μήτηρ',['μ = m','ή: looks like n, but it is <b>ē</b>','τ = t','η = ē again','ρ: looks like p, but it is <b>r</b>','→ <b>mētēr</b>: mother. Latin “mater”.']]},
+ {t:'Letters IV: the breathy three',s:'θ φ χ',nw:['θ','φ','χ'],
+  words:[['θεός','god'],['φίλος','friend'],['χρόνος','time'],['θάνατος','death'],['φόβος','fear'],['χορός','dance; chorus'],['θέατρον','theatre'],['φιλόσοφος','philosopher']],
+  intro:'<p>θ, φ, χ are t, p, k with a puff of air. Hold your hand in front of your mouth and say “ho<b>th</b>ouse”, “u<b>ph</b>ill”, “ba<b>ckh</b>and”. Feel the puff? That’s the sound. (Later Greek turned them into th, f and a throaty kh; you will hear both.)</p>',
+  pairs:[['χ','x','χ is <b>ch</b> (as in “backhand”, not “church”), not x.']],
+  worked:['χρόνος',['χ: looks like x, but it is <b>ch</b>','ρ = r','ό = o','ν = n (not v!)','ο = o','ς = s','→ <b>chronos</b>: time. English “chronology”.']]},
+ {t:'Letters V: the last four',s:'ξ ψ ζ υ',nw:['ξ','ψ','ζ','υ'],
+  words:[['ψυχή','soul'],['ξένος','stranger, guest'],['μῦθος','story'],['κύκλος','circle'],['τύραννος','tyrant'],['δόξα','opinion; glory'],['ζώνη','belt'],['φύσις','nature']],
+  intro:'<p>Three letters are two sounds in one: <b>ξ = ks</b>, <b>ψ = ps</b>, <b>ζ = zd</b>. And υ is the vowel English spells with <b>y</b> (psychology, myth).</p>',
+  worked:['ψυχή',['ψ = ps','υ = y','χ = ch','ή = ē','→ <b>psychē</b>: soul. English “psychology”.']]}
+];
+const known=i=>SCRIPT.slice(0,i+1).flatMap(s=>s.nw);
+function scriptLesson(i){
+  const S=SCRIPT[i],K=known(i);
+  const teach=[H('Why start here',S.intro),H('The letters',letRows(S.nw)+(S.extra||''))];
+  if(S.pairs)teach.push({k:'html',h:'Look-alikes',html:'<div class="pairs">'+S.pairs.map(p=>`<div class="pairbox"><div class="row" style="justify-content:space-between"><span class="gr" style="font-size:44px">${p[0]}</span><span class="mute" style="font:15px system-ui">≠ English “${p[1]}”</span></div><p style="margin:2px 0">${p[2]}</p></div>`).join('')+'</div>'});
+  teach.push(WK('Worked example: reading a word',S.worked[0],S.worked[1]));
+  teach.push(X('Words you can now read',S.words.map(w=>[w[0],'<b>'+translit(w[0])+'</b> — '+w[1]]),{tip:'Read each one aloud before looking at the English.'}));
+  return {t:S.t,s:S.s,teach,
+    guided:()=>shuf(S.words).slice(0,4).map(w=>wordGuided(w[0],w[1])),
+    items:()=>shuf([].concat(
+      S.nw.map(g=>letterSound(g,K)),
+      shuf(S.nw).slice(0,Math.min(4,S.nw.length)).map(g=>letterRev(g,K)),
+      shuf(S.words).slice(0,4).map(w=>wordMC(w[0],w[1])),
+      shuf(S.words).slice(0,4).map(w=>wordType(w[0],w[1]))
+    )).slice(0,16),
+    letters:S.nw};
+}
+const LESSONS=SCRIPT.map((_,i)=>scriptLesson(i));
+
+/* 6 capitals */
+const CAPWORDS=[['ΣΩΚΡΑΤΗΣ','Socrates'],['ΠΛΑΤΩΝ','Plato'],['ΑΘΗΝΑ','Athena'],['ΣΟΦΟΚΛΗΣ','Sophocles'],['ΠΕΡΙΚΛΗΣ','Pericles'],['ΞΕΝΟΦΩΝ','Xenophon'],['ΣΠΑΡΤΗ','Sparta'],['ΚΟΡΙΝΘΟΣ','Corinth'],['ΔΗΜΟΣΘΕΝΗΣ','Demosthenes'],['ΑΡΙΣΤΟΤΕΛΗΣ','Aristotle']];
+LESSONS.push({t:'Capital letters',s:'ΓΔΘΛ… names and inscriptions',teach:[
+ H('Why capitals','<p>Ancient inscriptions used only capitals. Printed texts use them for names and the start of paragraphs. You only need three groups:</p>'),
+ X('Group 1: look and sound like English',[['Α Β Ε Ζ Ι Κ Μ Ν Ο Τ Υ','a b e z i k m n o t y']],{tip:'Capital Ν really is N. Only the small ν is a trap.'}),
+ {k:'html',h:'Group 2: traps',html:'<div class="pairs">'+[['Η','H','ē'],['Ρ','P','r'],['Χ','X','ch']].map(p=>`<div class="pairbox"><span class="gr" style="font-size:40px">${p[0]}</span> &nbsp; looks like ${p[1]} → is <b>${p[2]}</b></div>`).join('')+'</div>'},
+ X('Group 3: new shapes',[['Γ Δ Θ Λ','g d th l'],['Ξ Π Σ','x p s'],['Φ Ψ Ω','ph ps ō']],{tip:'Most are just bigger versions of the small letters you know.'}),
+ WK('Worked example','ΣΩΚΡΑΤΗΣ',['Σ = s','Ω = ō','Κ = k','Ρ: looks like P, but it is <b>r</b>','Α = a','Τ = t','Η: looks like H, but it is <b>ē</b>','Σ = s','→ <b>Sōkratēs</b>: Socrates'])],
+ guided:()=>shuf(CAPWORDS).slice(0,4).map(w=>wordGuided(w[0],w[1])),
+ items:()=>shuf([].concat(['Γ','Δ','Θ','Λ','Ξ','Π','Σ','Φ','Ψ','Ω','Η','Ρ','Χ'].map(C=>letterSound(LET.find(l=>l[1]===C&&l[0]!=='ς')[0],ALLL,true)).slice(0,8),
+   shuf(CAPWORDS).slice(0,4).map(w=>wordMC(w[0],w[1])),shuf(CAPWORDS).slice(0,4).map(w=>wordType(w[0],w[1])))).slice(0,16)});
+const ALLL=LET.map(l=>l[0]).filter(x=>x!=='ς');
+
+/* 7 breathings */
+const BRW=[['ἵππος','horse'],['ἀγαθός','good'],['ἡμέρα','day'],['ὕδωρ','water'],['ῥήτωρ','public speaker'],['ἱστορία','inquiry, history'],['ὁδός','road'],['ἄνθρωπος','human being'],['ἀρετή','excellence'],['ἥλιος','sun'],['ὀρθός','straight'],['ἑπτά','seven']];
+LESSONS.push({t:'Breathings: the h sound',s:'ἁ vs ἀ',teach:[
+ X('Look at the first letter',[['ἵππος','<b>h</b>ippos — horse'],['ἡμέρα','<b>h</b>ēmera — day'],['ὁδός','<b>h</b>odos — road'],['ἀγαθός','agathos — good'],['ἄνθρωπος','anthrōpos — human being'],['ὀρθός','orthos — straight']],{intro:'<p>Every word that starts with a vowel has a tiny mark on it. Compare the top three with the bottom three.</p>'}),
+ PAIR('The only difference',['ὁ','<b>h</b>o — the mark opens to the right, like c'],['ὀ','o — the mark closes, like an apostrophe ’'],'<b>Rough breathing</b> ‘ = say h. <b>Smooth breathing</b> ’ = say nothing.'),
+ X('Two habits',[['ὕδωρ','<b>h</b>ydōr — water'],['ῥήτωρ','<b>rh</b>ētōr — speaker']],{tip:'A word starting with υ or ρ always has a rough breathing. That is why English writes <b>h</b>ydro- and <b>rh</b>etoric.'}),
+ WK('Worked example','ἱστορία',['First letter ἱ: is the mark open (‘) or closed (’)?','Open, like c → rough → add <b>h</b>','ι σ τ ο ρ ί α = i s t o r i a','→ <b>historia</b>: inquiry. English “history”.'])],
+ guided:()=>shuf(BRW).slice(0,4).map(w=>wordGuided(w[0],w[1])),
+ items:()=>shuf([].concat(
+   shuf(BRW).slice(0,6).map(w=>{const r=roughStart(w[0])||/^ῥ/.test(w[0]);return {t:'mc',m:w[0],q:'Does it start with an h sound?',a:r?'Yes: rough breathing ‘':'No: smooth breathing ’',w:[r?'No: smooth breathing ’':'Yes: rough breathing ‘','Only if the accent is on it','Only at the start of a sentence'],why:`<span class="gr">${w[0]}</span> = <b>${translit(w[0])}</b>.`}}),
+   shuf(BRW).slice(0,4).map(w=>wordMC(w[0],w[1])),shuf(BRW).slice(0,5).map(w=>wordType(w[0],w[1])))).slice(0,15)});
+
+/* 8 diphthongs etc */
+const DW=[['παιδεία','education'],['εἰρήνη','peace'],['οἶκος','house'],['οὐρανός','sky, heaven'],['αὐτός','self'],['εὑρίσκω','I find'],['ἄγγελος','messenger'],['ἀνάγκη','necessity'],['μοῦσα','Muse'],['Ζεύς','Zeus'],['οἱ','the (plural)'],['ἔλεγχος','refutation']];
+LESSONS.push({t:'Letter pairs',s:'αι ει οι ου αυ ευ · γγ · ᾳ ῃ ῳ',teach:[
+ X('Two vowels, one sound',[['παιδεία','p<b>ai</b>d<b>ei</b>a — education'],['οἶκος','<b>oi</b>kos — house'],['οὐρανός','<b>ou</b>ranos — sky'],['αὐτός','<b>au</b>tos — self'],['Ζεύς','Z<b>eu</b>s']]),
+ H('The six pairs',tbl([['αι','ai','“aisle”'],['ει','ei','“they”'],['οι','oi','“oil”'],['ου','ou','“food”'],['αυ','au','“how”'],['ευ','eu','e + oo, run together']],['Pair','=','Sound like'])+'<p class="tip">With a pair, the breathing and accent sit on the <b>second</b> letter: <span class="gr sm">οἱ</span> = hoi, <span class="gr sm">εὑρίσκω</span> = heuriskō.</p>'),
+ PAIR('Double gamma',['ἄγγελος','a<b>ng</b>elos — messenger (angel)'],['ἀνάγκη','ana<b>nk</b>ē — necessity'],'Before γ, κ, χ or ξ, a γ is said <b>n</b>.'),
+ H('The tiny iota underneath','<div class="gr mid">ᾳ &nbsp; ῃ &nbsp; ῳ</div><p>An <b>iota subscript</b> is a small ι written under a long vowel. You don’t pronounce it, but it matters for grammar. You will meet it constantly in <span class="gr sm">τῷ</span> “to the”.</p>'),
+ WK('Worked example','εὑρίσκω',['ευ is a pair: <b>eu</b>','Rough breathing on the υ belongs to the whole pair → <b>h</b>eu','ρ ί σ κ ω = r i s k ō','→ <b>heuriskō</b>: I find. “Eureka!” = I have found it.'])],
+ guided:()=>shuf(DW).slice(0,4).map(w=>wordGuided(w[0],w[1])),
+ items:()=>shuf([].concat(shuf(DW).slice(0,6).map(w=>wordMC(w[0],w[1])),shuf(DW).slice(0,6).map(w=>wordType(w[0],w[1])),[
+  {t:'mc',m:'γγ',big:1,q:'How is it said?',a:'ng',w:['gg','gy','nn'],why:'γ before γ, κ, χ, ξ = n. ἄγγελος = angelos.'},
+  {t:'mc',m:'τῷ',big:1,q:'The mark under the ω is…',a:'an iota subscript (silent)',w:['a comma','a breathing','a sign that ω is short'],why:'A small ι written underneath. Not pronounced.'},
+  {t:'mc',m:'ου',big:1,q:'Sounds like…',a:'oo in “food”',w:['o + y','ow in “how”','oi in “oil”'],why:'ου = ou, as in “food”.'}])).slice(0,15)});
+
+/* 9 accents & punctuation */
+LESSONS.push({t:'Accents and punctuation',s:'´ ` ῀ · ;',teach:[
+ PAIR('Same word, different mark',['θεός','god (at the end of a sentence)'],['θεὸς λέγει','the god says'],'An acute ´ on the last syllable turns grave ` when another word follows. <b>Same word.</b> You can treat ´ and ` as the same.'),
+ H('What to do with accents','<p>There are three: acute <span class="gr sm">ά</span>, grave <span class="gr sm">ὰ</span>, circumflex <span class="gr sm">ᾶ</span>. For reading, <b>stress the syllable that has one and move on</b>. They only matter when they are the sole difference between two words:</p>'+tbl([['ἡ','the (feminine)'],['ἤ','or'],['οὐ','not'],['οὗ','where']],['Word','Meaning'])),
+ PAIR('Punctuation: two surprises',['τίς εἶ;','Who are you?  ( ; = question mark )'],['λέγει·','he says:  ( · = colon or semicolon )'],'Commas and full stops are the same as ours.')],
+ guided:()=>[
+  {t:'mc',m:'τίς εἶ;',scaf:'Look at the last mark: in Greek, ; is the question mark.',q:'What kind of sentence is it?',a:'a question',w:['a statement','a list','a command'],why:'; = ?'},
+  {t:'mc',m:'θεὸς',scaf:'Remember: ´ becomes ` when another word follows. The letters are what matter.',q:'Is this the same word as θεός?',a:'Yes',w:['No','Only in poetry','Only in the plural'],why:'Same word, accent changed because another word follows.'}],
+ items:()=>shuf([
+  {t:'mc',m:'ὁ θεὸς λέγει;',q:'What does the last mark tell you?',a:'It is a question',w:['It is a pause','It is a list','Nothing'],why:'; is the Greek question mark.'},
+  {t:'mc',m:'λέγει·',q:'The raised dot · is…',a:'a colon or semicolon',w:['a full stop','a question mark','a sign of the plural'],why:'· = colon / semicolon.'},
+  {t:'mc',m:'ἤ',big:1,q:'Meaning?',a:'or',w:['the (feminine)','not','where'],why:'ἤ (with breathing and accent) = or. ἡ = the.'},
+  {t:'mc',m:'ἡ',big:1,q:'Meaning?',a:'the (feminine)',w:['or','where','not'],why:'ἡ = the (feminine).'},
+  {t:'mc',m:'οὐ',big:1,q:'Meaning?',a:'not',w:['where','or','the'],why:'οὐ = not. οὗ = where.'},
+  {t:'mc',m:'οὗ',big:1,q:'Meaning?',a:'where',w:['not','or','the'],why:'οὗ (rough breathing, circumflex) = where.'},
+  {t:'mc',m:'ἀδελφὸς',q:'Same word as ἀδελφός?',a:'Yes — the accent changes before another word',w:['No — different word','No — this one is plural','Yes, but it means “sister”'],why:'´ → ` before another word.'},
+  {t:'mc',m:'τὸν',q:'Same word as τόν?',a:'Yes',w:['No','Only in questions','Only in poetry'],why:'Grave = acute that has another word after it.'},
+  {t:'mc',m:'ᾶ',big:1,q:'The mark ~ is called…',a:'circumflex',w:['rough breathing','iota subscript','grave'],why:'῀ is the circumflex.'},
+  {t:'mc',m:'ἵππος',q:'Which mark tells you to say h?',a:'‘ (the open breathing)',w:['´ (the accent)','both','neither'],why:'Rough breathing ‘ = h. The ´ is the accent.'},
+  {t:'mc',m:'τίς;',q:'Meaning?',a:'who?',w:['who.','where?','not?'],why:'τίς = who; ; = ?'},
+  {t:'mc',m:'οὐ … ἤ …',q:'Which word means “or”?',a:'ἤ',w:['οὐ','both','neither'],gk:0,why:'ἤ = or; οὐ = not.'}]).concat(many(4,()=>{const k=rnd(Object.keys(N));const f=rnd(N[k].sg.concat(N[k].pl));return f===grv(f)?null:wordType(grv(f),'')})).slice(0,15)});
+
+/* ---------------- GRAMMAR ---------------- */
+const G=(t,s,cfg,teach,newVocab,extraItems,gcfg)=>({t,s,cfg,teach,newVocab,grammar:1,
+  guided:()=>{const c=Object.assign({},cfg,gcfg||{});return many(2,()=>itGuided(c,2)).concat(many(2,()=>itGuided(c,1)))},
+  items:()=>shuf([].concat(
+    many(6,()=>itMeaning(cfg)),many(3,()=>itGreekChoice(cfg)),many(3,()=>itBuild(cfg)),
+    many(2,()=>itForm(cfg)),newVocab&&newVocab.length?many(2,()=>itVocab(newVocab)):[],extraItems?extraItems():[]
+  ))});
+
+const C10={nouns:['ἄνθρωπος','ἵππος'],verbs:['βλέπει','διώκει'],orders:['SOV'],cases:['n','a'],focus:['swap','verb']};
+LESSONS.push(G('“The” tells you who does what','ὁ · τόν',C10,[
+ X('Read these',[['[n:ὁ ἄνθρωπος] [a:τὸν ἵππον] [v:βλέπει].','The man sees the horse.'],['[n:ὁ ἵππος] [a:τὸν ἄνθρωπον] [v:βλέπει].','The horse sees the man.'],['[n:ὁ ἵππος] [a:τὸν ἄνθρωπον] [v:διώκει].','The horse chases the man.']],{key:1,intro:'<p>Tap any Greek word to see what it means. The colours are there to help you notice; they fade later.</p>'}),
+ PAIR('Spot the one difference',['[n:ὁ ἄνθρωπος] [a:τὸν ἵππον] [v:βλέπει].','The man sees the horse.'],['[a:τὸν ἄνθρωπον] … [n:ὁ ἵππος]','…the horse sees the man.'],'<b>ὁ … ‑ος</b> = the one doing it (subject). <b>τόν … ‑ον</b> = the one it’s done to (object).',{key:1}),
+ WK('Worked example','[a:τὸν ἵππον] [n:ὁ ἄνθρωπος] [v:διώκει].',['Find the verb: <b>διώκει</b> = chases','Find ὁ … ‑ος: <b>ὁ ἄνθρωπος</b> = the man → the chaser','Find τόν … ‑ον: <b>τὸν ἵππον</b> = the horse → the one chased','→ The man chases the horse. (It came first, but it’s still the object.)'],{key:1})
+],['ἄνθρωπος','ἵππος','βλέπει','διώκει']));
+
+const C11={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος'],verbs:['βλέπει','διώκει','ἔχει'],orders:['SOV','OSV','SVO','OVS'],cases:['n','a'],focus:['swap']};
+LESSONS.push(G('Word order is free','order changes, meaning doesn’t',C11,[
+ X('Same meaning, four orders',[['[n:ὁ δοῦλος] [a:τὸν ἵππον] [v:ἔχει].','The slave has the horse.'],['[a:τὸν ἵππον] [n:ὁ δοῦλος] [v:ἔχει].','The slave has the horse.'],['[n:ὁ δοῦλος] [v:ἔχει] [a:τὸν ἵππον].','The slave has the horse.'],['[a:τὸν ἵππον] [v:ἔχει] [n:ὁ δοῦλος].','The slave has the horse.']],{key:1,intro:'<p>English relies on word order. Greek relies on endings, so the words can move.</p>'}),
+ PAIR('Order same, meaning flipped',['[n:ὁ ἀδελφὸς] [a:τὸν φίλον] [v:διώκει].','The brother chases the friend.'],['[a:τὸν ἀδελφὸν] [n:ὁ φίλος] [v:διώκει].','The friend chases the brother.'],'Only the endings changed, and the meaning flipped. <b>Trust the endings, never the position.</b>',{key:1}),
+ X('New words',[['ὁ δοῦλος','slave'],['ὁ ἀδελφός','brother'],['ὁ φίλος','friend'],['ἔχει','has']]),
+ WK('Worked example','[a:τὸν φίλον] [v:βλέπει] [n:ὁ ἀδελφός].',['Verb: <b>βλέπει</b> = sees','Subject (ὁ … ‑ος): <b>ὁ ἀδελφός</b> = the brother','Object (τόν … ‑ον): <b>τὸν φίλον</b> = the friend','→ The brother sees the friend.'],{key:1})
+],['δοῦλος','ἀδελφός','φίλος','ἔχει']));
+
+const C12={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','θεός'],verbs:['βλέπει','διώκει','ἔχει'],orders:['SOV','OSV','SVO'],cases:['n','a','g'],gen:.85,focus:['gswap','swap','gmove']};
+LESSONS.push(G('“Of the”','τοῦ … ‑ου',C12,[
+ X('Read these',[['[n:ὁ ἵππος] [g:τοῦ ἀδελφοῦ]','the horse of the brother (the brother’s horse)'],['[n:ὁ φίλος] [g:τοῦ θεοῦ]','the friend of the god'],['[n:ὁ δοῦλος] [a:τὸν ἵππον] [g:τοῦ φίλου] [v:ἔχει].','The slave has the horse of the friend.']],{key:1}),
+ PAIR('One ending, different job',['[a:τὸν ἀδελφὸν] [v:βλέπει]','…sees the brother'],['[g:τοῦ ἀδελφοῦ]','of the brother'],'<b>τοῦ … ‑ου</b> = “of the”. It belongs to the noun it sits next to.',{key:1}),
+ H('The pattern so far',tbl([['ὁ λόγ<b>ος</b>','subject'],['τὸν λόγ<b>ον</b>','object'],['τοῦ λόγ<b>ου</b>','of the …']],['Form','Job'])),
+ WK('Worked example','[n:ὁ ἄνθρωπος] [a:τὸν ἵππον] [g:τοῦ θεοῦ] [v:βλέπει].',['Verb: βλέπει = sees','Subject: ὁ ἄνθρωπος = the man','Object: τὸν ἵππον = the horse','τοῦ θεοῦ sits next to the horse = of the god','→ The man sees the horse of the god.'],{key:1})
+],['θεός'],()=>many(2,()=>itFormRev(C12))));
+
+const C13={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','θεός','λόγος'],verbs:['πέμπει','λέγει','γράφει','βλέπει'],orders:['SOV','OSV','SVO'],cases:['n','a','g','d'],dat:.9,gen:.2,focus:['dswap','swap']};
+LESSONS.push(G('“To / for the”','τῷ … ‑ῳ',C13,[
+ X('Read these',[['[n:ὁ ἀδελφὸς] [d:τῷ φίλῳ] [a:τὸν ἵππον] [v:πέμπει].','The brother sends the horse to the friend.'],['[n:ὁ δοῦλος] [d:τῷ ἀνθρώπῳ] [a:τὸν λόγον] [v:λέγει].','The slave says the word to the man.']],{key:1}),
+ PAIR('Who receives?',['[n:ὁ φίλος] [d:τῷ ἀδελφῷ] [a:τὸν ἵππον] [v:πέμπει].','The friend sends the horse to the brother.'],['[n:ὁ ἀδελφὸς] [d:τῷ φίλῳ] [a:τὸν ἵππον] [v:πέμπει].','The brother sends the horse to the friend.'],'<b>τῷ … ‑ῳ</b> = to / for the. Note the iota subscript.',{key:1}),
+ H('The full singular',tbl([['ὁ λόγ<b>ος</b>','subject'],['τὸν λόγ<b>ον</b>','object'],['τοῦ λόγ<b>ου</b>','of the …'],['τῷ λόγ<b>ῳ</b>','to / for the …']],['Form','Job'])+tbl([['ὁ λόγος','word, speech'],['πέμπει','sends'],['λέγει','says'],['γράφει','writes']],['New','Meaning'])),
+ WK('Worked example','[d:τῷ θεῷ] [n:ὁ ἄνθρωπος] [a:τὸν λόγον] [v:γράφει].',['Verb: γράφει = writes','Subject: ὁ ἄνθρωπος = the man','Object: τὸν λόγον = the speech','τῷ θεῷ = to / for the god','→ The man writes the speech for the god.'],{key:1})
+],['λόγος','πέμπει','λέγει','γράφει'],()=>many(2,()=>itFormRev(C13))));
+
+const C14={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','ἀδελφή','ἐπιστολή','νίκη','τέχνη'],verbs:['βλέπει','διώκει','ἔχει','λαμβάνει','γράφει'],orders:['SOV','OSV','SVO'],cases:['n','a'],focus:['swap']};
+const FEM14=['ἀδελφή','ἐπιστολή','νίκη','τέχνη'];
+LESSONS.push(G('Feminine nouns','ἡ · τήν',Object.assign({},C14),[
+ X('Read these',[['[n:ἡ ἀδελφὴ] [a:τὴν ἐπιστολὴν] [v:γράφει].','The sister writes the letter.'],['[n:ὁ ἀδελφὸς] [a:τὴν ἀδελφὴν] [v:βλέπει].','The brother sees the sister.'],['[n:ἡ ἀδελφὴ] [a:τὸν ἀδελφὸν] [v:διώκει].','The sister chases the brother.']],{key:1}),
+ PAIR('Same logic, new sounds',['[n:ὁ] … ‑ος  /  [a:τόν] … ‑ον','masculine'],['[n:ἡ] … ‑η  /  [a:τήν] … ‑ην','feminine'],'Every noun has a gender (masculine, feminine, neuter), and it’s grammatical, not about meaning. Learn each noun <i>with</i> its “the”.',{key:1}),
+ X('New words',[['ἡ ἀδελφή','sister'],['ἡ ἐπιστολή','letter'],['ἡ νίκη','victory'],['ἡ τέχνη','skill'],['λαμβάνει','takes']]),
+ WK('Worked example','[a:τὴν νίκην] [n:ὁ δοῦλος] [v:λαμβάνει].',['Verb: λαμβάνει = takes','ὁ … ‑ος: ὁ δοῦλος = the slave (subject)','τήν … ‑ην: τὴν νίκην = the victory (object)','→ The slave takes the victory.'],{key:1})
+],['ἀδελφή','ἐπιστολή','νίκη','τέχνη','λαμβάνει'],null));
+LESSONS[LESSONS.length-1].cfg.nouns=C14.nouns;
+
+const C15={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','θεός','ἀδελφή','ἐπιστολή','νίκη','τέχνη','φωνή'],verbs:['βλέπει','ἔχει','πέμπει','γράφει','λαμβάνει'],orders:['SOV','OSV','SVO'],cases:['n','a','g','d'],gen:.5,dat:.6,focus:['gswap','dswap','swap']};
+LESSONS.push(G('Feminine “of” and “to”','τῆς … ‑ης · τῇ … ‑ῃ',C15,[
+ X('Read these',[['[n:ἡ φωνὴ] [g:τῆς ἀδελφῆς]','the voice of the sister'],['[n:ὁ δοῦλος] [d:τῇ ἀδελφῇ] [a:τὴν ἐπιστολὴν] [v:πέμπει].','The slave sends the letter to the sister.']],{key:1}),
+ H('Side by side',tbl([['ὁ / ἡ','subject'],['τόν / τήν','object'],['τοῦ / τῆς','of the'],['τῷ / τῇ','to / for the']],['Masc. / Fem.','Job'])+'<p class="tip">The “the” words do the heavy lifting. If you know the article, you know the job.</p>'),
+ X('New word',[['ἡ φωνή','voice']]),
+ WK('Worked example','[n:ὁ ἀδελφὸς] [a:τὴν τέχνην] [g:τῆς ἀδελφῆς] [v:ἔχει].',['Verb: ἔχει = has','Subject: ὁ ἀδελφός = the brother','Object: τὴν τέχνην = the skill','τῆς ἀδελφῆς = of the sister','→ The brother has the skill of the sister.'],{key:1})
+],['φωνή'],()=>many(2,()=>itFormRev(C15))));
+
+const C16={nouns:['ἄνθρωπος','δοῦλος','ἀδελφός','φίλος','ἀδελφή','τέκνον','δῶρον','βιβλίον','ἐπιστολή'],verbs:['βλέπει','φέρει','ἔχει','πέμπει','λαμβάνει'],orders:['SOV','OSV','SVO'],cases:['n','a','g','d'],dat:.4,gen:.2,focus:['swap','dswap']};
+LESSONS.push(G('Neuter nouns','τό … ‑ον',C16,[
+ X('Read these',[['[n:τὸ τέκνον] [a:τὸν ἀδελφὸν] [v:βλέπει].','The child sees the brother.'],['[n:ὁ δοῦλος] [a:τὸ δῶρον] [v:φέρει].','The slave carries the gift.'],['[n:ἡ ἀδελφὴ] [d:τῷ τέκνῳ] [a:τὸ βιβλίον] [v:πέμπει].','The sister sends the book to the child.']],{key:1}),
+ PAIR('The catch',['[n:τὸ τέκνον] … ','the child (subject)'],['… [a:τὸ τέκνον]','the child (object)'],'Neuter subject and object look <b>identical</b>. Let the other noun decide: if the other one is clearly ὁ / ἡ, the neuter must be the object, and vice versa.',{key:1}),
+ X('New words',[['τὸ τέκνον','child'],['τὸ δῶρον','gift'],['τὸ βιβλίον','book'],['φέρει','carries']]),
+ WK('Worked example','[a:τὸ βιβλίον] [n:ὁ φίλος] [v:λαμβάνει].',['Verb: λαμβάνει = takes','ὁ φίλος is clearly the subject (ὁ)','So τὸ βιβλίον must be the object','→ The friend takes the book.'],{key:1})
+],['τέκνον','δῶρον','βιβλίον','φέρει'],()=>many(2,()=>itFormRev(C16))));
+
+const C17={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','ἀδελφή','τέκνον','δῶρον','βιβλίον','ἐπιστολή','νίκη'],verbs:['βλέπει','ἔχει','φέρει','ἄγει','λαμβάνει','διώκει'],orders:['SOV','OSV','SVO'],cases:['n','a','g','d'],neg:.55,kai:.4,focus:['neg','swap']};
+LESSONS.push(G('“And” and “not”','καί · οὐ / οὐκ / οὐχ',C17,[
+ X('Read these',[['[n:ὁ δοῦλος] [a:τὸν ἵππον] καὶ [a:τὸ τέκνον] [v:ἄγει].','The slave leads the horse and the child.'],['[n:ἡ ἀδελφὴ] [a:τὸ δῶρον] οὐ [v:λαμβάνει].','The sister does not take the gift.'],['[n:ὁ φίλος] [a:τὴν ἐπιστολὴν] οὐκ [v:ἔχει].','The friend does not have the letter.']],{key:1}),
+ PAIR('Three spellings of “not”',['οὐ [v:λαμβάνει]','before a consonant'],['οὐκ [v:ἔχει]  ·  οὐχ ἑπτά','before a vowel: smooth ’ → οὐκ; rough ‘ → οὐχ (“not seven”)'],'Just for ease of pronunciation. Same word. It sits right before the verb it denies.'),
+ X('New word',[['ἄγει','leads'],['καί','and (also: even, also)']]),
+ WK('Worked example','[a:τὸν ἵππον] οὐκ [v:ἄγει] [n:ὁ ἀδελφός].',['Verb: ἄγει = leads','οὐκ right before it → does <i>not</i> lead','Subject: ὁ ἀδελφός','Object: τὸν ἵππον','→ The brother does not lead the horse.'],{key:1})
+],['ἄγει'],()=>[{t:'mc',p:'not, before ἔχει',q:'Which form?',a:'οὐκ',w:['οὐ','οὐχ','οὗ'],gk:1,why:'ἔχει has a smooth breathing → οὐκ.'},{t:'mc',p:'not, before ἵππον',q:'Which form?',a:'οὐχ',w:['οὐκ','οὐ','ἤ'],gk:1,why:'ἵππον has a rough breathing → οὐχ.'}]));
+
+const C18={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','ἀδελφή','ἐπιστολή','δῶρον','βιβλίον','τέκνον'],verbs:['βλέπει','διώκει','ἔχει','φέρει','λαμβάνει'],orders:['SOV','OSV','SVO'],cases:['n','a'],plCases:['n','a'],pl:.6,focus:['numS','numO','swap']};
+LESSONS.push(G('Plurals: subject and object','οἱ αἱ τά · τούς τάς τά · ‑ουσι(ν)',C18,[
+ X('Read these',[['[n:οἱ δοῦλοι] [a:τοὺς ἵππους] [v:διώκουσιν].','The slaves chase the horses.'],['[n:αἱ ἀδελφαὶ] [a:τὰς ἐπιστολὰς] [v:ἔχουσιν].','The sisters have the letters.'],['[n:ὁ φίλος] [a:τὰ δῶρα] [v:φέρει].','The friend carries the gifts.']],{key:1}),
+ PAIR('One or many',['[n:ὁ δοῦλος] [a:τὸν ἵππον] [v:διώκει].','The slave chases the horse.'],['[n:οἱ δοῦλοι] [a:τὸν ἵππον] [v:διώκουσιν].','The slaves chase the horse.'],'Plural subject → the verb changes too: <b>‑ει</b> (he/she/it) → <b>‑ουσι(ν)</b> (they). The ν appears before a vowel or at the end.',{key:1}),
+ H('Plural table',tbl([['οἱ λόγ<b>οι</b>','αἱ ψυχ<b>αί</b>','τὰ δῶρ<b>α</b>','subject'],['τοὺς λόγ<b>ους</b>','τὰς ψυχ<b>άς</b>','τὰ δῶρ<b>α</b>','object']],['Masc.','Fem.','Neut.','Job'])),
+ WK('Worked example','[a:τὰ βιβλία] [n:αἱ ἀδελφαὶ] [v:λαμβάνουσιν].',['Verb: λαμβάνουσιν = <b>they</b> take','Subject: αἱ ἀδελφαί = the sisters (plural, matches “they”)','Object: τὰ βιβλία = the books','→ The sisters take the books.'],{key:1})
+],[],()=>[{t:'mc',m:'[v:ἔχουσιν]',q:'Who?',a:'they',w:['he / she / it','we','you'],why:'‑ουσι(ν) = they.'},{t:'mc',m:'[v:βλέπει]',q:'Who?',a:'he / she / it',w:['they','I','you'],why:'‑ει = he / she / it.'}]));
+
+const C19={nouns:['ἄνθρωπος','ἵππος','δοῦλος','ἀδελφός','φίλος','θεός','ἀδελφή','ἐπιστολή','δῶρον','βιβλίον','τέκνον'],verbs:['βλέπει','ἔχει','πέμπει','φέρει','λαμβάνει'],orders:['SOV','OSV','SVO'],cases:['n','a','g','d'],plCases:['n','a','g','d'],pl:.5,gen:.5,dat:.6,focus:['numG','numD','gswap','dswap']};
+LESSONS.push(G('Plurals: “of” and “to”','τῶν · τοῖς / ταῖς',C19,[
+ X('Read these',[['[n:ὁ ἵππος] [g:τῶν ἀδελφῶν]','the horse of the brothers'],['[n:ὁ ἄνθρωπος] [d:τοῖς φίλοις] [a:τὰ δῶρα] [v:πέμπει].','The man sends the gifts to the friends.'],['[n:ἡ ἀδελφὴ] [d:ταῖς ἀδελφαῖς] [a:τὰ βιβλία] [v:φέρει].','The sister carries the books to the sisters.']],{key:1}),
+ H('Two shortcuts','<p><span class="gr sm c-g">τῶν … ‑ων</span> = “of the …” in <b>every</b> gender.</p><p><span class="gr sm c-d">τοῖς … ‑οις</span> / <span class="gr sm c-d">ταῖς … ‑αις</span> = “to / for the …”.</p>'+tbl([['οἱ','αἱ','τά','subject'],['τούς','τάς','τά','object'],['τῶν','τῶν','τῶν','of the'],['τοῖς','ταῖς','τοῖς','to / for the']],['M','F','N','Job'])),
+ WK('Worked example','[n:οἱ δοῦλοι] [d:τῷ θεῷ] [a:τὰ δῶρα] [g:τῶν ἀνθρώπων] [v:φέρουσιν].',['Verb: φέρουσιν = they carry','Subject: οἱ δοῦλοι = the slaves','Object: τὰ δῶρα = the gifts','τῶν ἀνθρώπων = of the men','τῷ θεῷ = to the god','→ The slaves carry the gifts of the men to the god.'],{key:1})
+],[],()=>many(3,()=>itFormRev(C19))));
+
+/* 20 reading */
+const STORY=[
+ ['[n:ὁ Φίλιππος] [a:ἵππον] [v:ἔχει].','Philip has a horse.'],
+ ['[n:ὁ δὲ ἵππος] οὐ [v:μένει], ἀλλὰ [v:φεύγει].','But the horse does not stay, but runs away.'],
+ ['[n:ὁ οὖν Φίλιππος] [a:τὸν ἵππον] [v:διώκει].','So Philip chases the horse.'],
+ ['[n:ὁ δὲ ἀδελφὸς] [g:τοῦ Φιλίππου] [a:τὸν ἵππον] [v:λαμβάνει]','And Philip’s brother catches the horse'],
+ ['καὶ [a:τὸν ἵππον] [d:τῷ Φιλίππῳ] [v:ἄγει].','and leads the horse to Philip.'],
+ ['[n:ὁ οὖν Φίλιππος] [d:τῷ ἀδελφῷ] [a:δῶρον] [v:φέρει].','So Philip brings a gift to his brother.']];
+LESSONS.push({t:'First reading: Philip and the horse',s:'a connected story',grammar:1,teach:[
+ X('Before you read: new words',[['ὁ Φίλιππος','Philip (names often take “the”)'],['μένει','stays'],['φεύγει','runs away'],['ἀλλά','but'],['δέ','and, but — always the 2nd word'],['οὖν','so, therefore — always the 2nd word'],['ἵππον (no “the”)','<i>a</i> horse']],{intro:'<p>Learning the new words first means that while reading you can spend your attention on the sentences.</p>'}),
+ ...STORY.map((s,i)=>WK(`Sentence ${i+1} of ${STORY.length}`,s[0],['→ '+s[1]],{key:1,story:1})),
+ {k:'html',h:'The whole story (no colours)',html:'<div class="gr" style="font-size:24px;line-height:1.9">'+mk(STORY.map(s=>s[0]).join(' '),false)+'</div><p class="tip">Read it straight through, aloud if you can. Tap any word you’ve forgotten.</p>'}],
+ guided:()=>[
+  {t:'mc',m:STORY[1][0],scaf:'δέ = but (2nd word). οὐ μένει = does not stay. ἀλλά = but.',q:'What does it mean?',a:'But the horse does not stay, but runs away.',w:['The horse stays and does not run away.','But Philip does not stay, but runs away.','The horse runs away and stays.'],why:STORY[1][1]},
+  {t:'mc',m:STORY[3][0],scaf:'Subject: ὁ ἀδελφός. Then τοῦ Φιλίππου = of Philip.',q:'Who catches the horse?',a:'Philip’s brother',w:['Philip','the horse’s brother','a slave'],why:STORY[3][1]}],
+ items:()=>shuf([
+  {t:'mc',m:STORY[0][0],q:'Meaning?',a:'Philip has a horse.',w:['The horse has Philip.','Philip sees the horse.','Philip has the horses.'],why:'No “the” on ἵππον → “a horse”.'},
+  {t:'mc',m:STORY[2][0],q:'Meaning?',a:'So Philip chases the horse.',w:['So the horse chases Philip.','But Philip does not chase the horse.','So Philip catches the horse.'],why:STORY[2][1]},
+  {t:'mc',m:STORY[4][0],q:'Meaning?',a:'and leads the horse to Philip.',w:['and Philip leads the horse.','and leads Philip to the horse.','and keeps Philip’s horse.'],why:'τῷ Φιλίππῳ = to Philip.'},
+  {t:'mc',m:STORY[5][0],q:'Meaning?',a:'So Philip brings a gift to his brother.',w:['So the brother brings a gift to Philip.','So Philip takes his brother’s gift.','But Philip does not bring a gift.'],why:STORY[5][1]},
+  {t:'mc',m:'[n:ὁ δὲ ἵππος]',q:'Why is δέ second?',a:'δέ is never the first word',w:['It is a mistake','It marks a question','It means “the”'],why:'δέ and οὖν always come second in their clause.'},
+  {t:'mc',p:'Who runs away in the story?',q:'',a:'the horse',w:['Philip','the brother','a slave'],why:'ὁ δὲ ἵππος … φεύγει.'},
+  {t:'mc',p:'Who receives the gift at the end?',q:'',a:'Philip’s brother',w:['Philip','the horse','a friend'],why:'τῷ ἀδελφῷ δῶρον φέρει.'},
+  {t:'type',m:'φεύγει',q:'Type the meaning in English.',acc:['runs away','flees','escapes','run away','flee'],a:'runs away',why:'φεύγει = runs away.'},
+  {t:'type',m:'μένει',q:'Type the meaning in English.',acc:['stays','remains','waits','stay','remain','wait'],a:'stays',why:'μένει = stays.'},
+  {t:'type',m:'ἀλλά',q:'Type the meaning in English.',acc:['but'],a:'but',why:'ἀλλά = but.'},
+  {t:'build',p:'Philip chases the horse.',q:'Build it in Greek.',chunks:['ὁ Φίλιππος','τὸν ἵππον','διώκει'],extra:['τὸν Φίλιππον','ὁ ἵππος','διώκουσι(ν)'],glue:[],why:'ὁ Φίλιππος τὸν ἵππον διώκει.'},
+  {t:'build',p:'The brother leads the horse to Philip.',q:'Build it in Greek.',chunks:['ὁ ἀδελφός','τὸν ἵππον','τῷ Φιλίππῳ','ἄγει'],extra:['τοῦ Φιλίππου','τὸν ἀδελφόν','ὁ ἵππος'],glue:[],why:'ὁ ἀδελφὸς τῷ Φιλίππῳ τὸν ἵππον ἄγει.'}
+ ]).concat(many(3,()=>itMeaning(C19)))});
+
+/* ===================================================================
+   v2.2 BATCH 2 — persons, εἰμί, adjectives, prepositions, reading 2
+   =================================================================== */
+Object.assign(N,{
+ 'ἀγρός':{g:'m',en:['field','fields'],acc:['field','farm','countryside','fields'],sg:['ἀγρός','ἀγρόν','ἀγροῦ','ἀγρῷ'],pl:['ἀγροί','ἀγρούς','ἀγρῶν','ἀγροῖς'],place:1},
+ 'οἶκος':{g:'m',en:['house','houses'],acc:['house','home'],sg:['οἶκος','οἶκον','οἴκου','οἴκῳ'],pl:['οἶκοι','οἴκους','οἴκων','οἴκοις'],place:1},
+ 'κώμη':{g:'f',en:['village','villages'],acc:['village'],sg:['κώμη','κώμην','κώμης','κώμῃ'],pl:['κῶμαι','κώμας','κωμῶν','κώμαις'],place:1}
+});
+Object.assign(VB,{
+ 'βαδίζει':{pl:'βαδίζουσι',en:['walks','walk'],acc:['walk','walks','go','goes'],obj:[],cls:'go'},
+ 'φεύγει':{pl:'φεύγουσι',en:['flees','flee'],acc:['flee','flees','run away','runs away','escape','escapes'],obj:[],cls:'go'},
+ 'μένει':{pl:'μένουσι',en:['stays','stay'],acc:['stay','stays','wait','waits','remain','remains'],obj:[],cls:'stay'}
+});
+['ἄγει','φέρει','πέμπει'].forEach(v=>VB[v].go=1);
+
+/* ---------- persons ---------- */
+const END=['ω','εις','ει','ομεν','ετε','ουσι'];
+const PERS_EN=['I','you (sg.)','he','we','you (pl.)','they'];
+const WHO=['I','you (one person)','he / she / it','we','you (more than one)','they'];
+const conj=(v,p)=>v.slice(0,-2)+END[p];
+function enVerb(v,p,neg){const e=VB[v].en;if(neg)return (p===2?'does not ':'do not ')+e[1];return p===2?e[0]:e[1]}
+const EIMI=['εἰμί','εἶ','ἐστί','ἐσμέν','ἐστέ','εἰσί'];
+const BE_EN=['am','are','is','are','are','are'];
+
+/* ---------- adjectives ---------- */
+const ADJ={'ἀγαθός':{en:'good',acc:['good','brave','noble']},'καλός':{en:'beautiful',acc:['beautiful','fine','noble','handsome','good']},'κακός':{en:'bad',acc:['bad','evil','wicked','cowardly']},'σοφός':{en:'wise',acc:['wise','clever','skilled']}};
+const AEND={m:{sg:['ός','όν','οῦ','ῷ'],pl:['οί','ούς','ῶν','οῖς']},f:{sg:['ή','ήν','ῆς','ῇ'],pl:['αί','άς','ῶν','αῖς']},n:{sg:['όν','όν','οῦ','ῷ'],pl:['ά','ά','ῶν','οῖς']}};
+const adjForm=(a,g,c,pl)=>a.slice(0,-2)+AEND[g][pl?'pl':'sg'][CI[c]];
+const adjOK=(a,k)=>a!=='σοφός'||N[k].p;
+
+/* ---------- prepositions ---------- */
+const PREP={'εἰς':{c:'a',en:'into',cls:'go',place:1},'ἐκ':{c:'g',en:'out of',cls:'go',place:1},'ἐν':{c:'d',en:'in',cls:'stay',place:1},
+ 'πρός':{c:'a',en:'towards',cls:'go',place:1,pers:1},'ἀπό':{c:'g',en:'away from',cls:'go',place:1,pers:1},'μετά':{c:'g',en:'with',cls:'any',pers:1}};
+const CASE_NAME={a:'object case (τόν / τήν)',g:'“of” case (τοῦ / τῆς)',d:'“to / for” case (τῷ / τῇ)'};
+function prepsFor(v){const c=VB[v].cls||'t';return Object.keys(PREP).filter(p=>{const P=PREP[p];return P.cls==='any'||(P.cls==='go'&&(c==='go'||VB[v].go))||(P.cls==='stay'&&c==='stay')})}
+
+/* ---------- accents: enclitics ---------- */
+const DIPH=['αι','ει','οι','ου','αυ','ευ','ηυ','υι'];
+function nuclei(w){
+  const d=[...w.normalize('NFD')];const out=[];let last=null;
+  for(let i=0;i<d.length;i++){const lc=d[i].toLowerCase();
+    if(!VOW.includes(lc))continue;
+    let j=i+1,m='';while(j<d.length&&/[\u0300-\u036f\u0342\u0345]/.test(d[j])){m+=d[j];j++}
+    const pv=last&&last.end===i-1&&last.v.length===1&&!last.m?d[last.v[0]].toLowerCase():null;
+    if(pv&&DIPH.includes(pv+lc)&&!m.includes('\u0308')){last.v.push(i);last.m=m;last.end=j-1}
+    else{last={v:[i],m,end:j-1};out.push(last)}
+    i=j-1;
+  }
+  return {d,out};
+}
+function accInfo(w){const {out}=nuclei(w);for(let k=out.length-1;k>=0;k--){const m=out[k].m;if(/[\u0301\u0300\u0342]/.test(m))return {pos:out.length-1-k,type:m.includes('\u0342')?'circ':'acute'}}return {pos:-1}}
+function addUlt(w){const {d,out}=nuclei(w);const l=out[out.length-1];d.splice(l.end+1,0,'\u0301');return d.join('').normalize('NFC')}
+const unacc=f=>f.normalize('NFD').replace(/\u0301/g,'').normalize('NFC');
+function encl(prev,form){const a=accInfo(prev);
+  if(a.pos===0)return [prev,unacc(form)];
+  if(a.pos===1&&a.type==='acute')return [prev,form];
+  return [addUlt(prev),unacc(form)];
+}
+
+/* ---------- noun phrases with adjectives ---------- */
+function npW(x,c){const g=N[x.k].g,nb=x.pl?'pl':'sg',art=ART[g][nb][CI[c]],n=N[x.k][nb][CI[c]];
+  if(!x.adj)return [art,n];const a=adjForm(x.adj,g,c,x.pl);
+  return x.pos==='post'?[art,n,art,a]:[art,a,n];}
+const enNPx=x=>'the '+(x.adj?ADJ[x.adj].en+' ':'')+N[x.k].en[x.pl?1:0];
+const subjOK=(k,v)=>N[k].p||(k==='ἵππος'&&['βλέπει','διώκει','φέρει','βαδίζει','φεύγει','μένει'].includes(v));
+
+/* ---------- general sentence generator (X) ---------- */
+function mkX(cfg){
+  for(let t=0;t<80;t++){
+    const T=rnd(cfg.tenses||['pres']),vl=cfg.verbs.filter(x=>T==='pres'||VB[x][T]);if(!vl.length)continue;const v=rnd(vl),vb=VB[v],cls=vb.cls||'t',p=rnd(cfg.persons);
+    let subj=null,obj=null,pp=null;
+    if(p===2||p===5){const c=cfg.subj.filter(k=>subjOK(k,v)&&!(p===5&&N[k].g==='n'));if(!c.length)continue;subj={k:rnd(c),pl:p===5}}
+    if(cls==='t'){const c=cfg.obj.filter(k=>vb.obj.includes(k)&&(!subj||k!==subj.k));if(!c.length)continue;
+      obj={k:rnd(c),pl:Math.random()<(cfg.plO||0)};
+      if(subj&&N[subj.k].g==='n'&&N[obj.k].g==='n')continue}
+    const al=prepsFor(v).filter(x=>(cfg.preps||[]).includes(x));const need=cls!=='t';
+    if(al.length&&(need||Math.random()<(cfg.ppP||0))){
+      const pr=rnd(al),P=PREP[pr];
+      const nn=[].concat(P.place?cfg.places||[]:[],P.pers?cfg.subj.filter(k=>N[k].p):[]).filter(k=>(!subj||k!==subj.k)&&(!obj||k!==obj.k));
+      if(!nn.length)continue;const k=rnd(nn);pp={pr,k,pl:N[k].p&&Math.random()<(cfg.ppPl??.3)}}
+    else if(need)continue;
+    if(cfg.adjs&&Math.random()<(cfg.adjP||0)){const tg=[subj,obj].filter(Boolean);if(tg.length){const x=rnd(tg);const as=cfg.adjs.filter(a=>adjOK(a,x.k));x.adj=rnd(as);x.pos=Math.random()<.6?'pre':'post'}}
+    const sp={p,v,subj,obj,pp,neg:!!(cfg.neg&&Math.random()<cfg.neg),tense:T};if(cfg.want&&Math.random()<cfg.want){sp.want=1;sp.tense='pres'}
+    const present=['S','O','P','V'].filter(ch=>ch==='V'||(ch==='S'&&subj)||(ch==='O'&&obj)||(ch==='P'&&pp));
+    let ord=rnd(cfg.orders||['SOPV']).split('').filter(ch=>present.includes(ch));
+    present.filter(ch=>!ord.includes(ch)).forEach(ch=>ord.splice(ord.indexOf('V'),0,ch));
+    sp.order=ord.join('');sp.focus=cfg.focus;
+    return sp;
+  }
+  throw new Error('mkX fail');
+}
+function tokensX(sp){
+  const T=[],np=(x,c,cl)=>npW(x,c).map(w=>({w,c:cl}));
+  const slot={S:()=>np(sp.subj,'n','n'),O:()=>np(sp.obj,'a','a'),
+    P:()=>[{w:sp.pp.pr,c:'p'}].concat(np(sp.pp,PREP[sp.pp.pr].c,'p')),
+    V:()=>(sp.neg?[{w:'οὐ',c:''}]:[]).concat(sp.want?[{w:conj('ἐθέλει',sp.p),c:'v'},{w:sp.v.slice(0,-2)+'ειν',c:'v'}]:[{w:conjT(sp.v,sp.p,sp.tense),c:'v'}])};
+  sp.order.split('').forEach(s=>T.push(...slot[s]()));
+  const done=sent(T.map(t=>t.w),'').split(' ');T.forEach((t,i)=>t.w=done[i]);
+  return T;
+}
+function englishX(sp){
+  let s=(sp.subj?enNPx(sp.subj):PERS_EN[sp.p])+' '+(sp.want?wantEn(sp.p,sp.neg)+' to '+VB[sp.v].en[1]:enV(sp.v,sp.p,sp.neg,sp.tense));
+  if(sp.obj)s+=' '+enNPx(sp.obj);
+  if(sp.pp)s+=' '+PREP[sp.pp.pr].en+' '+enNPx(sp.pp);
+  return cap(s)+'.';
+}
+const PALT={0:[1,3],1:[0,4],3:[0,4],4:[1,3],2:[5],5:[2]};
+const PRALT={'εἰς':['ἐκ','πρός'],'ἐκ':['εἰς','ἀπό'],'πρός':['ἀπό','εἰς'],'ἀπό':['πρός','ἐκ'],'ἐν':[],'μετά':[]};
+function variantsX(sp,cfg){
+  const out=[];const add=(tag,f)=>{const c=clone(sp);if(f(c)!==false)out.push({tag,sp:c})};
+  if(!sp.subj)PALT[sp.p].filter(q=>cfg.persons.includes(q)&&q!==2&&q!==5).forEach(q=>add('person',c=>{c.p=q}));
+  if(sp.subj&&cfg.persons.includes(2)&&cfg.persons.includes(5)&&!(N[sp.subj.k].g==='n'))add('numS',c=>{c.p=c.p===2?5:2;c.subj.pl=!c.subj.pl});
+  if(sp.subj&&sp.obj&&subjOK(sp.obj.k,sp.v)&&VB[sp.v].obj.includes(sp.subj.k)&&!(N[sp.obj.k].g==='n'&&sp.obj.pl))add('swap',c=>{const s=c.subj,o=c.obj;c.subj=Object.assign(o,{pl:s.pl});c.obj=Object.assign(s,{pl:o.pl})});
+  if(sp.obj&&cfg.plO)add('numO',c=>{c.obj.pl=!c.obj.pl});
+  if(cfg.neg)add('neg',c=>{c.neg=!c.neg});
+  const ah=sp.subj&&sp.subj.adj?'subj':sp.obj&&sp.obj.adj?'obj':null;
+  if(ah&&sp.subj&&sp.obj){const oth=ah==='subj'?'obj':'subj';if(adjOK(sp[ah].adj,sp[oth].k))add('adjMove',c=>{c[oth].adj=c[ah].adj;c[oth].pos=c[ah].pos;delete c[ah].adj})}
+  if(ah)shuf(cfg.adjs.filter(a=>a!==sp[ah].adj&&adjOK(a,sp[ah].k))).slice(0,1).forEach(a=>add('adj',c=>{c[ah].adj=a}));
+  if(sp.pp){(PRALT[sp.pp.pr]||[]).filter(x=>(cfg.preps||[]).includes(x)&&(PREP[x].pers||!N[sp.pp.k].p)).forEach(x=>add('prep',c=>{c.pp.pr=x}));
+    const others=(PREP[sp.pp.pr].place?cfg.places||[]:[]).concat(PREP[sp.pp.pr].pers?cfg.subj.filter(k=>N[k].p):[]).filter(k=>k!==sp.pp.k&&(!sp.subj||k!==sp.subj.k)&&(!sp.obj||k!==sp.obj.k));
+    shuf(others).slice(0,1).forEach(k=>add('place',c=>{c.pp.k=k;c.pp.pl=false}))}
+  if((cfg.tenses||[]).length>1)cfg.tenses.filter(t=>t!==sp.tense&&(t==='pres'||VB[sp.v][t])).forEach(t=>add('tense',c=>{c.tense=t}));
+  if(cfg.want)add('want',c=>{c.want=c.want?0:1;c.tense='pres'});
+  const cls=VB[sp.v].cls||'t';
+  shuf(cfg.verbs.filter(v=>v!==sp.v&&(!sp.tense||sp.tense==='pres'||VB[v][sp.tense])&&(VB[v].cls||'t')===cls&&(!sp.obj||VB[v].obj.includes(sp.obj.k))&&(!sp.pp||prepsFor(v).includes(sp.pp.pr))&&(!sp.subj||subjOK(sp.subj.k,v)))).slice(0,2).forEach(v=>add('verb',c=>{c.v=v}));
+  return out;
+}
+Object.assign(WHY,{person:'Look at the verb ending: ‑ω I · ‑εις you · ‑ει he/she/it · ‑ομεν we · ‑ετε you (pl.) · ‑ουσι(ν) they.',
+ adjMove:'The adjective belongs to the noun whose article it shares.',adj:'Check which adjective it is.',
+ prep:'Check the preposition: εἰς into · ἐκ out of · ἐν in · πρός towards · ἀπό away from · μετά with.',place:'Check the noun after the preposition.'});
+function pickX(sp,cfg,n,eng){
+  const vs=variantsX(sp,cfg);const seen=new Set([eng(sp)]);const res=[];const pri=sp.focus||[];
+  const ord=vs.filter(v=>pri.includes(v.tag)).sort((a,b)=>pri.indexOf(a.tag)-pri.indexOf(b.tag)).concat(shuf(vs.filter(v=>!pri.includes(v.tag))));
+  for(const v of ord){const e=eng(v.sp);if(seen.has(e))continue;seen.add(e);res.push(v);if(res.length===n)break}
+  return res;
+}
+const whyX=(sp,T)=>`<span class="gr">${mk(toMarkup(T),true)}</span><br>`+englishX(sp);
+function itMeaningX(cfg){for(let t=0;t<40;t++){const sp=mkX(cfg);const vs=pickX(sp,cfg,3,englishX);if(vs.length<3)continue;const T=tokensX(sp);
+  return {t:'mc',m:toMarkup(T),q:'What does it mean?',a:englishX(sp),w:vs.map(v=>englishX(v.sp)),why:whyX(sp,T)+`<br><span class="mute">${WHY[vs[0].tag]}</span>`,spec:sp}}}
+function itGreekX(cfg){for(let t=0;t<40;t++){const sp=mkX(cfg);const vs=pickX(sp,cfg,3,x=>tokensX(x).map(y=>y.w).join(' '));if(vs.length<3)continue;const T=tokensX(sp);
+  const a=T.map(x=>x.w).join(' ')+'.',w=vs.map(v=>tokensX(v.sp).map(x=>x.w).join(' ')+'.');if(uniq([a].concat(w)).length<4)continue;
+  return {t:'mc',p:englishX(sp),q:'Which Greek says this?',a,w,gk:1,why:whyX(sp,T)+`<br><span class="mute">${WHY[vs[0].tag]}</span>`}}}
+const vTile=(v,p)=>{let f=conj(v,p);if(/ουσι$/.test(f))f+='(ν)';return f};
+function itBuildX(cfg){
+  for(let t=0;t<40;t++){const sp=mkX(cfg);const ch=[],glue=[],ex=[];
+    if(sp.subj){ch.push(sent(npW(sp.subj,'n'),''));ex.push(sent(npW(sp.subj,'a'),''))}
+    if(sp.obj){ch.push(sent(npW(sp.obj,'a'),''));if(N[sp.obj.k].g!=='n')ex.push(sent(npW(sp.obj,'n'),''))}
+    if(sp.pp){const P=PREP[sp.pp.pr];ch.push(sent([sp.pp.pr].concat(npW(sp.pp,P.c)),''));const wc=P.c==='a'?'g':P.c==='g'?(sp.pp.pr==='μετά'?'d':'a'):'a';ex.push(sent([sp.pp.pr].concat(npW(sp.pp,wc)),''))}
+    const vt=sp.want?vTileT('ἐθέλει',sp.p,'pres'):vTileT(sp.v,sp.p,sp.tense);if(sp.want){ch.push(sp.v.slice(0,-2)+'ειν');ex.push(vTileT(sp.v,sp.p,'pres'))}
+    if(sp.neg){const n=startsVowel(vt)?(roughStart(vt)?'οὐχ':'οὐκ'):'οὐ';ch.push(n);glue.push([n,vt])}
+    ch.push(vt);
+    const alt=(PALT[sp.p]||[]).filter(q=>cfg.persons.includes(q)||q===2||q===5);ex.push(vTileT(sp.v,rnd(alt.length?alt:[sp.p===0?1:0]),sp.tense));if((cfg.tenses||[]).length>1){const ot=cfg.tenses.filter(t=>t!==sp.tense&&(t==='pres'||VB[sp.v][t]));if(ot.length)ex.push(vTileT(sp.v,sp.p,rnd(ot)))}
+    const extra=uniq(ex).filter(e=>!ch.includes(e));if(uniq(ch).length!==ch.length)continue;
+    return {t:'build',p:englishX(sp),q:'Build it in Greek. Any sensible word order is fine.',chunks:ch,extra,glue,why:whyX(sp,tokensX(sp))}}
+}
+function itGuidedX(cfg,level){
+  const it=itMeaningX(cfg);if(!it)return null;const sp=it.spec;const vf=sp.want?conj('ἐθέλει',sp.p)+' '+sp.v.slice(0,-2)+'ειν':conjT(sp.v,sp.p,sp.tense);
+  const st=[`<b>1. Verb:</b> <span class="gr c-v">${grv(vf)}</span> — ${verbNote(sp)}`+(sp.neg?' (οὐ makes it <i>not</i>)':'')];
+  if(level>=2&&sp.subj)st.push(`<b>2. Subject:</b> <span class="gr c-n">${sent(npW(sp.subj,'n'),'')}</span> = ${enNPx(sp.subj)}`);
+  if(level>=2&&!sp.subj)st.push(`<b>2. No subject word:</b> the ending already tells you who.`);
+  if(level>=2&&sp.pp)st.push(`<b>3. Preposition:</b> <span class="gr c-p">${sent([sp.pp.pr].concat(npW(sp.pp,PREP[sp.pp.pr].c)),'')}</span> = ${PREP[sp.pp.pr].en} ${enNPx(sp.pp)}`);
+  it.scaf=st.join('<br>')+`<br><b>${st.length+1}. Your turn:</b> finish it, then choose.`;return it;
+}
+function itPerson(verbs,persons){
+  const v=rnd(verbs),p=rnd(persons);const w=shuf(persons.filter(q=>q!==p).map(q=>WHO[q])).slice(0,3);
+  while(w.length<3){const q=rnd([0,1,2,3,4,5].filter(q=>q!==p&&!w.includes(WHO[q])));w.push(WHO[q])}
+  return {t:'mc',m:`[v:${conj(v,p)}]`,big:1,q:'Who is doing it?',a:WHO[p],w,why:`<span class="gr">${conj(v,p)}</span>: ‑${END[p]} = ${WHO[p]}.`};
+}
+function itPersonRev(verbs,persons){
+  const v=rnd(verbs),p=rnd(persons);const w=shuf([0,1,2,3,4,5].filter(q=>q!==p)).slice(0,3).map(q=>conj(v,q));
+  return {t:'mc',p:`${cap(WHO[p])} ${enVerb(v,p)}`,q:'Which Greek?',a:conj(v,p),w,gk:1,why:`${WHO[p]} = ‑${END[p]}: <span class="gr">${conj(v,p)}</span>.`};
+}
+function itAgree(nouns,adjs){
+  const k=rnd(nouns),g=N[k].g,pl=Math.random()<.35,c=rnd(g==='n'?['n','g','d']:['n','a','g','d']);
+  const a=rnd(adjs.filter(x=>adjOK(x,k)));const right=adjForm(a,g,c,pl);
+  const opts=uniq([adjForm(a,g==='m'?'f':'m',c,pl),adjForm(a,g,c==='n'?'a':'n',pl),adjForm(a,g,c,!pl),adjForm(a,g==='f'?'n':'f',c,pl),adjForm(a,g,c==='g'?'d':'g',pl)]).filter(x=>x!==right).slice(0,3);
+  const ph=npW({k,pl},c);
+  return {t:'mc',m:`${ph[0]} ___ ${ph[1]}`,q:`Which form of ${a} (“${ADJ[a].en}”) fits the gap?`,a:right,w:opts,gk:1,why:`<span class="gr">${sent([ph[0],right,ph[1]],'')}</span>: same gender, number and case as the noun.`};
+}
+function itAdjVocab(adjs){const a=rnd(adjs);return {t:'type',m:a,q:'Type the meaning in English.',acc:ADJ[a].acc,a:ADJ[a].en,why:`<span class="gr">${a}, ${adjForm(a,'f','n')}, ${adjForm(a,'n','n')}</span> = ${ADJ[a].acc.slice(0,3).join(', ')}.`}}
+function itPrepCase(preps,places){
+  const pr=rnd(preps),k=rnd(places),P=PREP[pr];const right=sent([pr].concat(npW({k},P.c)),'');
+  const w=['n','a','g','d'].filter(c=>c!==P.c&&c!=='n').map(c=>sent([pr].concat(npW({k},c)),'')).concat([sent([pr].concat(npW({k},'n')),'')]).slice(0,3);
+  return {t:'mc',p:`${PREP[pr].en} ${enNPx({k})}`,q:`${pr} takes the ${CASE_NAME[P.c]}. Which is right?`,a:right,w,gk:1,why:`<span class="gr">${right}</span>: ${pr} + ${CASE_NAME[P.c]}.`};
+}
+
+/* ---------- predicates with εἰμί ---------- */
+function mkP(cfg){
+  for(let t=0;t<60;t++){
+    const p=rnd(cfg.persons),kind=rnd(cfg.kinds);let subj=null;
+    if(p===2||p===5){const c=cfg.subj.filter(k=>(kind==='adj'||N[k].g==='m')&&!(N[k].g==='n'&&p===5));if(!c.length)continue;subj={k:rnd(c),pl:p===5}}
+    let pk;
+    if(kind==='noun'){const c=cfg.pnouns.filter(k=>!subj||k!==subj.k);pk=rnd(c)}
+    else{const c=cfg.adjs.filter(a=>!subj||adjOK(a,subj.k));pk=rnd(c)}
+    const verb=!(subj&&kind==='adj'&&cfg.ellipsis&&Math.random()<cfg.ellipsis);
+    const order=(!verb&&Math.random()<.5)?'PS':'SPV';
+    return {p,subj,kind,pk,verb,order,focus:cfg.focus};
+  }
+}
+function predWord(sp){const pl=sp.p>=3;if(sp.kind==='noun')return N[sp.pk][pl?'pl':'sg'][0];return adjForm(sp.pk,sp.subj?N[sp.subj.k].g:'m','n',pl)}
+function tokensP(sp){
+  const pw=predWord(sp);const sw=sp.subj?npW(sp.subj,'n'):[];
+  if(!sp.verb){
+    if(sp.order==='PS'){const s=sent([pw].concat(sw),'').split(' ');return [{w:s[0],c:'q'}].concat(s.slice(1).map(w=>({w,c:'n'})))}
+    const s=sent(sw.concat([pw]),'').split(' ');return s.map((w,i)=>({w,c:i<sw.length?'n':'q'}));
+  }
+  const g=sw.length?sent(sw.concat(['x']),'').split(' ').slice(0,-1):[];
+  let P,Vw;if(sp.p===1){P=grv(pw);Vw='εἶ'}else{[P,Vw]=encl(pw,EIMI[sp.p])}
+  if(sp.p===2||sp.p===5)Vw+='ν';
+  return g.map(w=>({w,c:'n'})).concat([{w:P,c:'q'},{w:Vw,c:'v'}]);
+}
+function englishP(sp){
+  const pl=sp.p>=3;const pe=sp.kind==='noun'?(pl?N[sp.pk].en[1]:(/^[aeiou]/.test(N[sp.pk].en[0])?'an ':'a ')+N[sp.pk].en[0]):ADJ[sp.pk].en;
+  return cap((sp.subj?enNPx(sp.subj):PERS_EN[sp.p])+' '+BE_EN[sp.p]+' '+pe)+'.';
+}
+function variantsP(sp,cfg){
+  const out=[];const add=(tag,f)=>{const c=clone(sp);if(f(c)!==false)out.push({tag,sp:c})};
+  if(sp.subj&&sp.kind==='noun'&&N[sp.pk].p)add('swapSP',c=>{const t=c.subj.k;c.subj.k=c.pk;c.pk=t});
+  if(!sp.subj)PALT[sp.p].filter(q=>cfg.persons.includes(q)&&q!==2&&q!==5).forEach(q=>add('person',c=>{c.p=q}));
+  if(sp.subj&&cfg.persons.includes(5)&&cfg.persons.includes(2)&&N[sp.subj.k].g!=='n')add('numS',c=>{c.p=c.p===2?5:2;c.subj.pl=!c.subj.pl});
+  const pool=sp.kind==='noun'?cfg.pnouns.filter(k=>k!==sp.pk&&(!sp.subj||k!==sp.subj.k)):cfg.adjs.filter(a=>a!==sp.pk&&(!sp.subj||adjOK(a,sp.subj.k)));
+  shuf(pool).slice(0,2).forEach(k=>add('pred',c=>{c.pk=k}));
+  return out;
+}
+Object.assign(WHY,{swapSP:'The subject has “the” (ὁ / ἡ); the predicate (what it <i>is</i>) has no article.',pred:'Check the describing word.'});
+const toStrP=sp=>tokensP(sp).map(x=>x.w).join(' ');
+function pickP(sp,cfg,eng){const vs=variantsP(sp,cfg);const seen=new Set([eng(sp)]);const res=[];const pri=sp.focus||[];
+  const ord=vs.filter(v=>pri.includes(v.tag)).concat(shuf(vs.filter(v=>!pri.includes(v.tag))));
+  for(const v of ord){const e=eng(v.sp);if(seen.has(e))continue;seen.add(e);res.push(v);if(res.length===3)break}return res}
+function itMeaningP(cfg){for(let t=0;t<40;t++){const sp=mkP(cfg);const vs=pickP(sp,cfg,englishP);if(vs.length<3)continue;const T=tokensP(sp);
+  return {t:'mc',m:toMarkup(T),q:'What does it mean?',a:englishP(sp),w:vs.map(v=>englishP(v.sp)),why:`<span class="gr">${mk(toMarkup(T),true)}</span><br>${englishP(sp)}<br><span class="mute">${WHY[vs[0].tag]||''}</span>`,spec:sp}}}
+function itGreekP(cfg){for(let t=0;t<40;t++){const sp=mkP(cfg);const vs=pickP(sp,cfg,toStrP);if(vs.length<3)continue;const T=tokensP(sp);
+  return {t:'mc',p:englishP(sp),q:'Which Greek says this?',a:toStrP(sp)+'.',w:vs.map(v=>toStrP(v.sp)+'.'),gk:1,why:`<span class="gr">${mk(toMarkup(T),true)}</span><br><span class="mute">${WHY[vs[0].tag]||''}</span>`}}}
+function itBuildP(cfg){for(let t=0;t<40;t++){const sp=mkP(Object.assign({},cfg,{ellipsis:0}));const pw=predWord(sp);const ch=[],ex=[];
+  if(sp.subj){ch.push(sent(npW(sp.subj,'n'),''));ex.push(sent(npW(sp.subj,'a'),''))}
+  ch.push(pw);if(sp.kind==='noun')ex.push(sent([ART[N[sp.pk].g][sp.p>=3?'pl':'sg'][0],pw],''));else ex.push(adjForm(sp.pk,sp.subj?N[sp.subj.k].g:'m','a',sp.p>=3));
+  let vf=EIMI[sp.p];if(sp.p===2||sp.p===5)vf+='(ν)';ch.push(vf);
+  const alt=rnd([0,1,2,3,4,5].filter(q=>q!==sp.p));let af=EIMI[alt];if(alt===2||alt===5)af+='(ν)';ex.push(af);
+  const extra=uniq(ex).filter(e=>!ch.includes(e));
+  return {t:'build',p:englishP(sp),q:'Build it in Greek.',chunks:ch,extra,glue:[],why:`<span class="gr">${mk(toMarkup(tokensP(sp)),true)}</span>`}}}
+function itGuidedP(cfg){const it=itMeaningP(cfg);if(!it)return null;const sp=it.spec;
+  it.scaf=`<b>1. Verb:</b> <span class="gr c-v">${EIMI[sp.p]}</span> = ${WHO[sp.p]} ${BE_EN[sp.p]}<br>`+(sp.subj?`<b>2. Subject</b> (has “the”): <span class="gr c-n">${sent(npW(sp.subj,'n'),'')}</span><br>`:'<b>2. No subject word</b>: the verb says who.<br>')+`<b>3. Your turn:</b> the word with no “the” is what the subject <i>is</i>.`;return it}
+/* attributive vs predicate */
+function itAP(nouns,adjs){
+  const k=rnd(nouns),g=N[k].g,pl=g!=='n'&&Math.random()<.4,a=rnd(adjs.filter(x=>adjOK(x,k)));
+  const ar=ART[g][pl?'pl':'sg'][0],n=N[k][pl?'pl':'sg'][0],af=adjForm(a,g,'n',pl);
+  const forms=[[sent([ar,af,n],''),'att'],[sent([ar,n,ar,af],''),'att'],[sent([ar,n,af],''),'pred'],[sent([af,ar,n],''),'pred']];
+  const [f,kind]=rnd(forms);
+  const E=(kd,P)=>kd==='att'?`the ${ADJ[a].en} ${N[k].en[P?1:0]}`:`the ${N[k].en[P?1:0]} ${P?'are':'is'} ${ADJ[a].en}`;
+  const ans=E(kind,pl),w=[E(kind==='att'?'pred':'att',pl)];
+  w.push(E(kind,!pl),E(kind==='att'?'pred':'att',!pl));
+  const ww=uniq(w).filter(x=>x!==ans).slice(0,3);if(ww.length<3)ww.push(`the ${N[k].en[0]} is not ${ADJ[a].en}`);
+  return {t:'mc',m:f,q:'Which is it?',a:ans,w:ww.slice(0,3),why:kind==='att'?`The adjective is <b>inside</b> the “the” group (after an article) → it describes: <i>${ans}</i>.`:`The adjective is <b>outside</b> the “the” group → it says what the noun <i>is</i>: <i>${ans}</i>.`};
+}
+
+/* ---------- glossary additions ---------- */
+Object.entries(N).filter(([k])=>['ἀγρός','οἶκος','κώμη'].includes(k)).forEach(([k,x])=>['sg','pl'].forEach(nb=>x[nb].forEach((f,i)=>addG(f,ART[x.g].sg[0]+' '+k,x.en[0],`${['subject','object','“of”','“to / for”'][i]} · ${nb==='sg'?'singular':'plural'}`))));
+Object.keys(VB).forEach(v=>[0,1,3,4].forEach(p=>addG(conj(v,p),conj(v,0),VB[v].en[1],WHO[p])));
+['βαδίζει','φεύγει','μένει'].forEach(v=>{addG(v,conj(v,0),VB[v].en[0],'he / she / it');addG(VB[v].pl,conj(v,0),VB[v].en[1],'they');addG(VB[v].pl+'ν',conj(v,0),VB[v].en[1],'they')});
+EIMI.forEach((f,p)=>{[f,unacc(f),f+'ν',unacc(f)+'ν'].forEach(x=>addG(x,'εἰμί','to be',`${WHO[p]} ${BE_EN[p]}`))});
+Object.keys(ADJ).forEach(a=>['m','f','n'].forEach(g=>['sg','pl'].forEach(nb=>AEND[g][nb].forEach((e,i)=>addG(a.slice(0,-2)+e,`${a}, ${adjForm(a,'f','n')}, ${adjForm(a,'n','n')}`,ADJ[a].en,`${GEN_EN[g]} · ${['subject','object','“of”','“to / for”'][i]} · ${nb==='sg'?'sing.':'plur.'}`)))));
+Object.entries(PREP).forEach(([p,P])=>addG(p,p,P.en,'+ '+CASE_NAME[P.c]));
+[['τί','τί','what?',''],['ποῦ','ποῦ','where?',''],['ἔχω','ἔχω','I have','']].forEach(a=>addG(...a));
+Object.keys(GL).forEach(k=>{const s=new Set();GL[k]=GL[k].filter(e=>{const id=e.lemma+e.info;if(s.has(id))return false;s.add(id);return true})});
+const stripAcc=w=>w.normalize('NFD').replace(/[\u0300\u0301\u0342]/g,'').normalize('NFC').replace(/[.,;·:!?“”"’'«»]/g,'').toLowerCase();
+const GLS={};Object.keys(GL).forEach(k=>{const s=stripAcc(k);GLS[s]=(GLS[s]||[]).concat(GL[k])});
+
+/* ---------- lessons 21–28 ---------- */
+const exX=(sp)=>[toMarkup(tokensX(sp)),englishX(sp)];
+const exP=(sp)=>[toMarkup(tokensP(sp)),englishP(sp)];
+const GX=(t,s,cfg,teach,o)=>Object.assign({t,s,cfg,teach,grammar:1,
+  guided:()=>many(2,()=>itGuidedX(cfg,2)).concat(many(2,()=>itGuidedX(cfg,1))),
+  items:()=>shuf([].concat(many(6,()=>itMeaningX(cfg)),many(3,()=>itGreekX(cfg)),many(3,()=>itBuildX(cfg)),o&&o.extra?o.extra():[]))},o||{});
+const PERSONS=['ἄνθρωπος','δοῦλος','ἀδελφός','φίλος','ἀδελφή','τέκνον'];
+const THINGS=['ἵππος','δῶρον','βιβλίον','ἐπιστολή','νίκη','τέχνη','λόγος'];
+const TV=['βλέπει','ἔχει','διώκει','λαμβάνει','γράφει','φέρει','πέμπει'];
+const tblP=(v,ps)=>tbl(ps.map(p=>[conj(v,p).replace(/(ω|εις|ει|ομεν|ετε|ουσι)$/,'<b>$1</b>')+(p===5?'(ν)':''),WHO[p]+' '+enVerb(v,p)]),['Form','Meaning']);
+
+const C21={persons:[0,1,2],verbs:TV,subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.3,orders:['SOV','OSV','SVO','OVS'],focus:['person','verb']};
+LESSONS.push(GX('I and you','‑ω · ‑εις · ‑ει',C21,[
+ X('Read these',[exX({p:0,v:'βλέπει',obj:{k:'ἵππος'},order:'OV'}),exX({p:1,v:'βλέπει',obj:{k:'ἵππος'},order:'OV'}),exX({p:2,v:'βλέπει',subj:{k:'δοῦλος'},obj:{k:'ἵππος'},order:'SOV'})],{key:1,intro:'<p>So far every verb has been “he / she / it”. Now: <b>I</b> and <b>you</b>. Greek does not need a word for “I” or “you”: the <b>verb ending</b> says who.</p>'}),
+ PAIR('One letter changes the person',exX({p:0,v:'ἔχει',obj:{k:'βιβλίον'},order:'OV'}),exX({p:1,v:'ἔχει',obj:{k:'βιβλίον'},order:'OV'}),'<b>‑ω</b> = I · <b>‑εις</b> = you (one person) · <b>‑ει</b> = he / she / it.',{key:1}),
+ H('The pattern',tblP('γράφει',[0,1,2])+'<p class="tip">The dictionary lists verbs by the <b>I</b> form: γράφω “I write”. From now on, that is how new verbs appear.</p>'),
+ WK('Worked example','[a:τὴν ἐπιστολὴν] [v:γράφεις].',['Verb: γράφ<b>εις</b>: ‑εις = <b>you</b>','No subject word: the ending is enough','Object: τὴν ἐπιστολήν = the letter','→ You write the letter.'],{key:1})],
+ {extra:()=>many(3,()=>itPerson(TV,[0,1,2])).concat(many(2,()=>itPersonRev(TV,[0,1,2])))}));
+
+const C22={persons:[0,1,2,3,4,5],verbs:TV,subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.3,orders:['SOV','OSV','SVO','OVS'],focus:['person','numS']};
+LESSONS.push(GX('We, you all, they','‑ομεν · ‑ετε · ‑ουσι(ν)',C22,[
+ X('Read these',[exX({p:3,v:'διώκει',obj:{k:'ἵππος'},order:'OV'}),exX({p:4,v:'διώκει',obj:{k:'ἵππος'},order:'OV'}),exX({p:5,v:'διώκει',subj:{k:'δοῦλος',pl:1},obj:{k:'ἵππος'},order:'SOV'})],{key:1}),
+ PAIR('We or you?',exX({p:3,v:'λαμβάνει',obj:{k:'δῶρον'},order:'OV'}),exX({p:4,v:'λαμβάνει',obj:{k:'δῶρον'},order:'OV'}),'<b>‑ομεν</b> = we · <b>‑ετε</b> = you (more than one). English “you” hides the difference; Greek doesn’t.',{key:1}),
+ H('All six',tblP('βλέπει',[0,1,2,3,4,5])+'<p class="tip">Learn the endings as a chant: <b>‑ω, ‑εις, ‑ει, ‑ομεν, ‑ετε, ‑ουσι</b>. This is the most useful table in Greek.</p>'),
+ WK('Worked example','[a:τοὺς φίλους] οὐ [v:διώκομεν].',['Verb: διώκ<b>ομεν</b> = <b>we</b> chase','οὐ before it: we do <i>not</i> chase','Object: τοὺς φίλους = the friends','→ We do not chase the friends.'],{key:1})],
+ {extra:()=>many(3,()=>itPerson(TV,[0,1,2,3,4,5])).concat(many(2,()=>itPersonRev(TV,[0,1,2,3,4,5])))}));
+LESSONS[LESSONS.length-1].cfg.neg=.25;
+
+const C23={persons:[0,1,2,3,4,5],kinds:['noun'],subj:['ἄνθρωπος','δοῦλος','ἀδελφός','φίλος'],pnouns:['δοῦλος','ἀδελφός','φίλος','θεός','ἄνθρωπος'],focus:['swapSP','person']};
+const GP=(t,s,cfg,teach,extra)=>({t,s,cfg,teach,grammar:1,guided:()=>many(4,()=>itGuidedP(cfg)),
+  items:()=>shuf([].concat(many(7,()=>itMeaningP(cfg)),many(4,()=>itGreekP(cfg)),many(3,()=>itBuildP(cfg)),extra?extra():[]))});
+LESSONS.push(GP('The verb “to be”','εἰμί · εἶ · ἐστί(ν)…',C23,[
+ X('Read these',[exP({p:0,kind:'noun',pk:'φίλος',verb:1,order:'SPV'}),exP({p:1,kind:'noun',pk:'δοῦλος',verb:1,order:'SPV'}),exP({p:2,subj:{k:'ἀδελφός'},kind:'noun',pk:'φίλος',verb:1,order:'SPV'}),exP({p:3,kind:'noun',pk:'ἀδελφός',verb:1,order:'SPV'})],{key:1,intro:'<p>“To be” is irregular, as in most languages. It links the subject to what the subject <i>is</i>. That word is in the same case as the subject (dotted underline here).</p>'}),
+ H('All six',tbl(EIMI.map((f,p)=>[f+(p===2||p===5?'(ν)':''),WHO[p]+' '+BE_EN[p]]),['Form','Meaning'])+'<p class="tip">Most of these forms “lean” on the word before, so their accent hops about or vanishes (ἐστίν, ἐστιν). Ignore it: the letters are what matter.</p>'),
+ PAIR('Who is what?',exP({p:2,subj:{k:'ἀδελφός'},kind:'noun',pk:'φίλος',verb:1,order:'SPV'}),exP({p:2,subj:{k:'φίλος'},kind:'noun',pk:'ἀδελφός',verb:1,order:'SPV'}),'The <b>subject has “the”</b>. What it <i>is</i> has <b>no article</b>. That is how you tell them apart.',{key:1}),
+ WK('Worked example','[q:ἀδελφοί] [v:ἐσμεν].',['Verb: ἐσμεν = <b>we are</b>','No subject word: the verb says “we”','ἀδελφοί = brothers (plural, to match “we”)','→ We are brothers.'],{key:1})],
+ ()=>[{t:'mc',m:'[v:ἐστίν]',big:1,q:'Meaning?',a:'he / she / it is',w:['they are','I am','you are'],why:'ἐστί(ν) = is.'},{t:'mc',m:'[v:εἰσίν]',big:1,q:'Meaning?',a:'they are',w:['he / she / it is','we are','you (pl.) are'],why:'εἰσί(ν) = they are.'},{t:'mc',m:'[v:ἐσμέν]',big:1,q:'Meaning?',a:'we are',w:['you (pl.) are','they are','I am'],why:'ἐσμέν = we are.'}]));
+
+const ADJS=['ἀγαθός','καλός','κακός','σοφός'];
+const C24={persons:[0,2,3,5],verbs:TV,subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.3,adjs:ADJS,adjP:.95,orders:['SOV','OSV','SVO'],focus:['adjMove','swap','adj']};
+LESSONS.push(GX('Adjectives','ἀγαθός · ἀγαθή · ἀγαθόν',C24,[
+ X('Read these',[exX({p:2,v:'βλέπει',subj:{k:'ἀδελφός',adj:'ἀγαθός',pos:'pre'},obj:{k:'ἵππος'},order:'SOV'}),exX({p:2,v:'βλέπει',subj:{k:'ἀδελφός',adj:'ἀγαθός',pos:'post'},obj:{k:'ἵππος'},order:'SOV'}),exX({p:2,v:'ἔχει',subj:{k:'ἀδελφή'},obj:{k:'ἐπιστολή',adj:'καλός',pos:'pre'},order:'SOV'})],{key:1,intro:'<p>Both of the first two mean the same. An adjective sits <b>between the article and the noun</b>, or <b>after the noun with its own article repeated</b>.</p>'}),
+ H('It matches its noun',tbl([['ἀγαθ<b>ός</b>','ἀγαθ<b>ή</b>','ἀγαθ<b>όν</b>','subject'],['ἀγαθ<b>όν</b>','ἀγαθ<b>ήν</b>','ἀγαθ<b>όν</b>','object'],['ἀγαθ<b>οῦ</b>','ἀγαθ<b>ῆς</b>','ἀγαθ<b>οῦ</b>','of'],['ἀγαθ<b>ῷ</b>','ἀγαθ<b>ῇ</b>','ἀγαθ<b>ῷ</b>','to / for']],['M','F','N','Job'])+'<p class="tip">Nothing new: the endings are the ones you know from ὁ λόγος, ἡ φωνή, τὸ δῶρον. Plurals too.</p>'+tbl([['ἀγαθός','good, brave'],['καλός','beautiful, fine'],['κακός','bad, cowardly'],['σοφός','wise, skilled']],['New','Meaning'])),
+ PAIR('Whose adjective?',exX({p:2,v:'διώκει',subj:{k:'φίλος',adj:'κακός',pos:'pre'},obj:{k:'δοῦλος'},order:'SOV'}),exX({p:2,v:'διώκει',subj:{k:'φίλος'},obj:{k:'δοῦλος',adj:'κακός',pos:'pre'},order:'SOV'}),'The adjective belongs to the noun whose <b>article</b> it shares, and it matches that noun’s ending.',{key:1}),
+ WK('Worked example','[a:τὴν καλὴν ἐπιστολὴν] [n:ὁ σοφὸς ἀδελφὸς] [v:γράφει].',['Verb: γράφει = writes','Subject group (ὁ): ὁ σοφὸς ἀδελφός = the wise brother','Object group (τήν): τὴν καλὴν ἐπιστολήν = the beautiful letter','→ The wise brother writes the beautiful letter.'],{key:1})],
+ {extra:()=>many(3,()=>itAgree(PERSONS.concat(THINGS),ADJS)).concat(many(2,()=>itAdjVocab(ADJS)))}));
+
+const C25={persons:[0,2,3,5],kinds:['adj'],subj:PERSONS.concat(['ἵππος','δῶρον','βιβλίον','ἐπιστολή']),adjs:ADJS,ellipsis:.5,focus:['pred','numS']};
+LESSONS.push(GP('“The good …” or “… is good”?','ὁ ἀγαθὸς ἀδελφός · ὁ ἀδελφὸς ἀγαθός',C25,[
+ PAIR('One article makes the difference',['[n:ὁ ἀγαθὸς ἀδελφὸς]','the good brother (describing: a phrase, not a sentence)'],['[n:ὁ ἀδελφὸς] [q:ἀγαθός]','the brother is good (a whole sentence!)'],'Adjective <b>inside</b> the article group = describing. Adjective <b>outside</b> it = saying what the noun is. Greek often leaves out ἐστί.',{key:1}),
+ X('All four patterns',[['[n:ὁ σοφὸς ἀδελφός]','the wise brother'],['[n:ὁ ἀδελφὸς ὁ σοφός]','the wise brother'],['[n:ὁ ἀδελφὸς] [q:σοφός]','the brother is wise'],['[q:σοφὸς] [n:ὁ ἀδελφός]','the brother is wise']],{key:1,tip:'Test: is the adjective straight after an article (ὁ, ἡ, τό…)? Then it’s describing. If not, it’s the predicate.'}),
+ WK('Worked example','[n:αἱ ἀδελφαὶ] [q:σοφαί] [v:εἰσιν].',['Verb: εἰσιν = they are','Subject: αἱ ἀδελφαί = the sisters','σοφαί has no article of its own and is outside the group → predicate','→ The sisters are wise.'],{key:1})],
+ ()=>many(6,()=>itAP(PERSONS.concat(['ἵππος','ἐπιστολή','δῶρον']),ADJS))));
+
+const PLACES=['ἀγρός','οἶκος','κώμη'];
+const C26={persons:[0,1,2,3,5],verbs:['βαδίζει','φεύγει','μένει','ἄγει','φέρει','πέμπει'],subj:PERSONS,obj:['ἵππος','δοῦλος','τέκνον','δῶρον','βιβλίον','ἐπιστολή'],preps:['εἰς','ἐκ','ἐν'],places:PLACES,ppP:1,orders:['SPV','SOPV','PSV','SVP','OPV'],focus:['prep','person','place']};
+const KEY2='<div class="key"><span class="c-n"><b>subject</b></span><span class="c-a"><b>object</b></span><span class="c-p"><b>preposition phrase</b></span><span class="c-v">verb</span></div>';
+LESSONS.push(GX('Into, out of, in','εἰς · ἐκ · ἐν',C26,[
+ X('Read these',[exX({p:2,v:'βαδίζει',subj:{k:'δοῦλος'},pp:{pr:'εἰς',k:'ἀγρός'},order:'SPV'}),exX({p:2,v:'βαδίζει',subj:{k:'δοῦλος'},pp:{pr:'ἐκ',k:'ἀγρός'},order:'SPV'}),exX({p:2,v:'μένει',subj:{k:'δοῦλος'},pp:{pr:'ἐν',k:'ἀγρός'},order:'SPV'})],{key:2}),
+ H('Each preposition picks its case',tbl([['εἰς + τόν / τήν','into, to','object case'],['ἐκ + τοῦ / τῆς','out of','“of” case'],['ἐν + τῷ / τῇ','in','“to / for” case']],['Form','Meaning','Takes'])+'<p class="tip">After a preposition, the case no longer means subject / object / of / to. It is just what that preposition demands. Read the preposition and its noun as <b>one unit</b>.</p>'),
+ PAIR('Motion in, motion out',exX({p:3,v:'ἄγει',obj:{k:'ἵππος'},pp:{pr:'εἰς',k:'κώμη'},order:'OPV'}),exX({p:3,v:'ἄγει',obj:{k:'ἵππος'},pp:{pr:'ἐκ',k:'κώμη'},order:'OPV'}),'Same verb, same object: only the preposition (and the case it brings) changes.',{key:2}),
+ X('New words',[['ὁ ἀγρός','field, countryside'],['ὁ οἶκος','house'],['ἡ κώμη','village'],['βαδίζω','I walk'],['μένω','I stay, wait'],['φεύγω','I flee, run away']]),
+ WK('Worked example','[p:ἐκ τῆς κώμης] [v:φεύγομεν].',['Verb: φεύγ<b>ομεν</b> = we flee','Preposition unit: ἐκ τῆς κώμης = out of the village','→ We flee out of the village.'],{key:2})],
+ {extra:()=>many(3,()=>itPrepCase(['εἰς','ἐκ','ἐν'],PLACES)).concat(many(2,()=>itVocab(['ἀγρός','οἶκος','κώμη','βαδίζει','μένει'])))}));
+
+const C27={persons:[0,1,2,3,5],verbs:['βαδίζει','φεύγει','μένει','ἄγει','φέρει','πέμπει','βλέπει'],subj:PERSONS,obj:['ἵππος','δοῦλος','τέκνον','δῶρον','βιβλίον','ἐπιστολή'],preps:['εἰς','ἐκ','ἐν','πρός','ἀπό','μετά'],places:PLACES,ppP:.8,adjs:ADJS,adjP:.25,orders:['SPV','SOPV','PSV','SVP','OPV'],focus:['prep','place','person']};
+LESSONS.push(GX('Towards, away from, with','πρός · ἀπό · μετά',C27,[
+ X('Read these',[exX({p:2,v:'βαδίζει',subj:{k:'ἀδελφή'},pp:{pr:'πρός',k:'κώμη'},order:'SPV'}),exX({p:2,v:'φεύγει',subj:{k:'δοῦλος'},pp:{pr:'ἀπό',k:'φίλος'},order:'SPV'}),exX({p:3,v:'μένει',pp:{pr:'μετά',k:'ἀδελφός'},order:'PV'})],{key:2}),
+ H('Three more',tbl([['πρός + τόν / τήν','towards, to','object case'],['ἀπό + τοῦ / τῆς','away from','“of” case'],['μετά + τοῦ / τῆς','with (in company with)','“of” case']],['Form','Meaning','Takes'])+'<p class="tip">Notice the pattern: <b>towards</b> words take the object case; <b>away from</b> words take the “of” case; <b>being in</b> a place takes the “to / for” case.</p>'),
+ PAIR('Towards or into?',exX({p:2,v:'βαδίζει',subj:{k:'φίλος'},pp:{pr:'πρός',k:'οἶκος'},order:'SPV'}),exX({p:2,v:'βαδίζει',subj:{k:'φίλος'},pp:{pr:'εἰς',k:'οἶκος'},order:'SPV'}),'πρός gets you <i>to</i> the house; εἰς takes you <i>inside</i>.',{key:2}),
+ WK('Worked example','[n:οἱ δοῦλοι] [p:μετὰ τοῦ ἀδελφοῦ] [p:ἀπὸ τῆς κώμης] [v:φεύγουσιν].',['Verb: φεύγουσιν = they flee','Subject: οἱ δοῦλοι = the slaves','μετὰ τοῦ ἀδελφοῦ = with the brother','ἀπὸ τῆς κώμης = away from the village','→ The slaves flee away from the village with the brother.'],{key:2})],
+ {extra:()=>many(3,()=>itPrepCase(['πρός','ἀπό','εἰς','ἐκ','ἐν'],PLACES))}));
+
+/* 28 reading */
+const STORY2=[
+ ['[n:ὁ Φίλιππος] [p:ἐν τῷ ἀγρῷ] [v:μένει].','Philip is waiting in the field.'],
+ ['[n:ὁ δὲ ἀδελφὸς] [p:ἐκ τῆς κώμης] [v:βαδίζει] καὶ [v:λέγει]·','And his brother walks out of the village and says:'],
+ ['«[n:ὁ ἵππος] [v:φεύγει].»','“The horse is running away.”'],
+ ['[n:ὁ δὲ Φίλιππος]· «τί [v:λέγεις]; ποῦ [v:ἐστιν] [n:ὁ ἵππος];»','And Philip: “What are you saying? Where is the horse?”'],
+ ['«[n:ὁ ἵππος] [p:ἐκ τοῦ ἀγροῦ] [p:πρὸς τὴν κώμην] [v:φεύγει].»','“The horse is running out of the field towards the village.”'],
+ ['[n:ὁ οὖν Φίλιππος καὶ ὁ ἀδελφὸς] [a:τὸν ἵππον] [v:διώκουσιν].','So Philip and his brother chase the horse.'],
+ ['[p:ἐν δὲ τῇ κώμῃ] [n:ὁ ἵππος] [v:μένει] [p:μετὰ τῶν ἵππων] [g:τοῦ φίλου].','And in the village the horse stays with the friend’s horses.'],
+ ['[n:ὁ δὲ φίλος] [v:λέγει]· «[q:καλός] [v:ἐστιν] [n:ὁ ἵππος]· [a:τὸν ἵππον] [v:ἔχω].»','But the friend says: “The horse is beautiful. I have the horse!”'],
+ ['[n:ὁ δὲ Φίλιππος]· «[q:φίλος] [v:εἶ], ἀλλὰ [a:τὸν ἵππον] οὐκ [v:ἔχεις].»','But Philip: “You are a friend, but you do not have the horse.”'],
+ ['καὶ [n:ὁ φίλος] [a:τὸν ἵππον] [d:τῷ Φιλίππῳ] [v:ἄγει].','And the friend leads the horse to Philip.'],
+ ['[n:ὁ οὖν Φίλιππος καὶ ὁ ἀδελφὸς] [p:μετὰ τοῦ ἵππου] [p:πρὸς τὸν ἀγρὸν] [v:βαδίζουσιν].','So Philip and his brother walk with the horse towards the field.']];
+LESSONS.push({t:'Second reading: the runaway horse',s:'a longer story',grammar:1,teach:[
+ X('Before you read: new words',[['τί;','what?'],['ποῦ;','where?'],['«…»','marks speech'],['ὁ Φίλιππος καὶ ὁ ἀδελφός','two subjects → a “they” verb']],{intro:'<p>Almost everything here you already know. Learn these four first so your attention can go on the sentences.</p>'}),
+ ...STORY2.map((s,i)=>WK(`Sentence ${i+1} of ${STORY2.length}`,s[0],['→ '+s[1]],{key:2})),
+ {k:'html',h:'The whole story (no colours)',html:'<div class="gr" style="font-size:23px;line-height:1.9">'+mk(STORY2.map(s=>s[0]).join(' '),false)+'</div><p class="tip">Read it straight through, aloud if you can. Tap any word you’ve forgotten.</p>'}],
+ guided:()=>[
+  {t:'mc',m:STORY2[3][0],scaf:'τί = what? · ποῦ = where? · ἐστιν = is',q:'What does Philip ask?',a:'What are you saying? Where is the horse?',w:['What is the horse saying? Where are you?','Why are you saying this? Is the horse here?','What do you have? Where is the field?'],why:STORY2[3][1]},
+  {t:'mc',m:STORY2[6][0],scaf:'ἐν τῇ κώμῃ = in the village · μετὰ τῶν ἵππων = with the horses · τοῦ φίλου = of the friend',q:'Where is the horse?',a:'in the village, with the friend’s horses',w:['in the field, with Philip’s horses','in the friend’s house','on the road to the village'],why:STORY2[6][1]}],
+ items:()=>shuf([
+  {t:'mc',m:STORY2[0][0],q:'Meaning?',a:'Philip is waiting in the field.',w:['Philip is walking into the field.','Philip is waiting out of the field.','The field is waiting for Philip.'],why:'ἐν τῷ ἀγρῷ = in the field.'},
+  {t:'mc',m:STORY2[1][0],q:'Meaning?',a:STORY2[1][1],w:['And his brother walks into the village and says:','And his brother stays in the village and says:','And Philip walks out of the village and says:'],why:'ἐκ τῆς κώμης = out of the village.'},
+  {t:'mc',m:STORY2[4][0],q:'Which way is the horse going?',a:'out of the field, towards the village',w:['out of the village, towards the field','into the field, away from the village','into the village, out of the house'],why:STORY2[4][1]},
+  {t:'mc',m:STORY2[5][0],q:'Why διώκουσιν and not διώκει?',a:'Two people are the subject, so “they”',w:['The horse is plural','It is a question','διώκει would mean “we”'],why:'Philip and his brother = they.'},
+  {t:'mc',m:STORY2[7][0],q:'What does the friend claim?',a:'The horse is beautiful, and he has it.',w:['The horse is bad, and he doesn’t want it.','Philip has a beautiful horse.','The horse belongs to Philip’s brother.'],why:STORY2[7][1]},
+  {t:'mc',m:STORY2[8][0],q:'Meaning?',a:STORY2[8][1],w:['“I am a friend, but I do not have the horse.”','“You are a friend, and you have the horse.”','“He is a friend, but he does not have the horse.”'],why:'εἶ = you are; ἔχεις = you have.'},
+  {t:'mc',m:STORY2[10][0],q:'Meaning?',a:STORY2[10][1],w:['So Philip and his brother walk away from the horse into the field.','So Philip walks with his brother towards the horse.','So the horse walks with Philip into the field.'],why:'μετὰ τοῦ ἵππου = with the horse; πρὸς τὸν ἀγρόν = towards the field.'},
+  {t:'type',m:'ποῦ;',q:'Type the meaning in English.',acc:['where','where?'],a:'where?',why:'ποῦ; = where?'},
+  {t:'type',m:'τί;',q:'Type the meaning in English.',acc:['what','what?','why','why?'],a:'what?',why:'τί; = what? (sometimes “why?”)'},
+  {t:'build',p:'We walk towards the village.',q:'Build it in Greek.',chunks:['πρὸς τὴν κώμην','βαδίζομεν'],extra:['πρὸς τῆς κώμης','βαδίζετε','ἐν τῇ κώμῃ'],glue:[],why:'πρὸς τὴν κώμην βαδίζομεν.'},
+  {t:'build',p:'You (sg.) are a friend.',q:'Build it in Greek.',chunks:['φίλος','εἶ'],extra:['ὁ φίλος','ἐστί(ν)','φίλον'],glue:[],why:'φίλος εἶ.'}
+ ]).concat(many(3,()=>itMeaningX(C27)))});
+
+/* ===================================================================
+   v2.3 BATCH 3 — imperfect, aorist, αὐτόν, μέν…δέ / γάρ, reading 3
+   =================================================================== */
+const PAST={
+ 'βλέπει':[['ἔβλεπον','ἔβλεπες','ἔβλεπε','ἐβλέπομεν','ἐβλέπετε','ἔβλεπον'],['ἔβλεψα','ἔβλεψας','ἔβλεψε','ἐβλέψαμεν','ἐβλέψατε','ἔβλεψαν'],'looking at','saw'],
+ 'διώκει':[['ἐδίωκον','ἐδίωκες','ἐδίωκε','ἐδιώκομεν','ἐδιώκετε','ἐδίωκον'],['ἐδίωξα','ἐδίωξας','ἐδίωξε','ἐδιώξαμεν','ἐδιώξατε','ἐδίωξαν'],'chasing','chased'],
+ 'ἔχει':[['εἶχον','εἶχες','εἶχε','εἴχομεν','εἴχετε','εἶχον'],null,'','',  'had'],
+ 'λαμβάνει':[['ἐλάμβανον','ἐλάμβανες','ἐλάμβανε','ἐλαμβάνομεν','ἐλαμβάνετε','ἐλάμβανον'],['ἔλαβον','ἔλαβες','ἔλαβε','ἐλάβομεν','ἐλάβετε','ἔλαβον'],'taking','took'],
+ 'γράφει':[['ἔγραφον','ἔγραφες','ἔγραφε','ἐγράφομεν','ἐγράφετε','ἔγραφον'],['ἔγραψα','ἔγραψας','ἔγραψε','ἐγράψαμεν','ἐγράψατε','ἔγραψαν'],'writing','wrote'],
+ 'φέρει':[['ἔφερον','ἔφερες','ἔφερε','ἐφέρομεν','ἐφέρετε','ἔφερον'],null,'carrying',''],
+ 'πέμπει':[['ἔπεμπον','ἔπεμπες','ἔπεμπε','ἐπέμπομεν','ἐπέμπετε','ἔπεμπον'],['ἔπεμψα','ἔπεμψας','ἔπεμψε','ἐπέμψαμεν','ἐπέμψατε','ἔπεμψαν'],'sending','sent'],
+ 'ἄγει':[['ἦγον','ἦγες','ἦγε','ἤγομεν','ἤγετε','ἦγον'],['ἤγαγον','ἤγαγες','ἤγαγε','ἠγάγομεν','ἠγάγετε','ἤγαγον'],'leading','led'],
+ 'λέγει':[['ἔλεγον','ἔλεγες','ἔλεγε','ἐλέγομεν','ἐλέγετε','ἔλεγον'],['εἶπον','εἶπες','εἶπε','εἴπομεν','εἴπετε','εἶπον'],'saying','said'],
+ 'βαδίζει':[['ἐβάδιζον','ἐβάδιζες','ἐβάδιζε','ἐβαδίζομεν','ἐβαδίζετε','ἐβάδιζον'],['ἐβάδισα','ἐβάδισας','ἐβάδισε','ἐβαδίσαμεν','ἐβαδίσατε','ἐβάδισαν'],'walking','walked'],
+ 'φεύγει':[['ἔφευγον','ἔφευγες','ἔφευγε','ἐφεύγομεν','ἐφεύγετε','ἔφευγον'],['ἔφυγον','ἔφυγες','ἔφυγε','ἐφύγομεν','ἐφύγετε','ἔφυγον'],'fleeing','fled'],
+ 'μένει':[['ἔμενον','ἔμενες','ἔμενε','ἐμένομεν','ἐμένετε','ἔμενον'],['ἔμεινα','ἔμεινας','ἔμεινε','ἐμείναμεν','ἐμείνατε','ἔμειναν'],'staying','stayed']};
+Object.entries(PAST).forEach(([v,[im,ao,ing,past,ie]])=>{Object.assign(VB[v],{impf:im,aor:ao,ing,past,impfEn:ie});NU.add(im[2]);if(ao)NU.add(ao[2])});
+function conjT(v,p,t){return (!t||t==='pres')?conj(v,p):VB[v][t][p]}
+function vTileT(v,p,t){let f=conjT(v,p,t);if(/ουσι$/.test(f)||NU.has(f))f+='(ν)';return f}
+function enV(v,p,neg,t){t=t||'pres';if(t==='pres')return enVerb(v,p,neg);const x=VB[v];
+  if(t==='aor')return neg?'did not '+x.en[1]:x.past;
+  if(x.impfEn)return neg?'did not '+x.en[1]:x.impfEn;
+  return ((p===0||p===2)?'was':'were')+(neg?' not ':' ')+x.ing}
+const TENSE_EN={pres:'present',impf:'imperfect: was …ing',aor:'aorist: simple past'};
+function verbNote(sp){if(sp.want)return `ἐθέλ‑ = <b>${WHO[sp.p]} want${sp.p===2?'s':''}</b>, ‑ειν = <b>to …</b>`;const t=sp.tense||'pres';
+  if(t==='pres')return `ending ‑${END[sp.p].replace('ουσι','ουσι(ν)')} = <b>${WHO[sp.p]}</b>`;
+  if(t==='impf')return `ἐ‑ at the front + present stem = <b>was / were …ing</b> · ${WHO[sp.p]}`;
+  return `new past stem = <b>simple past</b> (aorist) · ${WHO[sp.p]}`}
+Object.assign(WHY,{tense:'Check the tense. No ἐ‑ = present. ἐ‑ + present stem = was …ing (imperfect). ἐ‑ + ‑σα or a new stem = simple past (aorist).'});
+
+/* tense recognition */
+function itTense(verbs,tenses){
+  for(let k=0;k<30;k++){
+    const v=rnd(verbs),ts=tenses.filter(t=>t==='pres'||VB[v][t]);if(ts.length<2)continue;
+    const t=rnd(ts),p=rnd([1,2,3,4]);const who=p===2?'he':PERS_EN[p];
+    const A=`${who} ${enV(v,p,false,t)}`;
+    const w=uniq(ts.filter(x=>x!==t).map(x=>`${who} ${enV(v,p,false,x)}`).concat(shuf([1,2,3,4].filter(q=>q!==p)).map(q=>`${q===2?'he':PERS_EN[q]} ${enV(v,q,false,t)}`))).filter(x=>x!==A).slice(0,3);
+    if(w.length<3)continue;
+    return {t:'mc',m:`[v:${conjT(v,p,t)}]`,big:1,q:'Meaning?',a:A,w,why:`<span class="gr">${conjT(v,p,t)}</span>: ${TENSE_EN[t]}, ${WHO[p]}.`};
+  }
+}
+function itTenseName(verbs,tenses){
+  const v=rnd(verbs.filter(x=>tenses.every(t=>t==='pres'||VB[x][t]))),t=rnd(tenses),p=rnd([0,1,2,3,4]);
+  const opts=['present','imperfect (was …ing)','aorist (simple past)'];const a=opts[['pres','impf','aor'].indexOf(t)];
+  return {t:'mc',m:`[v:${conjT(v,p,t)}]`,big:1,q:'Which tense?',a,w:opts.filter(x=>x!==a).concat(['future']).slice(0,3),why:`<span class="gr">${conjT(v,p,t)}</span> = ${TENSE_EN[t]}.`};
+}
+const tblT=(v,t)=>tbl([0,1,2,3,4,5].map(p=>[conjT(v,p,t)+(p===2?'(ν)':''),(p===2?'he / she / it':PERS_EN[p])+' '+enV(v,p,false,t)]),['Form','Meaning']);
+
+/* pronouns */
+const PRON={m:{sg:['αὐτός','αὐτόν','αὐτοῦ','αὐτῷ'],pl:['αὐτοί','αὐτούς','αὐτῶν','αὐτοῖς']},f:{sg:['αὐτή','αὐτήν','αὐτῆς','αὐτῇ'],pl:['αὐταί','αὐτάς','αὐτῶν','αὐταῖς']}};
+const OBJ3=[['m',0,'him','He',2],['f',0,'her','She',2],['m',1,'them','They',5]];
+const GEN3=[['m',0,'His'],['f',0,'Her'],['m',1,'Their']];
+const PSUBJ=['δοῦλος','ἀδελφός','φίλος','ἀδελφή','ἄνθρωπος'];
+function itPronObj(tenses){
+  const v=rnd(['βλέπει','διώκει','ἄγει']),t=rnd(tenses),S=rnd(PSUBJ),[g,pl,en,He,pp]=rnd(OBJ3);
+  const s=sent(npW({k:S},'n').concat([PRON[g][pl?'pl':'sg'][1],conjT(v,2,t)]),'').split(' ');
+  const A=cap(enNPx({k:S}))+' '+enV(v,2,false,t)+' '+en+'.';
+  const w=OBJ3.filter(o=>o[2]!==en).map(o=>cap(enNPx({k:S}))+' '+enV(v,2,false,t)+' '+o[2]+'.').concat([`${He} ${enV(v,pp,false,t)} ${enNPx({k:S})}.`]);
+  return {t:'mc',m:`[n:${s[0]} ${s[1]}] [a:${s[2]}] [v:${s[3]}].`,q:'What does it mean?',a:A,w,why:`<span class="gr">${s[2]}</span> = ${en} (object). The subject is still <span class="gr">${s[0]} ${s[1]}</span>.`};
+}
+function itPronGen(tenses){
+  const k=rnd(['ἵππος','ἀδελφός','φίλος','δοῦλος']),v=rnd(['φεύγει','μένει','βαδίζει']),t=rnd(tenses),[g,pl,Pos]=rnd(GEN3);
+  const s=sent(npW({k},'n').concat([PRON[g][pl?'pl':'sg'][2],conjT(v,2,t)]),'').split(' ');
+  const A=`${Pos} ${N[k].en[0]} ${enV(v,2,false,t)}.`;
+  const w=GEN3.filter(o=>o[2]!==Pos).map(o=>`${o[2]} ${N[k].en[0]} ${enV(v,2,false,t)}.`).concat([`${Pos} ${N[k].en[1]} ${enV(v,5,false,t)}.`]);
+  return {t:'mc',m:`[n:${s[0]} ${s[1]} ${s[2]}] [v:${s[3]}].`,q:'What does it mean?',a:A,w,why:`<span class="gr">${s[2]}</span> = “of ${pl?'them':g==='f'?'her':'him'}” → ${Pos.toLowerCase()}. It follows the noun it belongs to.`};
+}
+function itPronBuild(){
+  const S=rnd(PSUBJ),v=rnd(['βλέπει','διώκει','ἄγει']),[g,pl,en]=rnd(OBJ3);const pr=PRON[g][pl?'pl':'sg'][1];
+  const ex=uniq(OBJ3.map(o=>PRON[o[0]][o[1]?'pl':'sg'][1]).filter(x=>x!==pr).concat([PRON[g][pl?'pl':'sg'][2],sent(npW({k:S},'a'),'')]));
+  return {t:'build',p:cap(enNPx({k:S}))+' '+enV(v,2,false,'pres')+' '+en+'.',q:'Build it in Greek.',chunks:[sent(npW({k:S},'n'),''),pr,v],extra:ex,glue:[],why:`<span class="gr">${sent(npW({k:S},'n').concat([pr,v]))}</span>`};
+}
+/* μέν … δέ */
+const INTR=['μένει','φεύγει','βαδίζει'];
+function itMenDe(tenses){
+  const [A,B]=shuf(PSUBJ).slice(0,2),[vA,vB,vC]=shuf(INTR),T=rnd(tenses);
+  const na=npW({k:A},'n'),nb=npW({k:B},'n');
+  const s1=sent([na[0],'μέν',na[1],conjT(vA,2,T)],'').split(' '),s2=sent([nb[0],'δέ',nb[1],conjT(vB,2,T)],'').split(' ');
+  const E=(a,b,t1,t2)=>`${cap(enNPx({k:A}))} ${enV(a,2,false,t1)}, but ${enNPx({k:B})} ${enV(b,2,false,t2)}.`;
+  const ans=E(vA,vB,T,T);const ot=tenses.filter(x=>x!==T);
+  const w=uniq([E(vB,vA,T,T),E(vA,vC,T,T),ot.length?E(vA,vB,ot[0],ot[0]):E(vC,vB,T,T),E(vC,vB,T,T)]).filter(x=>x!==ans).slice(0,3);
+  return {t:'mc',m:`[n:${s1.slice(0,3).join(' ')}] [v:${s1[3]}], [n:${s2.slice(0,3).join(' ')}] [v:${s2[3]}].`,q:'What does it mean?',a:ans,w,why:`μέν … δέ sets two people side by side: “${ans}”`};
+}
+const GAR=[
+ ['ὁ δοῦλος φεύγει· τὸν γὰρ ἵππον ἔλαβεν.','The slave is fleeing; for he took the horse.',['The slave is fleeing; but he took the horse.','The slave is fleeing; so he took the horse.','The slave is fleeing; for the horse took him.']],
+ ['ἡ ἀδελφὴ μένει· τὴν γὰρ ἐπιστολὴν γράφει.','The sister is staying; for she is writing the letter.',['The sister is staying; but she is writing the letter.','The sister is staying; for she wrote the letter.','The sister is staying; for the letter is writing.']],
+ ['οὐ φεύγομεν· φίλοι γάρ ἐσμεν.','We are not running away; for we are friends.',['We are running away; for we are friends.','We are not running away; but we are friends.','We are not running away; for you are friends.']],
+ ['ὁ ἀδελφὸς οὐκ ἔμεινεν· τὸν γὰρ ἵππον ἐδίωκεν.','The brother did not stay; for he was chasing the horse.',['The brother did not stay; for he chased the horse.','The brother stayed; for he was chasing the horse.','The brother did not stay; for the horse was chasing him.']],
+ ['τὸ τέκνον οὐ γράφει· βιβλίον γὰρ οὐκ ἔχει.','The child is not writing; for he does not have a book.',['The child is not writing; but he has a book.','The child is writing; for he has a book.','The child is not writing; for he did not take the book.']],
+ ['ὁ φίλος ἀγαθός ἐστιν· δῶρα γὰρ ἔπεμψεν.','The friend is good; for he sent gifts.',['The friend is good; but he sent gifts.','The friend is good; for he was sending gifts.','The friend is bad; for he sent gifts.']]];
+function itGar(){const [g,a,w]=rnd(GAR);return {t:'mc',m:g,q:'What does it mean?',a,w,why:`γάρ = “for, because”. It gives the <b>reason</b> for what came before, and is never the first word.`}}
+
+/* glossary additions */
+Object.keys(PAST).forEach(v=>{const lem=conj(v,0);['impf','aor'].forEach(t=>{const F=VB[v][t];if(!F)return;F.forEach((f,p)=>{const inf=`${WHO[p]} · ${t==='impf'?'was …ing (imperfect)':'simple past (aorist)'}`;addG(f,lem,VB[v].en[1],inf);if(p===2)addG(f+'ν',lem,VB[v].en[1],inf)})})});
+['m','f'].forEach(g=>['sg','pl'].forEach(nb=>PRON[g][nb].forEach((f,i)=>{if(i===0)return;addG(f,'αὐτός, αὐτή, αὐτό',[null,nb==='sg'?(g==='m'?'him':'her / it'):'them',nb==='sg'?(g==='m'?'his':'her / its'):'their',nb==='sg'?(g==='m'?'to him':'to her'):'to them'][i],`${GEN_EN[g]} ${nb==='sg'?'sing.':'plur.'}`)})));
+[['γάρ','γάρ','for, because','never first word'],['μέν','μέν … δέ','on the one hand … on the other','sets up a contrast'],['ἐσμεν','εἰμί','to be','we are']].forEach(a=>addG(...a));
+Object.keys(GL).forEach(k=>{const s=new Set();GL[k]=GL[k].filter(e=>{const id=e.lemma+e.info;if(s.has(id))return false;s.add(id);return true})});
+Object.keys(GLS).forEach(k=>delete GLS[k]);Object.keys(GL).forEach(k=>{const s=stripAcc(k);GLS[s]=(GLS[s]||[]).concat(GL[k])});
+
+/* ---------- lessons 29–36 ---------- */
+const ORD=['SOV','OSV','SVO','SPV','OPV','PSV'];
+const C29={persons:[1,2,3,4,5],tenses:['pres','impf'],verbs:['βλέπει','διώκει','γράφει','πέμπει','φέρει','λέγει','λαμβάνει','βαδίζει','μένει','φεύγει'],subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.25,preps:['εἰς','ἐκ','ἐν','πρός'],places:PLACES,ppP:.2,orders:ORD,focus:['tense','person']};
+LESSONS.push(GX('The past: “was …ing”','ἔπεμπον · ἔγραφον',C29,[
+ X('Read these',[exX({p:2,v:'πέμπει',subj:{k:'δοῦλος'},obj:{k:'ἐπιστολή'},order:'SOV'}),exX({p:2,v:'πέμπει',subj:{k:'δοῦλος'},obj:{k:'ἐπιστολή'},order:'SOV',tense:'impf'}),exX({p:3,v:'γράφει',obj:{k:'βιβλίον'},order:'OV',tense:'impf'})],{key:1,intro:'<p>Greek marks the past with an <b>ἐ‑ stuck on the front</b> of the verb, called the <b>augment</b>. This first past tense (the <b>imperfect</b>) describes something going on in the past: <i>was sending, were writing</i>.</p>'}),
+ PAIR('One letter at the front',exX({p:3,v:'διώκει',obj:{k:'ἵππος'},order:'OV'}),exX({p:3,v:'διώκει',obj:{k:'ἵππος'},order:'OV',tense:'impf'}),'<b>ἐ‑</b> at the front + the present stem = <b>was / were …ing</b>. The endings are new but similar.',{key:1}),
+ H('The pattern',tblT('πέμπει','impf')+'<p class="tip">Endings: <b>‑ον, ‑ες, ‑ε(ν), ‑ομεν, ‑ετε, ‑ον</b>. Notice <b>‑ον</b> twice: “I” and “they” look the same. Next lesson shows how to tell them apart.</p>'),
+ WK('Worked example','[n:αἱ ἀδελφαὶ] [p:εἰς τὴν κώμην] [v:ἐβάδιζον].',['Verb: ἐ‑βάδιζ‑ον: ἐ‑ = past, present stem → <b>were walking</b>','Subject: αἱ ἀδελφαί (plural) → so ‑ον here is “they”','εἰς τὴν κώμην = into the village','→ The sisters were walking into the village.'],{key:2})],
+ {extra:()=>many(4,()=>itTense(C29.verbs,['pres','impf']))}));
+
+const C30=Object.assign({},C29,{persons:[0,1,2,3,4,5],verbs:C29.verbs.concat(['ἄγει','ἔχει']),obj:PERSONS.concat(THINGS),neg:.2,focus:['tense','person','neg']});
+LESSONS.push(GX('Vowel verbs, and “I” or “they”?','ἦγον · εἶχον · ‑ον',C30,[
+ PAIR('Verbs that begin with a vowel',['ἄγω → [v:ἦγον]','I lead → I was leading'],['ἔχω → [v:εἶχον]','I have → I had, I was having'],'There is no room for an extra ἐ‑, so the first vowel <b>lengthens</b> instead: α → η, ε → η or ει. Same signal: this is past.'),
+ PAIR('Same form, two meanings',['[v:ἔπεμπον].','I was sending. (no subject word → “I”)'],['[n:οἱ δοῦλοι] [v:ἔπεμπον].','The slaves were sending. (plural subject → “they”)'],'‑ον can be “I” or “they”. If there is a <b>plural subject</b>, it’s “they”; if not, read it as “I” unless the story says otherwise.',{key:1}),
+ H('Two tables',tblT('ἄγει','impf')+tblT('ἔχει','impf')),
+ WK('Worked example','[a:τὸν ἵππον] οὐκ [v:εἶχον].',['Verb: εἶχον = ε lengthened to ει → past of ἔχω','οὐκ: not','No plural subject → “I”','→ I did not have the horse.'],{key:1})],
+ {extra:()=>many(3,()=>itTense(['ἄγει','ἔχει','λέγει','πέμπει'],['pres','impf'])).concat([
+  {t:'mc',m:'[n:οἱ φίλοι] [a:τὰ δῶρα] [v:ἔφερον].',q:'Who was carrying?',a:'the friends',w:['I','you (sg.)','we'],why:'Plural subject → ‑ον = they.'},
+  {t:'mc',m:'[a:τὰ δῶρα] [v:ἔφερον].',q:'Who was carrying?',a:'I',w:['he','we','you (pl.)'],why:'No subject word → ‑ον = I.'}])}));
+
+const C31={persons:[0,1,2,3,4,5],tenses:['impf','aor'],verbs:['βλέπει','διώκει','γράφει','πέμπει','βαδίζει','μένει'],subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.25,preps:['εἰς','ἐκ','ἐν','πρός','ἀπό'],places:PLACES,ppP:.3,orders:ORD,focus:['tense','person']};
+LESSONS.push(GX('The simple past I: ‑σα','ἔπεμψα · ἔγραψα',C31,[
+ X('Read these',[exX({p:0,v:'πέμπει',obj:{k:'ἐπιστολή'},order:'OV',tense:'aor'}),exX({p:2,v:'γράφει',subj:{k:'ἀδελφή'},obj:{k:'βιβλίον'},order:'SOV',tense:'aor'}),exX({p:5,v:'μένει',subj:{k:'δοῦλος',pl:1},pp:{pr:'ἐν',k:'κώμη'},order:'SPV',tense:'aor'})],{key:2,intro:'<p>The <b>aorist</b> is the ordinary story-telling past: <i>sent, wrote, stayed</i>. It is the most common past tense in Greek narrative. Many verbs form it with <b>ἐ‑ … ‑σα</b>.</p>'}),
+ PAIR('Was …ing or did it?',exX({p:2,v:'πέμπει',subj:{k:'φίλος'},obj:{k:'δῶρον'},order:'SOV',tense:'impf'}),exX({p:2,v:'πέμπει',subj:{k:'φίλος'},obj:{k:'δῶρον'},order:'SOV',tense:'aor'}),'Both have ἐ‑. The imperfect keeps the present stem (ἔ‑πεμπ‑ε). The aorist adds <b>σ</b> (here π + σ = ψ): ἔ‑πεμψ‑ε.',{key:1}),
+ H('The pattern',tblT('πέμπει','aor')+'<p class="tip">Endings: <b>‑α, ‑ας, ‑ε(ν), ‑αμεν, ‑ατε, ‑αν</b>. The σ often hides inside a double letter: π/φ + σ = <b>ψ</b>; κ + σ = <b>ξ</b> (ἐδίωξα). μένω has no σ: ἔμεινα.</p>'),
+ WK('Worked example','[n:οἱ δοῦλοι] [a:τὸν ἵππον] [v:ἐδίωξαν].',['Verb: ἐ‑ + διωξ (κ+σ) + ‑αν → aorist, they','→ chased (not “were chasing”)','Subject: οἱ δοῦλοι; object: τὸν ἵππον','→ The slaves chased the horse.'],{key:1})],
+ {extra:()=>many(4,()=>itTense(C31.verbs,['pres','impf','aor']))}));
+
+const C32={persons:[0,1,2,3,4,5],tenses:['impf','aor'],verbs:['λαμβάνει','φεύγει','ἄγει','λέγει','πέμπει','γράφει'],subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.25,preps:['εἰς','ἐκ','πρός','ἀπό'],places:PLACES,ppP:.3,orders:ORD,focus:['tense','person']};
+LESSONS.push(GX('The simple past II: new stems','ἔλαβον · ἔφυγον · ἤγαγον · εἶπον',C32,[
+ PAIR('Spot the shorter stem',['[v:ἐλάμβανον]','I was taking (imperfect)'],['[v:ἔλαβον]','I took (aorist)'],'Some common verbs make their aorist from a <b>different stem</b> instead of adding σ. The endings are the imperfect ones (‑ον, ‑ες, ‑ε…). Only the stem tells you which tense.'),
+ H('Four to know',tbl([['λαμβάνω','ἐλάμβανον','ἔλαβον','took'],['φεύγω','ἔφευγον','ἔφυγον','fled'],['ἄγω','ἦγον','ἤγαγον','led'],['λέγω','ἔλεγον','εἶπον','said']],['Present','Was …ing','Simple past','='])+'<p class="tip">These are worth learning as vocabulary. εἶπον looks nothing like λέγω, but it is everywhere in stories.</p>'),
+ X('Read these',[exX({p:2,v:'λαμβάνει',subj:{k:'ἀδελφός'},obj:{k:'δῶρον'},order:'SOV',tense:'aor'}),exX({p:5,v:'φεύγει',subj:{k:'δοῦλος',pl:1},pp:{pr:'ἐκ',k:'κώμη'},order:'SPV',tense:'aor'}),exX({p:3,v:'ἄγει',obj:{k:'ἵππος'},pp:{pr:'πρός',k:'οἶκος'},order:'OPV',tense:'aor'})],{key:2}),
+ WK('Worked example','[n:ὁ φίλος] [a:τὸν λόγον] [v:εἶπεν].',['Verb: εἶπεν → aorist of λέγω, he/she','→ said','Object: τὸν λόγον = the word','→ The friend said the word.'],{key:1})],
+ {extra:()=>many(4,()=>itTense(['λαμβάνει','φεύγει','ἄγει','λέγει'],['pres','impf','aor'])).concat(many(2,()=>{const v=rnd(['λαμβάνει','φεύγει','ἄγει','λέγει']);return {t:'type',m:VB[v].aor[0],q:'Type the meaning in English (I …).',acc:[VB[v].past,'i '+VB[v].past],a:'I '+VB[v].past,why:`<span class="gr">${VB[v].aor[0]}</span> = I ${VB[v].past} (aorist of ${conj(v,0)}).`}}))}));
+
+const ALLV=['βλέπει','διώκει','ἔχει','λαμβάνει','γράφει','φέρει','πέμπει','ἄγει','λέγει','βαδίζει','φεύγει','μένει'];
+const C33={persons:[0,1,2,3,4,5],tenses:['pres','impf','aor'],verbs:ALLV,subj:PERSONS,obj:PERSONS.concat(THINGS),plO:.25,preps:['εἰς','ἐκ','ἐν','πρός','ἀπό','μετά'],places:PLACES,ppP:.35,adjs:ADJS,adjP:.2,neg:.15,orders:ORD,focus:['tense']};
+LESSONS.push(GX('Three tenses side by side','πέμπει · ἔπεμπε · ἔπεμψε',C33,[
+ X('One verb, three times',[exX({p:2,v:'πέμπει',subj:{k:'ἀδελφή'},obj:{k:'ἐπιστολή'},order:'SOV'}),exX({p:2,v:'πέμπει',subj:{k:'ἀδελφή'},obj:{k:'ἐπιστολή'},order:'SOV',tense:'impf'}),exX({p:2,v:'πέμπει',subj:{k:'ἀδελφή'},obj:{k:'ἐπιστολή'},order:'SOV',tense:'aor'})],{key:1}),
+ H('The decision',tbl([['no ἐ‑','present','sends'],['ἐ‑ + present stem','imperfect','was sending'],['ἐ‑ + σ / ψ / ξ, or a new stem','aorist','sent']],['If you see','Tense','='])+'<p class="tip">Check in this order: <b>1.</b> Augment? <b>2.</b> Present stem or not? <b>3.</b> Ending for the person.</p>'),
+ WK('Worked example','[n:ὁ ἀδελφὸς] [p:ἀπὸ τῆς κώμης] οὐκ [v:ἔφυγεν].',['1. Augment? ἔ‑ → past','2. Stem φυγ, not φευγ → new stem → aorist','3. ‑ε(ν) → he','οὐκ → not','→ The brother did not flee from the village.'],{key:2})],
+ {extra:()=>many(3,()=>itTenseName(['βλέπει','διώκει','γράφει','πέμπει','λαμβάνει','φεύγει','ἄγει','βαδίζει'],['pres','impf','aor'])).concat(many(2,()=>itTense(ALLV,['pres','impf','aor'])))}));
+
+const TEN2=['pres','aor'];
+LESSONS.push({t:'Him, her, them: αὐτόν',s:'αὐτόν · αὐτήν · αὐτούς · αὐτοῦ',grammar:1,teach:[
+ X('Read these',[['[n:ὁ δοῦλος] [a:αὐτὸν] [v:βλέπει].','The slave sees him.'],['[n:ὁ δοῦλος] [a:αὐτὴν] [v:βλέπει].','The slave sees her.'],['[n:ὁ δοῦλος] [a:αὐτοὺς] [v:βλέπει].','The slave sees them.']],{key:1,intro:'<p>Instead of repeating a noun, Greek uses <b>αὐτ‑</b> + the endings you already know. Real texts are full of it.</p>'}),
+ H('The forms you need',tbl([['αὐτόν','αὐτήν','him / her (object)'],['αὐτοῦ','αὐτῆς','his / her (“of him / of her”)'],['αὐτῷ','αὐτῇ','to him / to her'],['αὐτούς','αὐτάς','them'],['αὐτῶν','αὐτῶν','their']],['Masc.','Fem.','='])+'<p class="tip">It follows the gender of the noun it replaces, so <span class="gr sm">αὐτήν</span> can mean “it” for a feminine thing (a letter, a village). The subject form αὐτός means “self”: that comes later.</p>'),
+ PAIR('Object or “of”?',['[n:ὁ ἀδελφὸς] [a:αὐτὸν] [v:διώκει].','The brother chases him.'],['[n:ὁ ἀδελφὸς αὐτοῦ] [v:φεύγει].','His brother is running away.'],'<b>αὐτόν</b> = him (the object). <b>αὐτοῦ</b> after a noun = his. Same signals as τόν and τοῦ.',{key:1}),
+ WK('Worked example','[n:ὁ φίλος αὐτῆς] [a:αὐτοὺς] [v:ἤγαγεν].',['Verb: ἤγαγεν = led (aorist)','Subject: ὁ φίλος αὐτῆς = her friend','αὐτούς = them (object)','→ Her friend led them.'],{key:1})],
+ guided:()=>[0,1,2,3].map(i=>{const it=i%2?itPronGen(TEN2):itPronObj(TEN2);it.scaf=i%2?'Find the subject group first. The αὐτ‑ word inside it ends in ‑οῦ / ‑ῆς / ‑ῶν → his / her / their.':'The subject has ὁ / ἡ. The αὐτ‑ word ends in ‑όν / ‑ήν / ‑ούς → him / her / them (object).';return it}),
+ items:()=>shuf([].concat(many(5,()=>itPronObj(TEN2)),many(4,()=>itPronGen(TEN2)),many(3,()=>itPronBuild()),[
+  {t:'type',m:'αὐτόν',q:'Type the meaning in English.',acc:['him','it'],a:'him',why:'αὐτόν = him (or “it” for a masculine thing).'},
+  {t:'type',m:'αὐτῶν',q:'Type the meaning in English.',acc:['their','of them','theirs'],a:'their',why:'αὐτῶν = their, of them.'},
+  {t:'mc',m:'[n:ἡ ἀδελφὴ] [a:τὴν ἐπιστολὴν] [v:ἔλαβε] καὶ [a:αὐτὴν] [v:ἔγραψεν].',q:'What does αὐτήν refer to?',a:'the letter',w:['the sister','a woman we haven’t met','the brother'],why:'αὐτήν picks up the feminine noun before it: the letter → “it”. The sister took the letter and wrote it.'}],
+  many(2,()=>itMeaningX(C33))))});
+
+LESSONS.push({t:'Linking words: μέν … δέ and γάρ',s:'ὁ μὲν … ὁ δέ … · γάρ',grammar:1,teach:[
+ PAIR('Setting two things side by side',['[n:ὁ μὲν δοῦλος] [v:μένει], [n:ὁ δὲ ἀδελφὸς] [v:φεύγει].','The slave stays, but the brother flees.'],['[n:ὁ μὲν ἀδελφὸς] [v:μένει], [n:ὁ δὲ δοῦλος] [v:φεύγει].','The brother stays, but the slave flees.'],'<b>μέν</b> in the first half warns you a contrast is coming; <b>δέ</b> delivers it. English often needs only “but”, or nothing for μέν.',{key:1}),
+ X('γάρ gives the reason',[['ὁ δοῦλος φεύγει· τὸν γὰρ ἵππον ἔλαβεν.','The slave is fleeing; for he took the horse.'],['οὐ φεύγομεν· φίλοι γάρ ἐσμεν.','We are not running away; for we are friends.']],{tip:'<b>γάρ</b> = “for, because”. Like δέ and οὖν, it is never the first word: look for it in second place.'}),
+ H('Your linking words so far',tbl([['καί','and; also, even'],['ἀλλά','but (strong)'],['δέ','and, but (2nd word)'],['οὖν','so, therefore (2nd word)'],['γάρ','for, because (2nd word)'],['μέν … δέ','on the one hand … on the other']],['Word','Meaning'])),
+ WK('Worked example','[n:ἡ μὲν ἀδελφὴ] [v:ἔμεινεν], [n:ὁ δὲ φίλος] [v:ἔφυγεν]· [a:τὸν γὰρ ἵππον] [v:ἐδίωκεν].',['ἡ μὲν ἀδελφὴ ἔμεινεν = the sister stayed (μέν: contrast coming)','ὁ δὲ φίλος ἔφυγεν = but the friend fled','τὸν γὰρ ἵππον ἐδίωκεν = for he was chasing the horse','→ The sister stayed, but the friend fled; for he was chasing the horse.'],{key:1})],
+ guided:()=>[Object.assign(itMenDe(['pres']),{scaf:'Split the sentence at the comma. μέν marks the first person, δέ the second. Match each to its verb.'}),Object.assign(itGar(),{scaf:'Read the first sentence. Then γάρ = “for”: the second part explains why.'}),Object.assign(itMenDe(['aor']),{scaf:'Same shape, past tense. Find each verb’s tense first.'})],
+ items:()=>shuf([].concat(many(5,()=>itMenDe(['pres','impf','aor'])),shuf(GAR).slice(0,4).map(([g,a,w])=>({t:'mc',m:g,q:'What does it mean?',a,w,why:'γάρ = “for”: the reason.'})),[
+  {t:'type',m:'γάρ',q:'Type the meaning in English.',acc:['for','because','since'],a:'for',why:'γάρ = for, because.'},
+  {t:'mc',m:'[n:ὁ μὲν δοῦλος] …, [n:ὁ δὲ φίλος] …',q:'What does μέν tell you?',a:'A contrast with a δέ is coming',w:['The sentence is a question','The slave is the object','The verb is past'],why:'μέν sets up the first half of a contrast.'},
+  {t:'mc',p:'Where will you find γάρ, δέ and οὖν?',q:'',a:'second in their clause',w:['first in their clause','always last','only after verbs'],why:'They are postpositive: never first.'}],
+  many(3,()=>itMeaningX(C33))))});
+
+const STORY3=[
+ ['[n:ὁ Φίλιππος] [p:ἐν τῷ ἀγρῷ] [v:ἔμενεν].','Philip was waiting in the field.'],
+ ['[n:ὁ δὲ δοῦλος] [p:ἐκ τῆς κώμης] [v:ἐβάδισε] καὶ [a:ἐπιστολὴν] [v:ἔφερεν].','The slave walked out of the village and was carrying a letter.'],
+ ['[n:ὁ Φίλιππος] [a:τὴν ἐπιστολὴν] [v:ἔλαβεν]· [n:ὁ γὰρ ἀδελφὸς αὐτοῦ] [a:αὐτὴν] [v:ἔγραψεν].','Philip took the letter; for his brother had written it.'],
+ ['[n:ἡ δὲ ἐπιστολὴ] [v:ἔλεγε]· «[n:οἱ ἵπποι] [p:ἐκ τοῦ ἀγροῦ] [v:ἔφυγον].»','And the letter said: “The horses have fled out of the field.”'],
+ ['[n:ὁ οὖν Φίλιππος] [p:πρὸς τὴν κώμην] [v:ἐβάδισεν].','So Philip walked towards the village.'],
+ ['[p:ἐν τῇ κώμῃ] [n:ὁ μὲν ἀδελφὸς] [v:ἔμενεν], [n:οἱ δὲ ἵπποι] οὐκ [v:ἔμενον].','In the village his brother was waiting, but the horses were not.'],
+ ['[n:ὁ οὖν Φίλιππος] [v:εἶπε]· «ποῦ [v:εἰσιν] [n:οἱ ἵπποι];»','So Philip said: “Where are the horses?”'],
+ ['[n:ὁ δὲ ἀδελφὸς] [v:εἶπε]· «[n:οἱ ἵπποι] [p:ἐν τῷ ἀγρῷ] [v:μένουσιν]· [a:αὐτοὺς] γὰρ [v:ἔβλεψα].»','And his brother said: “The horses are in the field; for I saw them.”'],
+ ['[n:ὁ δὲ Φίλιππος]· «[q:κακὸς] [v:εἶ]· [n:οἱ γὰρ ἵπποι] οὐκ [v:ἔφυγον].»','But Philip: “You are bad! For the horses did not run away.”'],
+ ['[n:ὁ μὲν ἀδελφὸς] [p:ἐν τῇ κώμῃ] [v:ἔμεινεν], [n:ὁ δὲ Φίλιππος] [p:εἰς τὸν ἀγρὸν] [v:ἐβάδισεν].','His brother stayed in the village, but Philip walked into the field.']];
+[['ἔφερεν','φέρω','carry','he / she / it · was …ing (imperfect)']].forEach(a=>addG(...a));
+LESSONS.push({t:'Third reading: the letter',s:'a story in the past',grammar:1,teach:[
+ X('Before you read',[['ἡ ἐπιστολή … ἔλεγε','the letter said (letters “speak” in Greek)'],['ἔγραψεν','wrote (here: “had written”: English sometimes needs “had”)'],['ἔφυγον','fled (here: “have fled”)']],{intro:'<p>Everything here you know. Watch the tenses: the story moves with aorists (<i>walked, took, said</i>) and sets the scene with imperfects (<i>was waiting, was carrying</i>).</p>'}),
+ ...STORY3.map((s,i)=>WK(`Sentence ${i+1} of ${STORY3.length}`,s[0],['→ '+s[1]],{key:2})),
+ {k:'html',h:'The whole story (no colours)',html:'<div class="gr" style="font-size:23px;line-height:1.9">'+mk(STORY3.map(s=>s[0]).join(' '),false)+'</div><p class="tip">Read it straight through, aloud if you can. Tap any word you’ve forgotten.</p>'}],
+ guided:()=>[
+  {t:'mc',m:STORY3[2][0],scaf:'ἔλαβεν = took. γάρ = for. ὁ ἀδελφὸς αὐτοῦ = his brother. αὐτήν = it (the letter, feminine).',q:'Who wrote the letter?',a:'Philip’s brother',w:['Philip','the slave','a friend'],why:STORY3[2][1]},
+  {t:'mc',m:STORY3[5][0],scaf:'ὁ μέν … οἱ δέ: a contrast. ἔμενεν = was waiting (he); ἔμενον = were waiting (they).',q:'What did Philip find in the village?',a:'his brother, but not the horses',w:['the horses, but not his brother','his brother and the horses','nobody at all'],why:STORY3[5][1]}],
+ items:()=>shuf([
+  {t:'mc',m:STORY3[0][0],q:'Meaning?',a:'Philip was waiting in the field.',w:['Philip waited in the field.','Philip is waiting in the field.','Philip was walking into the field.'],why:'ἔμενεν: ἐ‑ + present stem μεν‑ → was waiting.'},
+  {t:'mc',m:STORY3[1][0],q:'Meaning?',a:STORY3[1][1],w:['The slave walked into the village and was carrying a letter.','The slave was walking out of the village and carried a letter.','The slave walked out of the village and wrote a letter.'],why:'ἐβάδισε = walked (aorist); ἔφερεν = was carrying (imperfect).'},
+  {t:'mc',m:STORY3[3][0],q:'What did the letter say?',a:'The horses had fled out of the field.',w:['The horses were in the field.','The horses fled into the village.','The horses were fleeing towards the house.'],why:STORY3[3][1]},
+  {t:'mc',m:STORY3[7][0],q:'What does the brother claim?',a:'The horses are in the field; he saw them.',w:['The horses fled; he saw them.','The horses are in the village; he took them.','He was in the field; the horses saw him.'],why:STORY3[7][1]},
+  {t:'mc',m:STORY3[8][0],q:'Why is Philip cross?',a:'The horses did not run away after all.',w:['His brother took the horses.','The horses ran away.','The letter was bad.'],why:STORY3[8][1]},
+  {t:'mc',m:STORY3[9][0],q:'Meaning?',a:STORY3[9][1],w:['Philip stayed in the village, but his brother walked into the field.','His brother was staying in the village, and Philip was walking into the field.','His brother stayed in the field, but Philip walked into the village.'],why:'μέν … δέ; ἔμεινεν and ἐβάδισεν are both aorist.'},
+  {t:'mc',m:'[v:ἔμενον]',big:1,q:'In sentence 6, who is this?',a:'they (the horses)',w:['I','he (the brother)','we'],why:'οἱ δὲ ἵπποι is the plural subject → ‑ον = they.'},
+  {t:'type',m:'εἶπε',q:'Type the meaning in English (he …).',acc:['said','he said','she said','spoke','told'],a:'said',why:'εἶπε(ν) = he said (aorist of λέγω).'},
+  {t:'build',p:'I saw them.',q:'Build it in Greek.',chunks:['αὐτούς','ἔβλεψα'],extra:['αὐτῶν','ἔβλεπον','ἔβλεψαν'],glue:[],why:'αὐτοὺς ἔβλεψα.'},
+  {t:'build',p:'Philip took the letter.',q:'Build it in Greek.',chunks:['ὁ Φίλιππος','τὴν ἐπιστολήν','ἔλαβε(ν)'],extra:['ἐλάμβανε(ν)','ἡ ἐπιστολή','τὸν Φίλιππον'],glue:[],why:'ὁ Φίλιππος τὴν ἐπιστολὴν ἔλαβεν.'}
+ ]).concat(many(3,()=>itMeaningX(C33)))});
+
+/* ===================================================================
+   v2.4 BATCH 4 — third declension, infinitive, commands, reading 4
+   =================================================================== */
+Object.assign(N,{
+ 'φύλαξ':{g:'m',en:['guard','guards'],acc:['guard','guardian','sentry'],sg:['φύλαξ','φύλακα','φύλακος','φύλακι'],pl:['φύλακες','φύλακας','φυλάκων','φύλαξι'],p:1,d3:1},
+ 'γέρων':{g:'m',en:['old man','old men'],acc:['old man','elder'],sg:['γέρων','γέροντα','γέροντος','γέροντι'],pl:['γέροντες','γέροντας','γερόντων','γέρουσι'],p:1,d3:1},
+ 'ῥήτωρ':{g:'m',en:['speaker','speakers'],acc:['speaker','orator','public speaker'],sg:['ῥήτωρ','ῥήτορα','ῥήτορος','ῥήτορι'],pl:['ῥήτορες','ῥήτορας','ῥητόρων','ῥήτορσι'],p:1,d3:1},
+ 'γυνή':{g:'f',en:['woman','women'],acc:['woman','wife'],sg:['γυνή','γυναῖκα','γυναικός','γυναικί'],pl:['γυναῖκες','γυναῖκας','γυναικῶν','γυναιξί'],p:1,d3:1}});
+const THIRD=['φύλαξ','γέρων','ῥήτωρ','γυνή'];
+['φύλαξι','ῥήτορσι','γυναιξί'].forEach(f=>NU.add(f));
+['βλέπει','διώκει','ἄγει','πέμπει'].forEach(v=>VB[v].obj.push(...THIRD));
+THIRD.forEach(k=>{const x=N[k];['sg','pl'].forEach(nb=>x[nb].forEach((f,i)=>{const inf=`${['subject','object','“of”','“to / for”'][i]} · ${nb==='sg'?'singular':'plural'}`;addG(f,ART[x.g].sg[0]+' '+k,x.en[0],inf);if(NU.has(f))addG(f+'ν',ART[x.g].sg[0]+' '+k,x.en[0],inf)}))});
+
+/* infinitive with ἐθέλω */
+function wantEn(p,neg){return neg?(p===2?'does not want':'do not want'):(p===2?'wants':'want')}
+const inf=v=>v.slice(0,-2)+'ειν';
+Object.assign(WHY,{want:'Look for ἐθέλ‑ (“want”) followed by a ‑ειν word (“to …”). Without ἐθέλ‑, the verb is just a plain statement.'});
+END.forEach((e,p)=>{addG('ἐθέλ'+e,'ἐθέλω','want',WHO[p]);if(p===5)addG('ἐθέλουσιν','ἐθέλω','want','they')});
+Object.keys(VB).forEach(v=>addG(inf(v),conj(v,0),'to '+VB[v].en[1],'infinitive (“to …”)'));
+
+/* commands */
+const IMP={'βλέπει':'βλέπε','διώκει':'δίωκε','ἔχει':'ἔχε','λαμβάνει':'λάμβανε','γράφει':'γράφε','φέρει':'φέρε','πέμπει':'πέμπε','ἄγει':'ἄγε','λέγει':'λέγε','βαδίζει':'βάδιζε','φεύγει':'φεῦγε','μένει':'μένε'};
+const VOC={'φίλος':['φίλε','φίλοι','friend','friends'],'δοῦλος':['δοῦλε','δοῦλοι','slave','slaves'],'ἄνθρωπος':['ἄνθρωπε','ἄνθρωποι','man','men'],'φύλαξ':['φύλαξ','φύλακες','guard','guards']};
+Object.entries(IMP).forEach(([v,f])=>{addG(f,conj(v,0),VB[v].en[1]+'!','command · one person');addG(conj(v,4),conj(v,0),VB[v].en[1],'you (pl.) … / command to more than one')});
+Object.entries(VOC).forEach(([k,[s,p,es,ep]])=>{addG(s,k,es,'calling someone: “O …!”');});
+[['ὦ','ὦ','O … (calling someone)','not translated'],['μή','μή','not (with commands)','οὐ for statements, μή for commands'],['μὴ','μή','not (with commands)','']].forEach(a=>addG(...a));
+const CMDV=['πέμπει','γράφει','λαμβάνει','ἄγει','φέρει','διώκει','βλέπει','βαδίζει','φεύγει','μένει'];
+function cmdSpec(){
+  const v=rnd(CMDV),pl=Math.random()<.4,neg=Math.random()<.35,cls=VB[v].cls||'t';
+  let obj=null,pp=null;
+  if(cls==='t'){obj=rnd(VB[v].obj.filter(k=>!N[k].p||k==='ἵππος'||Math.random()<.3))}
+  else pp={pr:cls==='stay'?'ἐν':rnd(prepsFor(v).filter(p=>['εἰς','ἐκ','πρός','ἀπό'].includes(p))),k:rnd(PLACES)};
+  const voc=(pl&&!neg)||Math.random()<.4?rnd(Object.keys(VOC)):null;
+  return {v,pl,neg,obj,pp,voc};
+}
+function cmdGreek(c,mode){ // mode: 'imp' | 'stmt'
+  const W=[],voc=c.voc&&mode==='imp';if(voc)W.push('ὦ',VOC[c.voc][c.pl?1:0]);
+  if(c.obj)W.push(...npW({k:c.obj},'a'));if(c.pp)W.push(c.pp.pr,...npW({k:c.pp.k},PREP[c.pp.pr].c));
+  if(c.neg)W.push(mode==='imp'?'μή':'οὐ');
+  W.push(mode==='imp'?(c.pl?conj(c.v,4):IMP[c.v]):conj(c.v,c.pl?4:1));
+  const out=sent(W,'').split(' ');if(voc)out[1]+=',';
+  return out.join(' ')+(mode==='imp'?'!':'.');
+}
+function cmdEn(c,mode,flipPl){const pl=flipPl?!c.pl:c.pl;let s='';const vb=VB[c.v];
+  const tail=(c.obj?' '+enNPx({k:c.obj}):'')+(c.pp?' '+PREP[c.pp.pr].en+' '+enNPx({k:c.pp.k}):'');
+  if(mode==='imp'){s=(c.voc?cap(VOC[c.voc][pl?3:2])+', ':'')+(c.neg?(c.voc?'do not ':'Do not '):'')+(c.voc||c.neg?vb.en[1]:cap(vb.en[1]))+tail+'! ('+(pl?'to more than one':'to one person')+')'}
+  else s=`You (${pl?'pl.':'sg.'}) ${c.neg?'do not '+vb.en[1]:vb.en[1]}`+tail+'.';
+  return s.replace(/^./,x=>x.toUpperCase());
+}
+function itCmd(){
+  for(let t=0;t<20;t++){const c=cmdSpec();const a=cmdEn(c,'imp');
+    const w=uniq([cmdEn(c,'imp',true),cmdEn(Object.assign({},c,{neg:!c.neg}),'imp'),c.pl?null:cmdEn(c,'stmt'),cmdEn(Object.assign({},c,{v:rnd(CMDV.filter(x=>x!==c.v&&(VB[x].cls||'t')===(VB[c.v].cls||'t')&&(!c.obj||VB[x].obj.includes(c.obj))))||c.v}),'imp')].filter(Boolean)).filter(x=>x!==a).slice(0,3);
+    if(w.length<3)continue;
+    return {t:'mc',m:cmdGreek(c,'imp').replace(/(\S+)!$/,'[v:$1]!'),q:'What does it mean?',a,w,why:`<span class="gr">${cmdGreek(c,'imp')}</span><br>${c.pl?'‑ετε here is a command to more than one person':'‑ε (no ‑ις) = a command to one person'}${c.neg?'; μή = “don’t”':''}.`}}
+}
+function itCmdForm(){
+  const v=rnd(CMDV),pl=Math.random()<.5;const a=pl?conj(v,4):IMP[v];
+  const w=uniq([pl?IMP[v]:conj(v,4),conj(v,1),conj(v,2),conj(v,3)]).filter(x=>x!==a).slice(0,3);
+  return {t:'mc',p:`${cap(VB[v].en[1])}! (${pl?'to more than one person':'to one person'})`,q:'Which Greek?',a,w,gk:1,why:`<span class="gr">${a}</span>: ${pl?'‑ετε':'‑ε'}. Compare <span class="gr">${conj(v,1)}</span> = you (sg.) ${VB[v].en[1]} (a statement).`};
+}
+function itOuMe(){
+  const v=rnd(CMDV),imp=Math.random()<.5;const f=imp?IMP[v]:conj(v,1);
+  return {t:'mc',m:`___ [v:${f}]`,q:'Which word for “not” fits?',a:imp?'μή':(startsVowel(f)?(roughStart(f)?'οὐχ':'οὐκ'):'οὐ'),w:imp?['οὐ','οὐκ','οὐχ']:['μή','ἤ','ὦ'],gk:1,why:imp?`<span class="gr">${f}</span> is a command → <b>μή</b>.`:`<span class="gr">${f}</span> is a statement (you …) → <b>οὐ</b>.`};
+}
+
+/* ---------- lessons 37–41 ---------- */
+const THV=['βλέπει','διώκει','ἄγει','πέμπει'];
+const C37={persons:[0,2,3],tenses:['pres','aor'],verbs:THV.concat(['βαδίζει','φεύγει','μένει']),subj:THIRD.concat(['δοῦλος','ἀδελφός','φίλος']),obj:THIRD.concat(['ἵππος','δοῦλος','ἐπιστολή']),plO:0,ppPl:0,preps:['πρός','ἀπό','μετά','ἐν','ἐκ'],places:PLACES,ppP:.35,orders:ORD,focus:['swap','person','place']};
+LESSONS.push(GX('A new family of nouns','ὁ φύλαξ · τὸν φύλακα · τοῦ φύλακος',C37,[
+ X('Read these',[exX({p:2,v:'βλέπει',subj:{k:'φύλαξ'},obj:{k:'ἵππος'},order:'SOV'}),exX({p:2,v:'βλέπει',subj:{k:'δοῦλος'},obj:{k:'φύλαξ'},order:'SOV'}),exX({p:2,v:'μένει',subj:{k:'δοῦλος'},pp:{pr:'μετά',k:'γέρων'},order:'SPV'})],{key:2,intro:'<p>Many important Greek nouns don’t end in ‑ος or ‑η. They belong to a third family (the <b>third declension</b>), with endings of their own. Good news: <b>the article doesn’t change</b>, so ὁ, τόν, τοῦ, τῷ still tell you the job.</p>'}),
+ H('The new endings',tbl([['ὁ φύλαξ','subject'],['τὸν φύλακ<b>α</b>','object'],['τοῦ φύλακ<b>ος</b>','of the guard'],['τῷ φύλακ<b>ι</b>','to / for the guard']],['Form','Job'])+'<p class="tip"><b>Trap:</b> ‑ος here means “of”, not the subject. Trust the article: <span class="gr sm">τοῦ</span> φύλακος. The subject form is often short and odd (φύλαξ); the other forms show the real stem (φυλακ‑).</p>'),
+ PAIR('‑ος: subject or “of”?',['[n:ὁ δοῦλος]','the slave (subject)'],['[g:τοῦ φύλακος]','of the guard'],'Same ending, different family, different job. The article settles it every time.',{key:1}),
+ X('New words',[['ὁ φύλαξ, φύλακος','guard'],['ὁ γέρων, γέροντος','old man'],['ὁ ῥήτωρ, ῥήτορος','speaker'],['ἡ γυνή, γυναικός','woman, wife']],{tip:'Learn each with its “of” form: that shows the stem.'}),
+ WK('Worked example','[n:ἡ γυνὴ] [a:τὸν γέροντα] [v:ἔβλεψεν].',['Verb: ἔβλεψεν = saw','ἡ γυνή = the woman → subject (ἡ)','τὸν γέροντα: τόν → object; ‑α is the new object ending','→ The woman saw the old man.'],{key:1})],
+ {extra:()=>many(3,()=>itForm({nouns:THIRD,cases:['n','a','g','d']})).concat(many(2,()=>itFormRev({nouns:THIRD,cases:['n','a','g','d']})),many(2,()=>itVocab(THIRD)))}));
+
+const C38={persons:[0,2,3,5],tenses:['pres','impf','aor'],verbs:THV.concat(['βαδίζει','φεύγει','μένει']),subj:THIRD.concat(['δοῦλος','ἀδελφός','φίλος']),obj:THIRD.concat(['ἵππος','δοῦλος','ἐπιστολή']),plO:.55,ppPl:.5,preps:['πρός','ἀπό','μετά','ἐν','ἐκ'],places:PLACES,ppP:.35,orders:ORD,focus:['numS','numO','swap']};
+LESSONS.push(GX('The new family in the plural','οἱ φύλακες · τοὺς φύλακας · τῶν φυλάκων',C38,[
+ X('Read these',[exX({p:5,v:'διώκει',subj:{k:'φύλαξ',pl:1},obj:{k:'δοῦλος'},order:'SOV'}),exX({p:2,v:'βλέπει',subj:{k:'ἀδελφός'},obj:{k:'γυνή',pl:1},order:'SOV'}),exX({p:3,v:'βαδίζει',pp:{pr:'μετά',k:'γέρων',pl:1},order:'PV'})],{key:2}),
+ H('Plural endings',tbl([['οἱ φύλακ<b>ες</b>','subject'],['τοὺς φύλακ<b>ας</b>','object'],['τῶν φυλάκ<b>ων</b>','of the guards'],['τοῖς φύλαξι(ν)','to / for the guards']],['Form','Job'])+'<p class="tip">‑ες and ‑ας are new; ‑ων is the same “of the …” you already know. The “to / for” plural squeezes the stem: φυλακ + σι → φύλαξι, γεροντ + σι → γέρουσι.</p>'),
+ PAIR('‑ες or ‑ας?',exX({p:5,v:'διώκει',subj:{k:'φύλαξ',pl:1},obj:{k:'γέρων',pl:1},order:'SOV'}),exX({p:5,v:'διώκει',subj:{k:'γέρων',pl:1},obj:{k:'φύλαξ',pl:1},order:'SOV'}),'<b>οἱ … ‑ες</b> = subject; <b>τοὺς … ‑ας</b> = object. Again, the article does the work.',{key:1}),
+ WK('Worked example','[a:τὰς γυναῖκας] [n:οἱ ῥήτορες] οὐκ [v:ἔβλεψαν].',['Verb: ἔβλεψαν = they saw; οὐκ = not','οἱ ῥήτορες = the speakers → subject','τὰς γυναῖκας = the women → object','→ The speakers did not see the women.'],{key:1})],
+ {extra:()=>many(3,()=>itForm({nouns:THIRD,cases:['n','a','g','d'],plCases:['n','a','g','d']})).concat(many(2,()=>itFormRev({nouns:THIRD,cases:['n','a','g','d'],plCases:['n','a','g','d']})))}));
+
+const C39={persons:[0,1,2,3,4,5],tenses:['pres'],want:.8,verbs:['βλέπει','διώκει','λαμβάνει','γράφει','πέμπει','ἄγει','βαδίζει','φεύγει','μένει'],subj:PERSONS.concat(THIRD),obj:THINGS.concat(THIRD,['δοῦλος']),plO:.2,preps:['εἰς','ἐκ','ἐν','πρός'],places:PLACES,ppP:.3,neg:.2,orders:['SOV','OSV','SVO','SPV','OPV'],focus:['want','person','verb']};
+LESSONS.push(GX('“I want to …”: the infinitive','ἐθέλω πέμπειν',C39,[
+ X('Read these',[exX({p:0,v:'πέμπει',obj:{k:'ἐπιστολή'},order:'OV',want:1}),exX({p:2,v:'βαδίζει',subj:{k:'γέρων'},pp:{pr:'εἰς',k:'κώμη'},order:'SPV',want:1}),exX({p:3,v:'μένει',pp:{pr:'ἐν',k:'οἶκος'},order:'PV',want:1,neg:1})],{key:2,intro:'<p>The <b>infinitive</b> is the “to …” form: <span class="gr sm">πέμπειν</span> = <i>to send</i>. It never changes for person. Put it with <span class="gr sm">ἐθέλω</span> “I want” and you can say what anyone wants to do.</p>'}),
+ PAIR('Does it, or wants to?',exX({p:2,v:'λαμβάνει',subj:{k:'φύλαξ'},obj:{k:'δῶρον'},order:'SOV'}),exX({p:2,v:'λαμβάνει',subj:{k:'φύλαξ'},obj:{k:'δῶρον'},order:'SOV',want:1}),'<b>‑ειν</b> = to … . The person ending moves onto ἐθέλ‑; the infinitive stays the same whoever wants it.',{key:1}),
+ H('How to make it',tbl(['πέμπει','γράφει','λαμβάνει','φεύγει','μένει'].map(v=>[conj(v,0)+' → '+inf(v),'to '+VB[v].en[1]]),['I … → to …','='])+tbl(END.map((e,p)=>['ἐθέλ'+e+(p===5?'(ν)':''),WHO[p]+' '+(p===2?'wants':'want')]),['ἐθέλω','='])),
+ WK('Worked example','[a:τὸν ἵππον] οὐκ [v:ἐθέλουσι] [v:διώκειν].',['ἐθέλουσι = they want; οὐκ = not','διώκειν: ‑ειν → to chase','τὸν ἵππον = the horse (object of “chase”)','→ They do not want to chase the horse.'],{key:1})],
+ {extra:()=>[{t:'type',m:'γράφειν',q:'Type the meaning in English.',acc:['to write','write'],a:'to write',why:'‑ειν = to … : γράφειν = to write.'},{t:'type',m:'ἐθέλομεν',q:'Type the meaning in English.',acc:['we want','we wish','we are willing'],a:'we want',why:'ἐθέλ‑ομεν = we want.'}]}));
+
+LESSONS.push({t:'Commands: “Send!” and “Don’t!”',s:'πέμπε · πέμπετε · μὴ φεῦγε · ὦ φίλε',grammar:1,teach:[
+ X('Read these',[['τὴν ἐπιστολὴν [v:πέμπε]!','Send the letter! (to one person)'],['ὦ φίλοι, τὴν ἐπιστολὴν [v:πέμπετε]!','Friends, send the letter!'],['μὴ [v:φεῦγε]!','Don’t run away!']],{intro:'<p>Greek has a special form for giving orders (the <b>imperative</b>).</p>'}),
+ PAIR('Command or statement?',['[v:πέμπεις].','You send. (statement: ‑εις)'],['[v:πέμπε]!','Send! (command to one: ‑ε)'],'One person: <b>‑ε</b>. More than one: <b>‑ετε</b>, which looks exactly like “you (pl.) send”. Context (an exclamation, a ὦ, a μή) tells you which.'),
+ PAIR('Two words for “not”',['οὐ [v:φεύγεις].','You are not running away. (statement → οὐ)'],['μὴ [v:φεῦγε]!','Don’t run away! (command → μή)'],'<b>οὐ</b> denies facts. <b>μή</b> goes with commands (and, later, with wishes and conditions).'),
+ H('Calling someone: ὦ',tbl([['ὦ φίλε','friend! (one)'],['ὦ φίλοι','friends!'],['ὦ δοῦλε','slave!'],['ὦ φύλαξ','guard!']],['Greek','='])+'<p class="tip">‑ος nouns change to <b>‑ε</b> when you call one person. ὦ is usually left untranslated.</p>'),
+ WK('Worked example','ὦ δοῦλε, [a:τὸν ἵππον] [p:εἰς τὸν ἀγρὸν] [v:ἄγε]!',['ὦ δοῦλε: calling the slave','ἄγε: ‑ε, no ‑ις → command to one person: lead!','τὸν ἵππον = the horse; εἰς τὸν ἀγρόν = into the field','→ Slave, lead the horse into the field!'],{key:2})],
+ guided:()=>many(4,()=>{const it=itCmd();if(it)it.scaf='Look at the verb’s ending first: ‑ε = command to one; ‑ετε with ὦ or μή = command to many. μή = don’t.';return it}),
+ items:()=>shuf([].concat(many(7,itCmd),many(3,itCmdForm),many(3,itOuMe),[
+  {t:'type',m:'μή',q:'Type the meaning in English.',acc:['not','do not','dont','don’t'],a:'not (with commands)',why:'μή = not, used with commands.'},
+  {t:'build',p:'Friend, do not flee!',q:'Build it in Greek.',chunks:['ὦ φίλε','μή','φεῦγε'],extra:['οὐ','φεύγεις','ὦ φίλοι'],glue:[['μή','φεῦγε']],why:'ὦ φίλε, μὴ φεῦγε!'},
+  {t:'build',p:'Send the letter! (to one person)',q:'Build it in Greek.',chunks:['τὴν ἐπιστολήν','πέμπε'],extra:['ἡ ἐπιστολή','πέμπεις','πέμπει'],glue:[],why:'τὴν ἐπιστολὴν πέμπε!'}]))});
+
+const STORY4=[
+ ['[n:ὁ γέρων] [p:ἐν τῷ οἴκῳ] [v:ἔμενεν].','The old man was waiting in the house.'],
+ ['[n:ἡ δὲ γυνὴ αὐτοῦ] [p:ἐκ τῆς κώμης] [v:ἐβάδισε] καὶ [v:εἶπεν]· «[n:ὁ φύλαξ] [p:πρὸς τὸν οἶκον] [v:βαδίζει].»','His wife walked out of the village and said: “The guard is walking towards the house.”'],
+ ['[n:ὁ δὲ γέρων]· «τί [v:ἐθέλει] [n:ὁ φύλαξ];»','The old man said: “What does the guard want?”'],
+ ['[n:ἡ δὲ γυνή]· «[a:τὸν ἵππον] [v:ἐθέλει] [v:λαμβάνειν].»','His wife said: “He wants to take the horse.”'],
+ ['[n:ὁ οὖν γέρων] [d:τῷ δούλῳ] [v:εἶπεν]· «ὦ δοῦλε, [a:τὸν ἵππον] [p:εἰς τὸν ἀγρὸν] [v:ἄγε].»','So the old man said to the slave: “Slave, lead the horse into the field.”'],
+ ['[n:ὁ δὲ δοῦλος] [a:τὸν ἵππον] [p:εἰς τὸν ἀγρὸν] [v:ἤγαγεν].','And the slave led the horse into the field.'],
+ ['[n:ὁ δὲ φύλαξ] [p:εἰς τὸν οἶκον] [v:ἐβάδισε] καὶ [v:εἶπε]· «ποῦ [v:ἐστιν] [n:ὁ ἵππος]; [a:αὐτὸν] γὰρ [v:ἐθέλω] [v:βλέπειν].»','The guard walked into the house and said: “Where is the horse? For I want to see it.”'],
+ ['[n:ὁ δὲ γέρων]· «[n:ὁ ἵππος] οὐκ [v:ἔστιν] [p:ἐν τῷ οἴκῳ]· μὴ [v:μένε], ὦ φύλαξ.»','The old man said: “The horse is not in the house. Don’t wait, guard.”'],
+ ['[n:ὁ οὖν φύλαξ] [p:ἀπὸ τοῦ οἴκου] [v:ἐβάδισεν]· [n:ὁ δὲ ἵππος] [p:ἐν τῷ ἀγρῷ] [v:ἔμενεν].','So the guard walked away from the house; and the horse stayed in the field.']];
+LESSONS.push({t:'Fourth reading: the guard',s:'commands, wants and new nouns',grammar:1,teach:[
+ X('Before you read',[['ἡ γυνὴ αὐτοῦ','his wife (γυνή = woman or wife)'],['τί ἐθέλει;','what does he want?'],['οὐκ ἔστιν','is not (there)'],['ὦ δοῦλε / ὦ φύλαξ','slave! / guard! (calling someone)']],{intro:'<p>This story uses every new thing from this batch: the third-family nouns, ἐθέλω + ‑ειν, and commands.</p>'}),
+ ...STORY4.map((s,i)=>WK(`Sentence ${i+1} of ${STORY4.length}`,s[0],['→ '+s[1]],{key:2})),
+ {k:'html',h:'The whole story (no colours)',html:'<div class="gr" style="font-size:23px;line-height:1.9">'+mk(STORY4.map(s=>s[0]).join(' '),false)+'</div><p class="tip">Read it straight through, aloud if you can. Tap any word you’ve forgotten.</p>'}],
+ guided:()=>[
+  {t:'mc',m:STORY4[3][0],scaf:'τὸν ἵππον = the horse (object). ἐθέλει = he wants. λαμβάνειν = to take.',q:'What does the guard want?',a:'to take the horse',w:['to see the old man','to lead the horse into the field','to stay in the house'],why:STORY4[3][1]},
+  {t:'mc',m:STORY4[4][0],scaf:'τῷ δούλῳ = to the slave. ὦ δοῦλε = calling him. ἄγε = command: lead!',q:'What is the slave told to do?',a:'lead the horse into the field',w:['run away from the house','take the horse to the guard','wait in the house'],why:STORY4[4][1]}],
+ items:()=>shuf([
+  {t:'mc',m:STORY4[0][0],q:'Meaning?',a:STORY4[0][1],w:['The old man waited in the field.','The old man is waiting in the house.','The guard was waiting in the house.'],why:'ἔμενεν = was waiting; ἐν τῷ οἴκῳ = in the house.'},
+  {t:'mc',m:STORY4[1][0],q:'What news does the wife bring?',a:'The guard is coming towards the house.',w:['The guard is leaving the village.','The horse is running away.','The guard took the horse.'],why:STORY4[1][1]},
+  {t:'mc',m:STORY4[2][0],q:'Meaning?',a:STORY4[2][1],w:['The old man said: “Where is the guard?”','The guard said: “What does the old man want?”','The old man said: “The guard wants nothing.”'],why:'τί = what?; ἐθέλει = he wants.'},
+  {t:'mc',m:STORY4[5][0],q:'Did the slave obey?',a:'Yes: he led the horse into the field.',w:['No: he stayed in the house.','No: he gave the horse to the guard.','Yes: he led the old man to the village.'],why:'ἤγαγεν = led (aorist).'},
+  {t:'mc',m:STORY4[6][0],q:'Why does the guard ask where the horse is?',a:'He wants to see it.',w:['He wants to sell it.','He saw it run away.','The old man asked him to.'],why:'αὐτὸν γὰρ ἐθέλω βλέπειν = for I want to see it.'},
+  {t:'mc',m:STORY4[7][0],q:'Why is it μή and not οὐ before μένε?',a:'μένε is a command',w:['μένε is plural','μένε is in the past','μή means “here”'],why:'Commands take μή.'},
+  {t:'mc',m:STORY4[8][0],q:'How does the story end?',a:'The guard leaves; the horse stays safe in the field.',w:['The guard takes the horse from the field.','The horse runs away from the field.','The old man leaves with the guard.'],why:STORY4[8][1]},
+  {t:'mc',m:'[n:ἡ γυνὴ αὐτοῦ]',q:'Meaning here?',a:'his wife',w:['her husband','their woman','the woman’s house'],why:'γυνή can mean woman or wife; αὐτοῦ = his.'},
+  {t:'type',m:'ἐθέλει',q:'Type the meaning in English (he …).',acc:['wants','he wants','wishes','he wishes'],a:'wants',why:'ἐθέλει = he wants.'},
+  {t:'build',p:'Guard, don’t wait!',q:'Build it in Greek.',chunks:['ὦ φύλαξ','μή','μένε'],extra:['οὐ','μένεις','ὦ φύλακες'],glue:[['μή','μένε']],why:'ὦ φύλαξ, μὴ μένε!'},
+  {t:'build',p:'I want to see the horse.',q:'Build it in Greek.',chunks:['τὸν ἵππον','ἐθέλω','βλέπειν'],extra:['ὁ ἵππος','βλέπω','ἐθέλει'],glue:[],why:'τὸν ἵππον ἐθέλω βλέπειν.'}
+ ]).concat(many(3,()=>itMeaningX(C38)))});
+
+LESSONS.forEach((L,i)=>L.n=i);
+addG('ἑπτά','ἑπτά','seven','');
+/* ===================================================================
+   STATE · mastery · spaced review (per lesson, fresh items each time)
+   =================================================================== */
+const KEY='greeklab.v2',MASTERY=.8,DAY=864e5,GAPS=[1,1,3,7,16,35,80];
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.done=S.done||{};S.best=S.best||{};S.sk=S.sk||{};S.pacing=S.pacing||'daily';S.off=S.off||0;
+const now=()=>Date.now()+S.off*DAY;
+const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
+const today=()=>dayKey(now());
+const nextLesson=()=>{const i=LESSONS.findIndex((_,j)=>!S.done[j]);return i<0?null:i};
+function plan(){
+  const due=dueLessons(),nl=nextLesson();
+  const lessonOK=nl!==null&&(S.pacing==='explore'||S.lastLessonDay!==today());
+  const doneToday=S.doneDay===today();
+  const te=new Date(now());te.setHours(23,59,59,999);const tEnd=te.getTime()+DAY;
+  const dueTomorrow=Object.keys(S.sk).filter(i=>S.sk[i].d<=tEnd).length;
+  return {due,nl,lessonOK,doneToday,dueTomorrow};
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dueLessons=()=>Object.keys(S.sk).filter(i=>S.sk[i].d<=now()).map(Number);
+const firstOpen=()=>{if(S.unlock)return LESSONS.length;const f=LESSONS.findIndex((_,i)=>!S.done[i]);return f<0?LESSONS.length:f};
+function prevItems(li,n){ // interleaving: earlier lessons, weighted to recent ones
+  const pool=[];for(let j=Math.max(0,li-4);j<li;j++)pool.push(j);
+  if(li>4)pool.push(rnd([...Array(li-4).keys()]));
+  const out=[];for(let k=0;k<n*3&&out.length<n;k++){const j=rnd(pool);if(j===undefined)break;const it=rnd(LESSONS[j].items());if(it){it.rev=j;out.push(it)}}
+  return out;
+}
+
+/* ===================================================================
+   UI
+   =================================================================== */
+const $=s=>document.querySelector(s),app=$('#app');
+let V={},onNext=null,onBack=null;
+const esc=s=>String(s).replace(/</g,'&lt;');
+const hasGk=s=>/[\u0370-\u03ff\u1f00-\u1fff]/.test(s);
+
+function home(){
+  V={};onNext=null;onBack=null;hideGloss();
+  const p=plan(),fo=firstOpen();
+  const nlT=p.nl!==null?`Lesson ${p.nl+1}: ${LESSONS[p.nl].t}`:'';
+  let card;
+  if(p.nl===null&&!p.due.length){
+    card=`<div class="eyebrow"><span>Today</span></div><h2>All lessons complete.</h2><p>Reviews will come back on schedule.</p>`;
+  }else if(p.doneToday||(!p.lessonOK&&!p.due.length)){
+    card=`<div class="eyebrow"><span>Today</span></div><h2>Finished for today.</h2>
+    <p>Your next useful practice is <b>tomorrow</b>${p.dueTomorrow?` (${p.dueTomorrow} review${p.dueTomorrow>1?'s':''}${p.nl!==null?`, then Lesson ${p.nl+1}`:''})`:p.nl!==null?`: Lesson ${p.nl+1}`:''}. Practising more now would help less than sleeping on it.</p>
+    <div class="row" style="margin-top:12px">${p.nl!==null?`<button class="btn sec" onclick="start(${p.nl},1)">Start Lesson ${p.nl+1} now anyway</button>`:''}${p.due.length?`<button class="link" onclick="review()">Review now</button>`:''}</div>`;
+  }else{
+    const rv=Math.min(p.due.length,6),mins=Math.max(5,rv*2+(p.lessonOK?15:0));
+    card=`<div class="eyebrow"><span>Today</span></div><h2>Today’s Greek · about ${mins} min</h2>
+    <p>${rv?`${rv} lesson${rv>1?'s':''} to review`:''}${rv&&p.lessonOK?' · then ':''}${p.lessonOK?nlT:''}</p>
+    <button class="btn" onclick="daily()">Begin</button>`;
+  }
+  app.innerHTML=`<div class="top"><h1>Greek Lab <span class="mute" style="font-size:14px">· Classical Attic</span></h1><span><button class="link" onclick="alpha()">Alphabet</button> &nbsp;<button class="link" onclick="about()">How it teaches</button> &nbsp;<button class="link" onclick="settings()">Settings</button></span></div>
+  <div class="card">${card}</div>
+  <h3>Lessons</h3>`+LESSONS.map((L,i)=>{const lock=i>fo;return `<button class="lesson ${S.done[i]?'done':''} ${lock?'locked':''} ${i===p.nl&&p.lessonOK&&!p.doneToday?'today':''}" ${lock?'disabled':''} onclick="start(${i})"><span class="n">${S.done[i]?'✓':i+1}</span><span><span class="t">${L.t}</span><small class="gr" style="font-size:14px">${L.s}</small></span>${S.best[i]!=null?`<span class="sc">${S.best[i]}%</span>`:''}</button>`}).join('')+
+  `<p class="mute" style="font:12px system-ui;margin-top:20px">${S.pacing==='daily'?'Plan: one new lesson a day, after your reviews. You can go ahead early, but spacing works better. ':'Explore mode: no daily limit. '}Each lesson unlocks the next at ${MASTERY*100}% right first time. Progress is saved on this device.</p>`;
+}
+/* today's session: due reviews first, then the day's lesson */
+function daily(){
+  const p=plan();
+  const goLesson=p.lessonOK&&p.nl!==null?()=>start(p.nl,1,1):null;
+  if(p.due.length){review(goLesson,true);return}
+  if(goLesson)goLesson();
+}
+function settings(){
+  onBack=home;onNext=null;
+  app.innerHTML=`<div class="top"><h1>Settings</h1><button class="link" onclick="home()">Back</button></div>
+  <div class="card"><div class="eyebrow"><span>Pacing</span></div><div class="seg"><button class="${S.pacing==='daily'?'on':''}" onclick="S.pacing='daily';save();settings()">Recommended: one lesson a day</button><button class="${S.pacing==='explore'?'on':''}" onclick="S.pacing='explore';save();settings()">Explore: no daily limit</button></div>
+  <p class="mute" style="font:13px system-ui;margin-top:10px">Daily: reviews first, then one new lesson. Spreading learning across days (with sleep in between) makes it stick far better than the same time in one sitting.</p></div>
+  <div class="card"><div class="eyebrow"><span>Lessons</span></div>${S.unlock?'<p>All lessons are unlocked.</p>':`<button class="btn sec" onclick="if(confirm('Unlock every lesson? (For previewing; skipping ahead undermines the sequence.)')){S.unlock=1;save();settings()}">Unlock all lessons</button>`}</div>
+  <div class="card"><div class="eyebrow"><span>Prototype tools</span></div><p style="font:14px system-ui">Simulated time offset: <b>${S.off}</b> day(s). Advancing the clock lets you see reviews and the next day’s lesson come due.</p>
+  <div class="row"><button class="btn sec" onclick="S.off++;save();settings()">Advance 1 day</button><button class="btn sec" onclick="S.off+=7;save();settings()">Advance 7 days</button><button class="btn sec" onclick="if(confirm('Erase all progress?')){localStorage.removeItem(KEY);S={done:{},best:{},sk:{},pacing:'daily',off:0};save();home()}">Reset all progress</button></div></div>`;
+}
+function alpha(){
+  onBack=home;onNext=null;
+  app.innerHTML=`<div class="top"><h1>The alphabet</h1><button class="link" onclick="home()">Home</button></div><div class="card">`+tbl(LET.filter(l=>l[0]!=='ς').map(l=>[l[0]+'&nbsp; '+l[1],l[2],'<b>'+l[4]+'</b>',l[3]]),['Letter','Name','=','Sound'])+`<p class="tip">Pairs: αι ai · ει ei · οι oi · ου ou · αυ au · ευ eu &nbsp;·&nbsp; γγ = ng &nbsp;·&nbsp; ‘ = h</p></div>`;
+}
+function about(){
+  onBack=home;onNext=null;
+  const P=[
+   ['Direct Instruction (Engelmann)','Several examples come before the rule. Contrast pairs differ in one feature only, so the learner can see exactly what changes the meaning. Wrong options also differ from the right answer in one feature, so each error points to a specific misunderstanding. Sequence: model → guided → independent.'],
+   ['Cognitive load theory','Small steps: the alphabet is split by difficulty, with look-alike traps separated, and grammar adds one ending at a time. Worked examples come first, then completion problems (part of the solution shown), then independent practice: the fading worked-example effect. Words use only letters already taught.'],
+   ['Expertise reversal','Colour cues and step scaffolds help novices but get in the way once you are fluent. So they are on in teaching and guided practice, and off in independent practice and review. Tap-to-gloss shows grammar hints in guided work but only the meaning in independent work.'],
+   ['Retrieval practice','Every lesson ends in questions rather than rereading. Some answers must be produced (typed transliterations, typed meanings, Greek sentences built from tiles), not just recognised.'],
+   ['Spacing and interleaving','Each lesson mixes in items from earlier lessons. Passed lessons come back for review at widening gaps (1, 3, 7, 16, 35, 80 days). Review questions are freshly generated, so you are recalling the rule, not a remembered answer.'],
+   ['Daily pacing','One new lesson a day, always after that day’s reviews (Settings can switch to no limit). Distributed practice with sleep between sessions beats the same time massed into one sitting. You can still start the next lesson early.'],
+   ['Mastery','The next lesson unlocks only at 80% right first time. Errors are re-queued a few items later in the same session.'],
+   ['Multimedia: signalling','Case is colour-coded the same way throughout (subject blue, object red, “of” green, “to/for” amber; verb underlined). Feedback re-shows the sentence in colour at the moment of error.'],
+   ['Multimedia: spatial contiguity','Glosses appear right beside the word you tap, rather than in a separate word list. In the reading, the new words are learned first and then available on the page.'],
+   ['Multimedia: segmenting and pre-training','Learner-paced screens; worked examples reveal one step per tap. The reading teaches its new words first (pre-training), then goes sentence by sentence before the whole passage.'],
+   ['Multimedia: coherence','No decorative pictures, music or animation. Nothing on screen competes with the Greek.'],
+   ['Multimedia: modality and voice','No audio yet. Devices only have <i>modern</i> Greek voices, which would teach the wrong sounds. The written sound guides stand in for now; recorded reconstructed pronunciation could be added later, as with Latin Lab.'],
+   ['Multimedia: personalisation','Instructions speak directly to you in plain, conversational language.']];
+  app.innerHTML=`<div class="top"><h1>How this app teaches</h1><button class="link" onclick="home()">Home</button></div><div class="card">${P.map(p=>`<div class="prin"><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>`;
+}
+
+/* ---------- teaching ---------- */
+function start(li,forced,isDaily){if(li>firstOpen())return;
+  const p=plan();
+  if(!forced&&!isDaily&&!S.done[li]&&S.pacing==='daily'&&li===p.nl&&!p.lessonOK&&!confirm('The plan is one new lesson a day, and you have already done today’s. Start it anyway?'))return;
+  if(!isDaily&&!S.done[li]&&p.due.length&&S.pacing==='daily'&&!forced&&p.lessonOK){review(()=>start(li,1,1),true);return}
+  V={li,L:LESSONS[li],step:0,sub:0,mode:'teach',daily:!!isDaily};renderTeach()}
+function screenHTML(s){
+  let h='';
+  if(s.intro)h+=s.intro;
+  if(s.key)h+=s.key===2?KEY2:KEYHTML;
+  if(s.k==='ex')h+='<div class="exs">'+s.rows.map(r=>`<div class="ex"><div class="gr">${mk(r[0],true)}</div><p class="en">${r[1]}</p></div>`).join('')+'</div>';
+  if(s.k==='pair')h+=`<div class="pairs"><div class="pairbox"><div class="gr">${mk(s.a[0],true)}</div><p class="en">${s.a[1]}</p></div><div class="vs">VS</div><div class="pairbox"><div class="gr">${mk(s.b[0],true)}</div><p class="en">${s.b[1]}</p></div></div><p class="tip">${s.note}</p>`;
+  if(s.k==='worked'){h+=`<div class="gr ${hasGk(s.m)&&s.m.length<12?'mid':''}" style="text-align:center">${mk(s.m,true)}</div>`+s.steps.map((t,i)=>`<div class="step ${i<V.sub?'on':''}">${t}</div>`).join('');
+    if(V.sub<s.steps.length)h+=`<p class="hint">Tap <b>Next</b> (or swipe) to reveal step ${V.sub+1} of ${s.steps.length}</p>`}
+  if(s.k==='html')h+=s.html;
+  if(s.tip)h+=`<p class="tip">${s.tip}</p>`;
+  return h;
+}
+function renderTeach(){
+  hideGloss();
+  const L=V.L,s=L.teach[V.step],n=L.teach.length;
+  onNext=()=>{if(s.k==='worked'&&V.sub<s.steps.length){V.sub++;renderTeach();return}
+    if(V.step<n-1){V.step++;V.sub=0;renderTeach()}else guided()};
+  onBack=()=>{if(V.step>0){V.step--;V.sub=0;renderTeach()}else home()};
+  app.innerHTML=`<div class="top"><h1 style="font-size:17px">${V.li+1}. ${L.t}</h1><button class="link" onclick="home()">Home</button></div>
+  <div class="phase"><span>Learn</span><span>${V.step+1} / ${n}</span></div><div class="bar"><i style="width:${100*(V.step+1)/n}%"></i></div>
+  <div class="card"><div class="eyebrow"><span>${s.h}</span></div>${screenHTML(s)}</div>
+  <div class="nav"><button class="btn sec" onclick="onBack()">Back</button><button class="btn" onclick="onNext()">${s.k==='worked'&&V.sub<s.steps.length?'Next step':V.step<n-1?'Next':'Try it'}</button></div>
+  <div class="hint">Swipe left / right · tap a Greek word for its meaning</div>`;
+}
+/* ---------- practice ---------- */
+function guided(){
+  const g=(V.L.guided?V.L.guided():[]).filter(Boolean).map(it=>Object.assign(it,{id:Math.random()}));
+  if(!g.length)return independent();
+  Object.assign(V,{mode:'guided',q:g,total:g.length,doneN:0,firstTry:{},cues:true});runQ();
+}
+function independent(){
+  const own=V.L.items().filter(Boolean);
+  const mix=V.li>0?prevItems(V.li,Math.max(3,Math.round(own.length*.25))):[];
+  const all=shuf(own.concat(mix)).map(it=>Object.assign(it,{id:Math.random()}));
+  Object.assign(V,{mode:'indep',q:all,total:all.length,doneN:0,firstTry:{},cues:false});
+  app.innerHTML=`<div class="top"><h1 style="font-size:17px">${V.li+1}. ${V.L.t}</h1><button class="link" onclick="home()">Home</button></div>
+  <div class="card"><div class="eyebrow"><span>On your own</span></div><p>Now the colours and hints are off. ${all.length} questions, ${mix.length} of them from earlier lessons. Get ${MASTERY*100}% right first time to unlock the next lesson.</p><button class="btn" onclick="runQ()">Start</button></div>`;
+  onNext=runQ;onBack=null;
+}
+function review(then,isDaily){
+  const due=dueLessons().slice(0,6);const items=[];
+  due.forEach(li=>shuf(LESSONS[li].items().filter(Boolean)).slice(0,4).forEach(it=>items.push(Object.assign(it,{rev:li,id:Math.random()}))));
+  V={mode:'review',q:shuf(items),total:items.length,doneN:0,firstTry:{},cues:false,dueSet:due,byL:{},then,isDaily};if(!items.length)return then?then():home();runQ();
+}
+function header(){
+  const lab={guided:'Guided practice',indep:'On your own',review:'Review'}[V.mode];
+  return `<div class="top"><h1 style="font-size:17px">${V.mode==='review'?'Review':(V.li+1)+'. '+V.L.t}</h1><button class="link" onclick="home()">Home</button></div>
+  <div class="phase"><span>${lab}</span><span>${V.doneN} / ${V.total}</span></div><div class="bar"><i style="width:${100*V.doneN/V.total}%"></i></div>`;
+}
+function promptHTML(it){
+  let h='';
+  if(it.rev!=null&&V.mode==='indep')h+=`<div style="text-align:right"><span class="chip">from lesson ${it.rev+1}</span></div>`;
+  if(it.m!=null){const big=it.big||(!/\s/.test(it.m.replace(/\[[nagdvpq]:|\]/g,''))&&it.m.length<14);h+=`<div class="gr ${big?'big':'mid'}">${mk(it.m,V.cues)}</div>`}
+  if(it.p)h+=`<p style="text-align:center;font-size:20px;margin:6px 0">${it.p}</p>`;
+  if(it.scaf&&V.mode==='guided')h+=`<div class="scaf">${it.scaf}</div>`;
+  if(it.q)h+=`<p class="mute" style="text-align:center">${it.q}</p>`;
+  return h;
+}
+function runQ(){
+  hideGloss();
+  if(!V.q.length)return finish();
+  const it=V.q[0];V.answered=false;onNext=null;onBack=null;
+  let body='';
+  if(it.t==='mc'){V.opts=shuf([it.a].concat(it.w.slice(0,3)));const gk=it.gk||V.opts.some(hasGk);
+    body=`<div class="opts">${V.opts.map((o,i)=>`<button class="opt" onclick="answer(${i})"><span class="k">${i+1}</span><span class="${gk?'gr':''}">${o}</span></button>`).join('')}</div>`}
+  if(it.t==='type')body=`<input class="typ" id="typ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type here, then Enter"><div class="row" style="margin-top:10px"><button class="btn" onclick="answer()">Check</button><button class="link" onclick="document.getElementById('typ').value='';answer()">I don’t know</button></div>`;
+  if(it.t==='build'){V.tiles=shuf(it.chunks.concat(it.extra));V.sel=[];
+    body=`<div class="answerline" id="al"></div><div class="tiles" id="tl"></div><div class="row" style="margin-top:12px"><button class="btn" id="chk" onclick="answer()" disabled>Check</button><button class="link" onclick="V.sel=[];drawTiles()">Clear</button></div>`}
+  app.innerHTML=header()+`<div class="card">${promptHTML(it)}${body}<div id="fb"></div></div>`;
+  if(it.t==='build')drawTiles();
+  if(it.t==='type'){const el=$('#typ');setTimeout(()=>el.focus(),50);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(!V.answered)answer();else onNext&&onNext()}})}
+}
+function drawTiles(){
+  const it=V.q[0];
+  $('#al').innerHTML=V.sel.map((ti,j)=>`<button class="tile" onclick="V.sel.splice(${j},1);drawTiles()">${V.tiles[ti]}</button>`).join('');
+  $('#tl').innerHTML=V.tiles.map((t,i)=>`<button class="tile ${V.sel.includes(i)?'used':''}" onclick="if(!V.answered&&!V.sel.includes(${i})){V.sel.push(${i});drawTiles()}">${t}</button>`).join('');
+  $('#chk').disabled=V.sel.length!==it.chunks.length;
+}
+const normEn=s=>s.toLowerCase().replace(/[.,!?;:'’"]/g,'').replace(/^(the|a|an|he|she|it|they|to|he\/she\/it)\s+/,'').replace(/\s+/g,' ').trim();
+function answer(i){
+  if(V.answered)return;
+  const it=V.q[0];let ok=false,extra='';
+  if(it.t==='mc'){ok=V.opts[i]===it.a;const btns=document.querySelectorAll('.opt');
+    btns.forEach((b,j)=>{b.disabled=true;if(V.opts[j]===it.a)b.classList.add('right')});if(!ok)btns[i].classList.add('wrong')}
+  if(it.t==='type'){const v=$('#typ').value.trim();$('#typ').disabled=true;
+    if(it.tl){ok=it.acc.some(a=>flat(a)===flat(v));if(ok&&v!==it.a&&v.toLowerCase()!==it.a.toLowerCase())extra=` Strictly: <b>${it.a}</b>.`}
+    else ok=it.acc.some(a=>normEn(a)===normEn(v));
+    if(!ok)extra=` You typed “${esc(v)||'—'}”. Answer: <b>${it.a}</b>.`}
+  if(it.t==='build'){const pick=V.sel.map(j=>V.tiles[j]);
+    ok=pick.length===it.chunks.length&&it.chunks.every(c=>pick.includes(c))&&(it.glue||[]).every(([a,b])=>pick.indexOf(b)===pick.indexOf(a)+1);
+    if(!ok&&it.chunks.every(c=>pick.includes(c)))extra=' Right pieces, but an “of” phrase must come straight after its noun, and οὐ straight before its verb.';
+    document.querySelectorAll('.tile').forEach(b=>b.disabled=true)}
+  V.answered=true;
+  if(!(it.id in V.firstTry)){V.firstTry[it.id]=ok;if(V.mode==='review'){const b=V.byL[it.rev]=V.byL[it.rev]||[0,0];b[1]++;if(ok)b[0]++}}
+  V.q.shift();
+  if(ok)V.doneN++;else V.q.splice(Math.min(V.q.length,2+(Math.random()*3|0)),0,it);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Right.':'Not quite.'}</b>${extra}<div style="margin-top:6px">${it.why||''}</div>${ok?'':'<div class="mute" style="font-size:13px;margin-top:6px">It will come back in a moment.</div>'}</div><div class="nav"><span></span><button class="btn" onclick="onNext()">Continue</button></div>`;
+  onNext=runQ;
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function finish(){
+  const f=Object.values(V.firstTry),acc=f.length?Math.round(100*f.filter(x=>x).length/f.length):100;
+  if(V.mode==='guided'){
+    app.innerHTML=header()+`<div class="card"><p>Guided practice done (${acc}% first time).</p><button class="btn" onclick="independent()">Continue</button></div>`;onNext=independent;return}
+  let msg='',next=null;
+  if(V.mode==='indep'){
+    S.best[V.li]=Math.max(S.best[V.li]||0,acc);
+    if(acc>=MASTERY*100){S.done[V.li]=1;if(!S.sk[V.li])S.sk[V.li]={b:1,d:now()+DAY};S.lastLessonDay=today();if(V.daily)S.doneDay=today();msg=S.pacing==='daily'?'Mastered. That’s today’s lesson done: this one comes back for review tomorrow, along with the next lesson.':'Mastered. The next lesson is open, and this one will come back for review tomorrow.';if(V.li+1<LESSONS.length&&S.pacing==='explore')next=V.li+1}
+    else msg=`You need ${MASTERY*100}% to move on. Repeat the lesson; it will feel easier the second time. (Questions change each time.)`;
+    save();
+  }
+  if(V.mode==='review'){
+    Object.entries(V.byL).forEach(([li,[r,t]])=>{const k=S.sk[li]||{b:1};k.b=r/t>=.75?Math.min(k.b+1,GAPS.length-1):1;k.d=now()+GAPS[k.b]*DAY;S.sk[li]=k});save();
+    msg='Each lesson’s next review date has been updated: longer gaps for the ones you know.';
+    if(V.then){const t=V.then;app.innerHTML=`<div class="top"><h1>Reviews done</h1><button class="link" onclick="home()">Home</button></div><div class="card"><p>${msg}</p><p>Now today’s new lesson.</p><button class="btn" id="go">Start Lesson ${plan().nl+1}</button></div>`;$('#go').onclick=t;onNext=t;onBack=home;return}
+    if(V.isDaily||!plan().lessonOK){S.doneDay=today();save()}
+  }
+  const pass=V.mode!=='indep'||acc>=MASTERY*100;
+  onNext=next!==null?()=>start(next):home;onBack=home;
+  app.innerHTML=`<div class="top"><h1>${V.mode==='review'?'Review done':pass?'Lesson complete':'Nearly'}</h1><button class="link" onclick="home()">Home</button></div>
+  <div class="card" style="text-align:center"><div class="gr big">${pass?'εὖ γε':'αὖθις'}</div><p class="en">${pass?'“Well done!”':'“Again!”'}</p><p><b>${acc}%</b> right first time.</p><p class="mute">${msg}</p>
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn sec" onclick="home()">Home</button>${V.mode==='indep'?`<button class="btn ${pass?'sec':''}" onclick="start(${V.li})">Repeat</button>`:''}${next!==null?`<button class="btn" onclick="start(${next})">Next lesson</button>`:''}</div></div>`;
+}
+
+/* ---------- tap-to-gloss (spatial contiguity) ---------- */
+const gEl=$('#gloss');
+function hideGloss(){gEl.style.display='none'}
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(!w||e.target.closest('.opt')){if(!e.target.closest('#gloss'))hideGloss();return}
+  const ent=GL[norm(w.textContent)]||GLS[stripAcc(w.textContent)];
+  if(!ent){hideGloss();return}
+  const lean=V.mode==='indep'||V.mode==='review';
+  gEl.innerHTML=lean?`<span class="gl">${ent[0].lemma}</span> · ${uniq(ent.map(x=>x.mean)).join(' / ')}`
+    :ent.map(x=>`<span class="gl">${x.lemma}</span> · ${x.mean}${x.info?`<br><span style="opacity:.75">${x.info}</span>`:''}`).join('<hr style="border:0;border-top:1px solid #fff3;margin:5px 0">');
+  const r=w.getBoundingClientRect();gEl.style.display='block';
+  const left=Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-gEl.offsetWidth-8);
+  gEl.style.left=Math.max(8,left)+'px';gEl.style.top=(window.scrollY+r.bottom+6)+'px';
+});
+
+/* ---------- keyboard + swipe gestures ---------- */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+  if(!V.answered&&/^[1-4]$/.test(e.key)&&document.querySelector('.opt:not([disabled])')){answer(+e.key-1);return}
+  if((e.key==='Enter'||e.key==='ArrowRight')&&onNext){e.preventDefault();onNext()}
+  else if(e.key==='ArrowLeft'&&onBack)onBack();
+});
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  if(dx<0&&onNext)onNext();else if(dx>0&&onBack)onBack()},{passive:true});
+
+home();
+</script>
+<script>
+/* offline + automatic updates: when a new version is published, the page reloads itself once */
+if('serviceWorker' in navigator){
+  const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;reloaded=true;location.reload()});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})});
+}
+</script>
+</body>
+</html>
