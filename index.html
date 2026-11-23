@@ -1417,7 +1417,7 @@ addG('ἑπτά','ἑπτά','seven','');
    =================================================================== */
 const KEY='greeklab.v2',MASTERY=.8,DAY=864e5,GAPS=[1,1,3,7,16,35,80];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.done=S.done||{};S.best=S.best||{};S.sk=S.sk||{};S.pacing=S.pacing||'daily';S.off=S.off||0;
+S.done=S.done||{};S.best=S.best||{};S.sk=S.sk||{};S.st=S.st||{};S.pacing=S.pacing||'daily';S.off=S.off||0;
 const now=()=>Date.now()+S.off*DAY;
 const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
 const today=()=>dayKey(now());
@@ -1466,9 +1466,40 @@ function home(){
     <button class="btn" onclick="daily()">Begin</button>`;
   }
   app.innerHTML=`<div class="top"><h1>Greek Lab <span class="mute" style="font-size:14px">· Classical Attic</span></h1><span><button class="link" onclick="alpha()">Alphabet</button> &nbsp;<button class="link" onclick="about()">How it teaches</button> &nbsp;<button class="link" onclick="settings()">Settings</button></span></div>
-  <div class="card">${card}</div>
+  <div class="card">${card}</div>${extraCard()}
   <h3>Lessons</h3>`+LESSONS.map((L,i)=>{const lock=i>fo;return `<button class="lesson ${S.done[i]?'done':''} ${lock?'locked':''} ${i===p.nl&&p.lessonOK&&!p.doneToday?'today':''}" ${lock?'disabled':''} onclick="start(${i})"><span class="n">${S.done[i]?'✓':i+1}</span><span><span class="t">${L.t}</span><small class="gr" style="font-size:14px">${L.s}</small></span>${S.best[i]!=null?`<span class="sc">${S.best[i]}%</span>`:''}</button>`}).join('')+
   `<p class="mute" style="font:12px system-ui;margin-top:20px">${S.pacing==='daily'?'Plan: one new lesson a day, after your reviews. You can go ahead early, but spacing works better. ':'Explore mode: no daily limit. '}Each lesson unlocks the next at ${MASTERY*100}% right first time. Progress is saved on this device.</p>`;
+}
+/* ---------- extra practice between lessons (never changes the schedule) ---------- */
+const doneList=()=>LESSONS.map((_,i)=>i).filter(i=>S.done[i]);
+const accOf=i=>{const x=S.st[i];return x&&x.t?x.r/x.t:(S.best[i]!=null?S.best[i]/100:1)};
+function extraCard(){
+  if(!doneList().length)return '';
+  return `<div class="card"><div class="eyebrow"><span>Extra practice</span><span>optional</span></div>
+  <p style="font:14px/1.5 system-ui;margin-top:0">Short, fresh questions from lessons you’ve passed. It won’t change your schedule or unlock anything.</p>
+  <div class="seg"><button onclick="extra('mixed')">Mixed</button><button onclick="extra('tricky')">Trickiest</button><button onclick="extraPick()">By lesson</button></div></div>`;
+}
+function extraPick(){
+  onBack=home;onNext=null;
+  app.innerHTML=`<div class="top"><h1>Extra practice</h1><button class="link" onclick="home()">Home</button></div>
+  <p class="mute" style="font:14px system-ui">Choose a lesson you’ve passed.</p>`+doneList().map(i=>`<button class="lesson done" onclick="extra('one',${i})"><span class="n">${i+1}</span><span><span class="t">${LESSONS[i].t}</span><small class="gr" style="font-size:14px">${LESSONS[i].s}</small></span><span class="sc">${Math.round(accOf(i)*100)}%</span></button>`).join('');
+}
+function extra(mode,li){
+  const D=doneList();if(!D.length)return home();
+  let pool,n=15,label;
+  if(mode==='one'){pool=[li];n=12;label=`Lesson ${li+1}`}
+  else if(mode==='tricky'){pool=D.slice().sort((a,b)=>accOf(a)-accOf(b)).slice(0,Math.min(4,D.length));label='Trickiest'}
+  else{pool=D;label='Mixed'}
+  const items=[];let g=0;
+  while(items.length<n&&g++<n*8){
+    let j;
+    if(mode==='mixed'){j=Math.random()<.5?rnd(D.slice(-5)):rnd(D)}else j=rnd(pool);
+    const it=rnd(LESSONS[j].items().filter(Boolean));if(!it)continue;
+    const key=(it.m||'')+'|'+(it.p||'')+'|'+it.a;if(items.some(x=>x.key===key))continue;
+    items.push(Object.assign(it,{rev:j,id:Math.random(),key}));
+  }
+  V={mode:'extra',q:shuf(items),total:items.length,doneN:0,firstTry:{},cues:false,xLabel:label,xMode:mode,xLi:li};
+  runQ();
 }
 /* today's session: due reviews first, then the day's lesson */
 function daily(){
@@ -1499,6 +1530,7 @@ function about(){
    ['Retrieval practice','Every lesson ends in questions rather than rereading. Some answers must be produced (typed transliterations, typed meanings, Greek sentences built from tiles), not just recognised.'],
    ['Spacing and interleaving','Each lesson mixes in items from earlier lessons. Passed lessons come back for review at widening gaps (1, 3, 7, 16, 35, 80 days). Review questions are freshly generated, so you are recalling the rule, not a remembered answer.'],
    ['Daily pacing','One new lesson a day, always after that day’s reviews (Settings can switch to no limit). Distributed practice with sleep between sessions beats the same time massed into one sitting. You can still start the next lesson early.'],
+   ['Extra practice','Optional sets between lessons: mixed, your trickiest lessons, or one lesson you choose. Fresh questions every time, cues off. It never changes the review schedule or unlocks lessons, so it can’t disrupt the spacing.'],
    ['Mastery','The next lesson unlocks only at 80% right first time. Errors are re-queued a few items later in the same session.'],
    ['Multimedia: signalling','Case is colour-coded the same way throughout (subject blue, object red, “of” green, “to/for” amber; verb underlined). Feedback re-shows the sentence in colour at the moment of error.'],
    ['Multimedia: spatial contiguity','Glosses appear right beside the word you tap, rather than in a separate word list. In the reading, the new words are learned first and then available on the page.'],
@@ -1560,13 +1592,13 @@ function review(then,isDaily){
   V={mode:'review',q:shuf(items),total:items.length,doneN:0,firstTry:{},cues:false,dueSet:due,byL:{},then,isDaily};if(!items.length)return then?then():home();runQ();
 }
 function header(){
-  const lab={guided:'Guided practice',indep:'On your own',review:'Review'}[V.mode];
-  return `<div class="top"><h1 style="font-size:17px">${V.mode==='review'?'Review':(V.li+1)+'. '+V.L.t}</h1><button class="link" onclick="home()">Home</button></div>
+  const lab={guided:'Guided practice',indep:'On your own',review:'Review',extra:'Extra practice · '+(V.xLabel||'')}[V.mode];
+  return `<div class="top"><h1 style="font-size:17px">${V.mode==='review'?'Review':V.mode==='extra'?'Extra practice':(V.li+1)+'. '+V.L.t}</h1><button class="link" onclick="home()">Home</button></div>
   <div class="phase"><span>${lab}</span><span>${V.doneN} / ${V.total}</span></div><div class="bar"><i style="width:${100*V.doneN/V.total}%"></i></div>`;
 }
 function promptHTML(it){
   let h='';
-  if(it.rev!=null&&V.mode==='indep')h+=`<div style="text-align:right"><span class="chip">from lesson ${it.rev+1}</span></div>`;
+  if(it.rev!=null&&(V.mode==='indep'||V.mode==='extra'))h+=`<div style="text-align:right"><span class="chip">from lesson ${it.rev+1}</span></div>`;
   if(it.m!=null){const big=it.big||(!/\s/.test(it.m.replace(/\[[nagdvpq]:|\]/g,''))&&it.m.length<14);h+=`<div class="gr ${big?'big':'mid'}">${mk(it.m,V.cues)}</div>`}
   if(it.p)h+=`<p style="text-align:center;font-size:20px;margin:6px 0">${it.p}</p>`;
   if(it.scaf&&V.mode==='guided')h+=`<div class="scaf">${it.scaf}</div>`;
@@ -1608,7 +1640,7 @@ function answer(i){
     if(!ok&&it.chunks.every(c=>pick.includes(c)))extra=' Right pieces, but an “of” phrase must come straight after its noun, and οὐ straight before its verb.';
     document.querySelectorAll('.tile').forEach(b=>b.disabled=true)}
   V.answered=true;
-  if(!(it.id in V.firstTry)){V.firstTry[it.id]=ok;if(V.mode==='review'){const b=V.byL[it.rev]=V.byL[it.rev]||[0,0];b[1]++;if(ok)b[0]++}}
+  if(!(it.id in V.firstTry)){const lid=it.rev!=null?it.rev:(V.mode==='indep'?V.li:null);if(lid!=null&&V.mode!=='guided'){const st=S.st[lid]=S.st[lid]||{r:0,t:0};st.t++;if(ok)st.r++;if(st.t>40){st.r*=.75;st.t*=.75}}V.firstTry[it.id]=ok;if(V.mode==='review'){const b=V.byL[it.rev]=V.byL[it.rev]||[0,0];b[1]++;if(ok)b[0]++}}
   V.q.shift();
   if(ok)V.doneN++;else V.q.splice(Math.min(V.q.length,2+(Math.random()*3|0)),0,it);
   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Right.':'Not quite.'}</b>${extra}<div style="margin-top:6px">${it.why||''}</div>${ok?'':'<div class="mute" style="font-size:13px;margin-top:6px">It will come back in a moment.</div>'}</div><div class="nav"><span></span><button class="btn" onclick="onNext()">Continue</button></div>`;
@@ -1619,6 +1651,11 @@ function finish(){
   const f=Object.values(V.firstTry),acc=f.length?Math.round(100*f.filter(x=>x).length/f.length):100;
   if(V.mode==='guided'){
     app.innerHTML=header()+`<div class="card"><p>Guided practice done (${acc}% first time).</p><button class="btn" onclick="independent()">Continue</button></div>`;onNext=independent;return}
+  if(V.mode==='extra'){save();const m=V.xMode,l=V.xLi;onNext=home;onBack=home;
+    app.innerHTML=`<div class="top"><h1>Extra practice done</h1><button class="link" onclick="home()">Home</button></div>
+    <div class="card" style="text-align:center"><div class="gr big">εὖ γε</div><p><b>${acc}%</b> right first time.</p><p class="mute">This didn’t change your schedule. Today’s plan on the home screen is unchanged.</p>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn sec" onclick="home()">Home</button><button class="btn" id="again">Another set</button></div></div>`;
+    $('#again').onclick=()=>extra(m,l);return}
   let msg='',next=null;
   if(V.mode==='indep'){
     S.best[V.li]=Math.max(S.best[V.li]||0,acc);
@@ -1647,7 +1684,7 @@ document.addEventListener('click',e=>{
   if(!w||e.target.closest('.opt')){if(!e.target.closest('#gloss'))hideGloss();return}
   const ent=GL[norm(w.textContent)]||GLS[stripAcc(w.textContent)];
   if(!ent){hideGloss();return}
-  const lean=V.mode==='indep'||V.mode==='review';
+  const lean=V.mode==='indep'||V.mode==='review'||V.mode==='extra';
   gEl.innerHTML=lean?`<span class="gl">${ent[0].lemma}</span> · ${uniq(ent.map(x=>x.mean)).join(' / ')}`
     :ent.map(x=>`<span class="gl">${x.lemma}</span> · ${x.mean}${x.info?`<br><span style="opacity:.75">${x.info}</span>`:''}`).join('<hr style="border:0;border-top:1px solid #fff3;margin:5px 0">');
   const r=w.getBoundingClientRect();gEl.style.display='block';
