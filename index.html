@@ -4,14 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f1e6">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Greek Lab">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Greek Lab</title>
+<title>Greek Lab · v2.5</title>
 <style>
 :root{--bg:#f5f1e6;--ink:#1c2230;--mute:#6b6f78;--line:#ddd5c2;--card:#fffdf8;--acc:#1f4e79;--gold:#9a7b2f;--ok:#2f6b4a;--bad:#a23b2a;--okbg:#e8f2ec;--badbg:#f8e8e3;--chip:#ece5d3;
 --cn:#1f5fa8;--ca:#b03a2e;--cg:#2e7d4f;--cd:#8a5a00;--cv:#1c2230}
@@ -561,28 +554,55 @@ LESSONS.push({t:'Letter pairs',s:'αι ει οι ου αυ ευ · γγ · ᾳ �
   {t:'mc',m:'τῷ',big:1,q:'The mark under the ω is…',a:'an iota subscript (silent)',w:['a comma','a breathing','a sign that ω is short'],why:'A small ι written underneath. Not pronounced.'},
   {t:'mc',m:'ου',big:1,q:'Sounds like…',a:'oo in “food”',w:['o + y','ow in “how”','oi in “oil”'],why:'ου = ou, as in “food”.'}])).slice(0,15)});
 
-/* 9 accents & punctuation */
-LESSONS.push({t:'Accents and punctuation',s:'´ ` ῀ · ;',teach:[
- PAIR('Same word, different mark',['θεός','god (at the end of a sentence)'],['θεὸς λέγει','the god says'],'An acute ´ on the last syllable turns grave ` when another word follows. <b>Same word.</b> You can treat ´ and ` as the same.'),
- H('What to do with accents','<p>There are three: acute <span class="gr sm">ά</span>, grave <span class="gr sm">ὰ</span>, circumflex <span class="gr sm">ᾶ</span>. For reading, <b>stress the syllable that has one and move on</b>. They only matter when they are the sole difference between two words:</p>'+tbl([['ἡ','the (feminine)'],['ἤ','or'],['οὐ','not'],['οὗ','where']],['Word','Meaning'])),
- PAIR('Punctuation: two surprises',['τίς εἶ;','Who are you?  ( ; = question mark )'],['λέγει·','he says:  ( · = colon or semicolon )'],'Commas and full stops are the same as ours.')],
+/* 9 accents (v2.5: split from old lesson 9) */
+const ACC_STRESS=[['λόγος','LO-gos','lo-GOS','word'],['θεός','the-OS','THE-os','god'],['φίλος','PHI-los','phi-LOS','friend'],['δῶρον','DŌ-ron','dō-RON','gift'],['νόμος','NO-mos','no-MOS','law'],['ψυχή','psy-CHĒ','PSY-chē','soul']];
+const ACC_MARK=[['ά','acute ´'],['ὰ','grave `'],['ᾶ','circumflex ῀'],['έ','acute ´'],['ὲ','grave `'],['ῶ','circumflex ῀'],['ή','acute ´'],['ῆ','circumflex ῀'],['ὸ','grave `']];
+const ACC_NAMES=['acute ´','grave `','circumflex ῀','rough breathing ‘'];
+function itAccSame(){const k=rnd(['λόγος','φίλος','ἀδελφός','θεός','ἀδελφή','ἐπιστολή','φωνή','τόν','τήν']);const f=N[k]?N[k].sg[0]:k;const g=grv(f);if(g===f)return null;
+  return {t:'mc',m:g,q:`Is this the same word as ${f}?`,a:'Yes: ´ turns to ` before another word',w:['No: ` marks a different word','No: ` marks the plural form','No: ` marks a question word'],why:`<span class="gr">${g}</span> = <span class="gr">${f}</span>. The accent changed only because another word follows.`}}
+LESSONS.push({t:'Accents',s:'´ ` ῀',teach:[
+ H('Three marks, one job','<div class="gr mid">ά &nbsp; ὰ &nbsp; ᾶ</div>'+tbl([['ά','acute','slopes up to the right'],['ὰ','grave','slopes down to the right'],['ᾶ','circumflex','a little wave']],['Mark','Name','Looks like'])+'<p>For reading, all three tell you the same thing: <b>stress this syllable</b>. Say it a little louder and move on.</p>'),
+ X('Hear the stress',ACC_STRESS.slice(0,4).map(w=>[w[0],`<b>${w[1]}</b> — ${w[3]}`]),{tip:'The marked syllable is the loud one. That is all you need for now.'}),
+ PAIR('Same word, different mark',['θεός','god (nothing after it)'],['θεὸς λέγει','the god says (another word follows)'],'An acute ´ on the <b>last</b> syllable turns grave ` when another word follows. <b>Same word.</b> Read ´ and ` the same way.'),
+ PAIR('Accent or breathing?',['ἵππος','the open mark ‘ before the ι = <b>breathing</b> (say h)'],['ἵππος','the slanted mark ´ above the ι = <b>accent</b> (stress)'],'Breathings sit on a <b>first</b> vowel and look like tiny commas. Accents slope or curve. A first vowel can carry both.'),
+ WK('Worked example','ἀδελφὸς',['Breathing on ἀ: closed ’ → no h','Accent on the last syllable: ` (grave)','Grave just means another word follows: it is the ´ of ἀδελφός','Stress the last syllable → a-del-<b>PHOS</b>: brother'])],
  guided:()=>[
-  {t:'mc',m:'τίς εἶ;',scaf:'Look at the last mark: in Greek, ; is the question mark.',q:'What kind of sentence is it?',a:'a question',w:['a statement','a list','a command'],why:'; = ?'},
-  {t:'mc',m:'θεὸς',scaf:'Remember: ´ becomes ` when another word follows. The letters are what matter.',q:'Is this the same word as θεός?',a:'Yes',w:['No','Only in poetry','Only in the plural'],why:'Same word, accent changed because another word follows.'}],
- items:()=>shuf([
-  {t:'mc',m:'ὁ θεὸς λέγει;',q:'What does the last mark tell you?',a:'It is a question',w:['It is a pause','It is a list','Nothing'],why:'; is the Greek question mark.'},
-  {t:'mc',m:'λέγει·',q:'The raised dot · is…',a:'a colon or semicolon',w:['a full stop','a question mark','a sign of the plural'],why:'· = colon / semicolon.'},
-  {t:'mc',m:'ἤ',big:1,q:'Meaning?',a:'or',w:['the (feminine)','not','where'],why:'ἤ (with breathing and accent) = or. ἡ = the.'},
-  {t:'mc',m:'ἡ',big:1,q:'Meaning?',a:'the (feminine)',w:['or','where','not'],why:'ἡ = the (feminine).'},
-  {t:'mc',m:'οὐ',big:1,q:'Meaning?',a:'not',w:['where','or','the'],why:'οὐ = not. οὗ = where.'},
-  {t:'mc',m:'οὗ',big:1,q:'Meaning?',a:'where',w:['not','or','the'],why:'οὗ (rough breathing, circumflex) = where.'},
-  {t:'mc',m:'ἀδελφὸς',q:'Same word as ἀδελφός?',a:'Yes — the accent changes before another word',w:['No — different word','No — this one is plural','Yes, but it means “sister”'],why:'´ → ` before another word.'},
-  {t:'mc',m:'τὸν',q:'Same word as τόν?',a:'Yes',w:['No','Only in questions','Only in poetry'],why:'Grave = acute that has another word after it.'},
-  {t:'mc',m:'ᾶ',big:1,q:'The mark ~ is called…',a:'circumflex',w:['rough breathing','iota subscript','grave'],why:'῀ is the circumflex.'},
-  {t:'mc',m:'ἵππος',q:'Which mark tells you to say h?',a:'‘ (the open breathing)',w:['´ (the accent)','both','neither'],why:'Rough breathing ‘ = h. The ´ is the accent.'},
-  {t:'mc',m:'τίς;',q:'Meaning?',a:'who?',w:['who.','where?','not?'],why:'τίς = who; ; = ?'},
-  {t:'mc',m:'οὐ … ἤ …',q:'Which word means “or”?',a:'ἤ',w:['οὐ','both','neither'],gk:0,why:'ἤ = or; οὐ = not.'}]).concat(many(4,()=>{const k=rnd(Object.keys(N));const f=rnd(N[k].sg.concat(N[k].pl));return f===grv(f)?null:wordType(grv(f),'')})).slice(0,15)});
-
+  {t:'mc',m:'ᾶ',big:1,scaf:'Look at the shape above the α: a little wave.',q:'Which mark is this?',a:'circumflex ῀',w:['acute ´','grave `','rough breathing ‘'],why:'The wave is the circumflex.'},
+  {t:'mc',m:'θεὸς',scaf:'The mark slopes down (grave). Grave on the last syllable = acute with another word after it.',q:'Is this the same word as θεός?',a:'Yes: ´ turns to ` before another word',w:['No: ` marks a different word','No: ` marks the plural form','No: ` marks a question word'],why:'Same word; the accent changed because another word follows.'},
+  {t:'mc',m:'ἵππος',scaf:'Two marks on the ι. The open one ‘ is the breathing; the slanted one ´ is the accent.',q:'Which mark tells you to say h?',a:'the open breathing ‘',w:['the slanted accent ´','both marks together','neither mark here'],why:'Rough breathing ‘ = h. The ´ is the accent.'},
+  {t:'mc',m:'λόγος',scaf:'The accent is on the first ο. Stress that syllable.',q:'How is it stressed?',a:'LO-gos',w:['lo-GOS','LO-GOS','lo-gos (no stress)'],why:'Accent on λό → LO-gos.'}],
+ items:()=>shuf([].concat(
+  shuf(ACC_MARK).slice(0,4).map(([c,a])=>({t:'mc',m:c,big:1,q:'Which mark is this?',a,w:ACC_NAMES.filter(x=>x!==a).slice(0,3),why:`<span class="gr">${c}</span>: ${a}.`})),
+  shuf(ACC_STRESS).slice(0,3).map(w=>({t:'mc',m:w[0],q:'How is it stressed?',a:w[1],w:[w[2],w[1].toLowerCase(),w[1].toUpperCase()].filter(x=>x!==w[1]),why:`The accent marks the loud syllable: <b>${w[1]}</b>.`})),
+  many(3,itAccSame),
+  shuf(['ἵππος','ὁδός','ἡμέρα','ἀρετή','ὕδωρ']).slice(0,2).map(w=>{const r=roughStart(w);return {t:'mc',m:w,q:'Does it start with an h sound?',a:r?'Yes: the first mark is a rough breathing ‘':'No: the first mark is a smooth breathing ’',w:[r?'No: the first mark is a smooth breathing ’':'Yes: the first mark is a rough breathing ‘','Yes: the accent mark adds an h sound','No: the accent mark cancels the h'],why:`<span class="gr">${w}</span> = <b>${translit(w)}</b>. Only the breathing decides h.`}}),
+  many(3,()=>{const k=rnd(Object.keys(N));const f=rnd(N[k].sg.concat(N[k].pl));return f===grv(f)?null:wordType(grv(f),'')})
+ )).slice(0,15)});
+/* 10 punctuation and little words (v2.5) */
+const LW=[['ἡ','the (feminine)','rough breathing, no accent'],['ἤ','or','smooth breathing + accent'],['οὐ','not','smooth breathing, no accent'],['οὗ','where','rough breathing + circumflex']];
+LESSONS.push({t:'Punctuation and little words',s:'; · ἡ ἤ οὐ οὗ',teach:[
+ PAIR('A question mark that looks like a semicolon',['ὁ θεὸς λέγει.','The god speaks. ( . = full stop )'],['ὁ θεὸς λέγει;','Does the god speak? ( ; = question mark )'],'Same words. Only the last mark changed, and it turned a statement into a question.'),
+ PAIR('The raised dot',['λέγει.','He speaks. ( . = full stop )'],['λέγει·','He says: … ( · = colon or semicolon )'],'The dot sits <b>high</b>, level with the top of the letters. It works like our colon or semicolon. Commas and full stops are the same as ours.'),
+ H('All the punctuation',tbl([['.','full stop','.'],[',','comma',','],[';','question mark','?'],['·','colon / semicolon',': or ;']],['Greek','Name','English'])),
+ PAIR('“The” or “or”?',['ἡ','the (feminine): rough breathing ‘, no accent'],['ἤ','or: smooth breathing ’ + accent'],'Same letter. The marks are the only difference, so here they matter.'),
+ PAIR('“Not” or “where”?',['οὐ','not: smooth breathing ’, no accent'],['οὗ','where: rough breathing ‘ + circumflex ῀'],'Again, only the marks differ. (You will meet οὐ often: it is the ordinary “not”.)'),
+ WK('Worked example','οὗ',['Breathing: open ‘ → rough → say h','Accent: the wave → circumflex','Rough + circumflex → not οὐ (“not”) but <b>οὗ</b>','→ hou: where'])],
+ guided:()=>[
+  {t:'mc',m:'ὁ θεὸς λέγει;',scaf:'Look at the very last mark. In Greek, ; is the question mark.',q:'What kind of sentence is it?',a:'a question',w:['a statement','a command','a list'],why:'; = ?'},
+  {t:'mc',m:'λέγει·',scaf:'The dot is raised, level with the top of the letters.',q:'The raised dot · is…',a:'a colon or semicolon',w:['a full stop','a question mark','a comma'],why:'· = colon / semicolon.'},
+  {t:'mc',m:'ἤ',big:1,scaf:'Smooth breathing ’ and an accent. ἡ (the) has a rough breathing and no accent.',q:'Meaning?',a:'or',w:['the (feminine)','not','where'],why:'ἤ = or.'},
+  {t:'mc',m:'οὗ',big:1,scaf:'Rough breathing ‘ and a circumflex. οὐ (not) has a smooth breathing and no accent.',q:'Meaning?',a:'where',w:['not','or','the (feminine)'],why:'οὗ = where.'}],
+ items:()=>shuf([].concat(
+  [{t:'mc',m:'ὁ ἀδελφὸς λέγει;',q:'What does the last mark tell you?',a:'It is a question',w:['It is a statement','It is a list','It is a command'],why:'; is the Greek question mark.'},
+   {t:'mc',m:'ὁ ἀδελφὸς λέγει.',q:'What does the last mark tell you?',a:'It is a statement',w:['It is a question','It is a list','It is a command'],why:'. is a full stop, as in English.'},
+   {t:'mc',m:'λέγει·',q:'The raised dot · is…',a:'a colon or semicolon',w:['a full stop','a question mark','a comma'],why:'· = colon / semicolon.'},
+   {t:'mc',p:'the Greek question mark',q:'Which is it?',a:';',w:['·','.',','],gk:1,why:'Greek writes ? as ;'}],
+  LW.map(([g,a,why])=>({t:'mc',m:g,big:1,q:'Meaning?',a,w:LW.map(x=>x[1]).filter(x=>x!==a),why:`<span class="gr">${g}</span> = ${a}: ${why}.`})),
+  LW.map(([g,a,why])=>({t:'mc',p:`“${a}”`,q:'Which Greek word?',a:g,w:LW.map(x=>x[0]).filter(x=>x!==g),gk:1,why:`<span class="gr">${g}</span>: ${why}.`})),
+  [{t:'mc',p:'What tells ἡ and ἤ apart?',q:'',a:'the breathing and the accent',w:['the letter itself','the accent only','the word after it'],why:'ἡ: rough, no accent. ἤ: smooth + accent.'},
+   {t:'type',m:'οὐ',q:'Type the meaning in English.',acc:['not'],a:'not',why:'οὐ = not.'},
+   {t:'type',m:'ἤ',q:'Type the meaning in English.',acc:['or'],a:'or',why:'ἤ = or.'}]
+ )).slice(0,15)});
 /* ---------------- GRAMMAR ---------------- */
 const G=(t,s,cfg,teach,newVocab,extraItems,gcfg)=>({t,s,cfg,teach,newVocab,grammar:1,
   guided:()=>{const c=Object.assign({},cfg,gcfg||{});return many(2,()=>itGuided(c,2)).concat(many(2,()=>itGuided(c,1)))},
@@ -1417,7 +1437,12 @@ addG('ἑπτά','ἑπτά','seven','');
    =================================================================== */
 const KEY='greeklab.v2',MASTERY=.8,DAY=864e5,GAPS=[1,1,3,7,16,35,80];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.done=S.done||{};S.best=S.best||{};S.sk=S.sk||{};S.st=S.st||{};S.pacing=S.pacing||'daily';S.off=S.off||0;
+S.done=S.done||{};S.best=S.best||{};S.sk=S.sk||{};S.pacing=S.pacing||'daily';S.off=S.off||0;
+/* v2.5 migration: old Lesson 9 split into two, so lessons 10+ move up one. Runs once. */
+if(!S.v25){const sh=o=>{const n={};Object.keys(o).forEach(k=>{const i=+k;if(i<8)n[i]=o[k];else if(i===8){n[8]=o[k];n[9]=JSON.parse(JSON.stringify(o[k]))}else n[i+1]=o[k]});return n};
+ const had=Object.keys(S.done).length||Object.keys(S.sk).length;
+ if(had){S.done=sh(S.done);S.best=sh(S.best);S.sk=sh(S.sk);if(!S.done[8]){delete S.done[9];delete S.best[9];delete S.sk[9]}}
+ S.v25=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const now=()=>Date.now()+S.off*DAY;
 const dayKey=t=>new Date(t).toLocaleDateString('en-CA');
 const today=()=>dayKey(now());
@@ -1466,40 +1491,9 @@ function home(){
     <button class="btn" onclick="daily()">Begin</button>`;
   }
   app.innerHTML=`<div class="top"><h1>Greek Lab <span class="mute" style="font-size:14px">· Classical Attic</span></h1><span><button class="link" onclick="alpha()">Alphabet</button> &nbsp;<button class="link" onclick="about()">How it teaches</button> &nbsp;<button class="link" onclick="settings()">Settings</button></span></div>
-  <div class="card">${card}</div>${extraCard()}
+  <div class="card">${card}</div>
   <h3>Lessons</h3>`+LESSONS.map((L,i)=>{const lock=i>fo;return `<button class="lesson ${S.done[i]?'done':''} ${lock?'locked':''} ${i===p.nl&&p.lessonOK&&!p.doneToday?'today':''}" ${lock?'disabled':''} onclick="start(${i})"><span class="n">${S.done[i]?'✓':i+1}</span><span><span class="t">${L.t}</span><small class="gr" style="font-size:14px">${L.s}</small></span>${S.best[i]!=null?`<span class="sc">${S.best[i]}%</span>`:''}</button>`}).join('')+
   `<p class="mute" style="font:12px system-ui;margin-top:20px">${S.pacing==='daily'?'Plan: one new lesson a day, after your reviews. You can go ahead early, but spacing works better. ':'Explore mode: no daily limit. '}Each lesson unlocks the next at ${MASTERY*100}% right first time. Progress is saved on this device.</p>`;
-}
-/* ---------- extra practice between lessons (never changes the schedule) ---------- */
-const doneList=()=>LESSONS.map((_,i)=>i).filter(i=>S.done[i]);
-const accOf=i=>{const x=S.st[i];return x&&x.t?x.r/x.t:(S.best[i]!=null?S.best[i]/100:1)};
-function extraCard(){
-  if(!doneList().length)return '';
-  return `<div class="card"><div class="eyebrow"><span>Extra practice</span><span>optional</span></div>
-  <p style="font:14px/1.5 system-ui;margin-top:0">Short, fresh questions from lessons you’ve passed. It won’t change your schedule or unlock anything.</p>
-  <div class="seg"><button onclick="extra('mixed')">Mixed</button><button onclick="extra('tricky')">Trickiest</button><button onclick="extraPick()">By lesson</button></div></div>`;
-}
-function extraPick(){
-  onBack=home;onNext=null;
-  app.innerHTML=`<div class="top"><h1>Extra practice</h1><button class="link" onclick="home()">Home</button></div>
-  <p class="mute" style="font:14px system-ui">Choose a lesson you’ve passed.</p>`+doneList().map(i=>`<button class="lesson done" onclick="extra('one',${i})"><span class="n">${i+1}</span><span><span class="t">${LESSONS[i].t}</span><small class="gr" style="font-size:14px">${LESSONS[i].s}</small></span><span class="sc">${Math.round(accOf(i)*100)}%</span></button>`).join('');
-}
-function extra(mode,li){
-  const D=doneList();if(!D.length)return home();
-  let pool,n=15,label;
-  if(mode==='one'){pool=[li];n=12;label=`Lesson ${li+1}`}
-  else if(mode==='tricky'){pool=D.slice().sort((a,b)=>accOf(a)-accOf(b)).slice(0,Math.min(4,D.length));label='Trickiest'}
-  else{pool=D;label='Mixed'}
-  const items=[];let g=0;
-  while(items.length<n&&g++<n*8){
-    let j;
-    if(mode==='mixed'){j=Math.random()<.5?rnd(D.slice(-5)):rnd(D)}else j=rnd(pool);
-    const it=rnd(LESSONS[j].items().filter(Boolean));if(!it)continue;
-    const key=(it.m||'')+'|'+(it.p||'')+'|'+it.a;if(items.some(x=>x.key===key))continue;
-    items.push(Object.assign(it,{rev:j,id:Math.random(),key}));
-  }
-  V={mode:'extra',q:shuf(items),total:items.length,doneN:0,firstTry:{},cues:false,xLabel:label,xMode:mode,xLi:li};
-  runQ();
 }
 /* today's session: due reviews first, then the day's lesson */
 function daily(){
@@ -1530,7 +1524,6 @@ function about(){
    ['Retrieval practice','Every lesson ends in questions rather than rereading. Some answers must be produced (typed transliterations, typed meanings, Greek sentences built from tiles), not just recognised.'],
    ['Spacing and interleaving','Each lesson mixes in items from earlier lessons. Passed lessons come back for review at widening gaps (1, 3, 7, 16, 35, 80 days). Review questions are freshly generated, so you are recalling the rule, not a remembered answer.'],
    ['Daily pacing','One new lesson a day, always after that day’s reviews (Settings can switch to no limit). Distributed practice with sleep between sessions beats the same time massed into one sitting. You can still start the next lesson early.'],
-   ['Extra practice','Optional sets between lessons: mixed, your trickiest lessons, or one lesson you choose. Fresh questions every time, cues off. It never changes the review schedule or unlocks lessons, so it can’t disrupt the spacing.'],
    ['Mastery','The next lesson unlocks only at 80% right first time. Errors are re-queued a few items later in the same session.'],
    ['Multimedia: signalling','Case is colour-coded the same way throughout (subject blue, object red, “of” green, “to/for” amber; verb underlined). Feedback re-shows the sentence in colour at the moment of error.'],
    ['Multimedia: spatial contiguity','Glosses appear right beside the word you tap, rather than in a separate word list. In the reading, the new words are learned first and then available on the page.'],
@@ -1592,13 +1585,13 @@ function review(then,isDaily){
   V={mode:'review',q:shuf(items),total:items.length,doneN:0,firstTry:{},cues:false,dueSet:due,byL:{},then,isDaily};if(!items.length)return then?then():home();runQ();
 }
 function header(){
-  const lab={guided:'Guided practice',indep:'On your own',review:'Review',extra:'Extra practice · '+(V.xLabel||'')}[V.mode];
-  return `<div class="top"><h1 style="font-size:17px">${V.mode==='review'?'Review':V.mode==='extra'?'Extra practice':(V.li+1)+'. '+V.L.t}</h1><button class="link" onclick="home()">Home</button></div>
+  const lab={guided:'Guided practice',indep:'On your own',review:'Review'}[V.mode];
+  return `<div class="top"><h1 style="font-size:17px">${V.mode==='review'?'Review':(V.li+1)+'. '+V.L.t}</h1><button class="link" onclick="home()">Home</button></div>
   <div class="phase"><span>${lab}</span><span>${V.doneN} / ${V.total}</span></div><div class="bar"><i style="width:${100*V.doneN/V.total}%"></i></div>`;
 }
 function promptHTML(it){
   let h='';
-  if(it.rev!=null&&(V.mode==='indep'||V.mode==='extra'))h+=`<div style="text-align:right"><span class="chip">from lesson ${it.rev+1}</span></div>`;
+  if(it.rev!=null&&V.mode==='indep')h+=`<div style="text-align:right"><span class="chip">from lesson ${it.rev+1}</span></div>`;
   if(it.m!=null){const big=it.big||(!/\s/.test(it.m.replace(/\[[nagdvpq]:|\]/g,''))&&it.m.length<14);h+=`<div class="gr ${big?'big':'mid'}">${mk(it.m,V.cues)}</div>`}
   if(it.p)h+=`<p style="text-align:center;font-size:20px;margin:6px 0">${it.p}</p>`;
   if(it.scaf&&V.mode==='guided')h+=`<div class="scaf">${it.scaf}</div>`;
@@ -1640,7 +1633,7 @@ function answer(i){
     if(!ok&&it.chunks.every(c=>pick.includes(c)))extra=' Right pieces, but an “of” phrase must come straight after its noun, and οὐ straight before its verb.';
     document.querySelectorAll('.tile').forEach(b=>b.disabled=true)}
   V.answered=true;
-  if(!(it.id in V.firstTry)){const lid=it.rev!=null?it.rev:(V.mode==='indep'?V.li:null);if(lid!=null&&V.mode!=='guided'){const st=S.st[lid]=S.st[lid]||{r:0,t:0};st.t++;if(ok)st.r++;if(st.t>40){st.r*=.75;st.t*=.75}}V.firstTry[it.id]=ok;if(V.mode==='review'){const b=V.byL[it.rev]=V.byL[it.rev]||[0,0];b[1]++;if(ok)b[0]++}}
+  if(!(it.id in V.firstTry)){V.firstTry[it.id]=ok;if(V.mode==='review'){const b=V.byL[it.rev]=V.byL[it.rev]||[0,0];b[1]++;if(ok)b[0]++}}
   V.q.shift();
   if(ok)V.doneN++;else V.q.splice(Math.min(V.q.length,2+(Math.random()*3|0)),0,it);
   $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Right.':'Not quite.'}</b>${extra}<div style="margin-top:6px">${it.why||''}</div>${ok?'':'<div class="mute" style="font-size:13px;margin-top:6px">It will come back in a moment.</div>'}</div><div class="nav"><span></span><button class="btn" onclick="onNext()">Continue</button></div>`;
@@ -1651,11 +1644,6 @@ function finish(){
   const f=Object.values(V.firstTry),acc=f.length?Math.round(100*f.filter(x=>x).length/f.length):100;
   if(V.mode==='guided'){
     app.innerHTML=header()+`<div class="card"><p>Guided practice done (${acc}% first time).</p><button class="btn" onclick="independent()">Continue</button></div>`;onNext=independent;return}
-  if(V.mode==='extra'){save();const m=V.xMode,l=V.xLi;onNext=home;onBack=home;
-    app.innerHTML=`<div class="top"><h1>Extra practice done</h1><button class="link" onclick="home()">Home</button></div>
-    <div class="card" style="text-align:center"><div class="gr big">εὖ γε</div><p><b>${acc}%</b> right first time.</p><p class="mute">This didn’t change your schedule. Today’s plan on the home screen is unchanged.</p>
-    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn sec" onclick="home()">Home</button><button class="btn" id="again">Another set</button></div></div>`;
-    $('#again').onclick=()=>extra(m,l);return}
   let msg='',next=null;
   if(V.mode==='indep'){
     S.best[V.li]=Math.max(S.best[V.li]||0,acc);
@@ -1684,7 +1672,7 @@ document.addEventListener('click',e=>{
   if(!w||e.target.closest('.opt')){if(!e.target.closest('#gloss'))hideGloss();return}
   const ent=GL[norm(w.textContent)]||GLS[stripAcc(w.textContent)];
   if(!ent){hideGloss();return}
-  const lean=V.mode==='indep'||V.mode==='review'||V.mode==='extra';
+  const lean=V.mode==='indep'||V.mode==='review';
   gEl.innerHTML=lean?`<span class="gl">${ent[0].lemma}</span> · ${uniq(ent.map(x=>x.mean)).join(' / ')}`
     :ent.map(x=>`<span class="gl">${x.lemma}</span> · ${x.mean}${x.info?`<br><span style="opacity:.75">${x.info}</span>`:''}`).join('<hr style="border:0;border-top:1px solid #fff3;margin:5px 0">');
   const r=w.getBoundingClientRect();gEl.style.display='block';
@@ -1706,14 +1694,6 @@ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx
   if(dx<0&&onNext)onNext();else if(dx>0&&onBack)onBack()},{passive:true});
 
 home();
-</script>
-<script>
-/* offline + automatic updates: when a new version is published, the page reloads itself once */
-if('serviceWorker' in navigator){
-  const hadController=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadController||reloaded)return;reloaded=true;location.reload()});
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})});
-}
 </script>
 </body>
 </html>
